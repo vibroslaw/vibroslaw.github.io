@@ -1,0 +1,32 @@
+/* The animated reveal and navigation normally depend on JavaScript. */
+html body .reveal {
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+html body .site-header {
+  position: static !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+.basic-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 clamp(10px, 3vw, 24px);
+  padding-inline: 8px;
+  color: #f6e0b1;
+  font: 500 .875rem/1.4 system-ui, sans-serif;
+}
+.basic-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: .28em;
+}
+.basic-nav a:focus-visible {
+  outline: 2px solid currentColor;
+}
