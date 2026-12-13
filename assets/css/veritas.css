@@ -119,9 +119,11 @@ body.veritas-universe .brand-sub {
   letter-spacing: 0.12em;
 }
 
-body.veritas-universe.navbar-unified.page-home .desktop-nav-compact .nav-button[href="/"],
-body.veritas-universe.navbar-unified.page-home .desktop-nav-compact .nav-button[href="/pl/"] {
-  display: inline-flex !important;
+@media (min-width: 901px) {
+  body.veritas-universe.navbar-unified.page-home .desktop-nav-compact .nav-button[href="/"],
+  body.veritas-universe.navbar-unified.page-home .desktop-nav-compact .nav-button[href="/pl/"] {
+    display: inline-flex !important;
+  }
 }
 
 body.veritas-universe .desktop-nav-compact {

@@ -156,24 +156,6 @@
     items.forEach((item) => observer.observe(item));
   }
 
-  function initManifestoModal() {
-    const modal = document.getElementById("manifestoModal");
-    if (!modal) return;
-    const frame = modal.querySelector("[data-manifesto-frame]");
-    const placeholder = isPolish ? '<div class="manifesto-placeholder"><p>Film-manifest Veritas Humanum jest w przygotowaniu.</p><p>Wkrótce pojawi się tutaj krótki prolog do autorskiego świata Piotra Lichwały / Vibrosław.</p></div>' : '<div class="manifesto-placeholder"><p>The Veritas Humanum manifesto film is in preparation.</p><p>A short cinematic prologue to the authorial world of Piotr Lichwała / Vibrosław will appear here soon.</p></div>';
-    const closeModal = () => { modal.setAttribute("aria-hidden", "true"); if (frame) frame.innerHTML = placeholder; body.classList.remove("modal-open"); };
-    const openModal = (button) => {
-      const id = button?.getAttribute("data-youtube-id") || modal.getAttribute("data-youtube-id") || "";
-      modal.setAttribute("aria-hidden", "false"); body.classList.add("modal-open");
-      if (frame) frame.innerHTML = id ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0" title="Veritas Humanum Manifesto Film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>` : placeholder;
-      modal.querySelector(".manifesto-close")?.focus();
-    };
-    document.querySelectorAll("[data-open-manifesto]").forEach((button) => button.addEventListener("click", () => openModal(button)));
-    modal.querySelectorAll("[data-close-manifesto]").forEach((button) => button.addEventListener("click", closeModal));
-    modal.addEventListener("click", (event) => { if (event.target === modal) closeModal(); });
-    document.addEventListener("keydown", (event) => { if (event.key === "Escape" && modal.getAttribute("aria-hidden") === "false") closeModal(); });
-  }
-
   function normalizePath(value) { try { return (new URL(value, window.location.origin)).pathname.replace(/\/+$/, "") || "/"; } catch { return "/"; } }
   function transitionTitleFor(link) {
     const text = (link.textContent || "").replace(/\s+/g, " ").trim();
@@ -258,7 +240,6 @@
     bindFutureHeroes();
     initReducedMotion();
     initReveal();
-    initManifestoModal();
     initWorldTransitions();
     initWitnessReport();
     setParallax();

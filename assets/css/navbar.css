@@ -721,16 +721,16 @@ body.navbar-unified .site-header .brand{
 
 body.navbar-unified .site-header .brand-name,
 body.navbar-unified .site-header .brand-name.unified-world-label{
-  font-size:clamp(.72rem, .86vw, .98rem) !important;
+  font-size:clamp(.875rem, 1.12vw, 1rem) !important;
   line-height:1 !important;
-  letter-spacing:.145em !important;
+  letter-spacing:.08em !important;
 }
 
 body.navbar-unified .site-header .brand-sub-desktop,
 body.navbar-unified .site-header .brand-sub-mobile{
-  font-size:.48rem !important;
+  font-size:.6875rem !important;
   line-height:1.05 !important;
-  letter-spacing:.18em !important;
+  letter-spacing:.075em !important;
 }
 
 body.navbar-unified .desktop-nav.desktop-nav-compact{
@@ -739,18 +739,18 @@ body.navbar-unified .desktop-nav.desktop-nav-compact{
 }
 
 body.navbar-unified .desktop-nav-compact .nav-button{
-  min-height:30px !important;
-  padding-inline:clamp(5px, .48vw, 8px) !important;
-  font-size:clamp(.50rem, .50vw, .60rem) !important;
-  letter-spacing:.10em !important;
+  min-height:44px !important;
+  padding-inline:clamp(6px, .7vw, 12px) !important;
+  font-size:clamp(.9375rem, 1.12vw, 1rem) !important;
+  letter-spacing:.025em !important;
 }
 
 body.navbar-unified .experience-menu-toggle{
-  width:42px !important;
-  min-width:42px !important;
-  max-width:42px !important;
-  height:32px !important;
-  min-height:32px !important;
+  width:44px !important;
+  min-width:44px !important;
+  max-width:44px !important;
+  height:44px !important;
+  min-height:44px !important;
 }
 
 body.navbar-unified .experience-menu-favicon{

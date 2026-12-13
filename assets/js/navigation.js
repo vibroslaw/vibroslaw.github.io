@@ -88,7 +88,7 @@
       html body.navbar-unified .brand-name,html body.navbar-unified .brand-sub-desktop,html body.navbar-unified .brand-sub-mobile,html body.navbar-unified .desktop-nav-compact .nav-button,html body.navbar-unified .experience-menu-toggle,html body.navbar-unified .experience-command-label,html body.navbar-unified .experience-route-copy strong,html body.navbar-unified .experience-control,html body.navbar-unified .experience-language a,html body.navbar-unified .mobile-dock-action{font-family:VeritasNavCinzel,Georgia,serif!important}
       html body.navbar-unified .brand-name{color:#f5dfaa!important;text-shadow:0 0 22px rgba(var(--nav-luxury-gold),.12)!important;letter-spacing:.145em!important}
       html body.navbar-unified .brand-sub-desktop{color:rgba(229,202,142,.62)!important;letter-spacing:.22em!important}
-      html body.navbar-unified .desktop-nav-compact .nav-button{min-height:34px!important;padding-inline:clamp(6px,.56vw,10px)!important;color:rgba(246,229,189,.68)!important;font-size:clamp(.54rem,.55vw,.66rem)!important;letter-spacing:.11em!important}
+      html body.navbar-unified .desktop-nav-compact .nav-button{min-height:34px!important;padding-inline:clamp(6px,.56vw,10px)!important;color:rgba(246,229,189,.9)!important;font-size:clamp(.54rem,.55vw,.66rem)!important;letter-spacing:.11em!important}
       html body.navbar-unified .desktop-nav-compact .nav-button:hover,html body.navbar-unified .desktop-nav-compact .nav-button:focus-visible,html body.navbar-unified .desktop-nav-compact .nav-button.is-active{color:#f7e4b6!important;background:rgba(var(--nav-luxury-gold),.055)!important;border-color:rgba(var(--nav-luxury-gold),.18)!important;box-shadow:0 0 22px rgba(var(--nav-luxury-gold),.075)!important}
       html body.navbar-unified .desktop-nav-compact .nav-button::after{height:1px!important;background:linear-gradient(90deg,transparent,rgba(var(--nav-luxury-gold),.88),rgba(255,241,202,.94),rgba(var(--nav-luxury-gold),.74),transparent)!important;filter:drop-shadow(0 0 8px rgba(var(--nav-luxury-gold),.22))!important}
       html body.navbar-unified .experience-menu-toggle{min-height:36px!important;min-width:84px!important;display:inline-grid!important;grid-template-columns:18px auto 8px!important;gap:7px!important;align-items:center!important;padding:0 11px 0 9px!important;border:1px solid rgba(var(--nav-luxury-gold),.32)!important;border-radius:999px!important;background:linear-gradient(180deg,rgba(255,244,205,.055),rgba(var(--nav-luxury-gold),.032) 44%,rgba(0,0,0,.22)),rgba(3,3,2,.42)!important;color:rgba(247,226,177,.82)!important;font-size:.54rem!important;letter-spacing:.16em!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.055),inset 0 -1px 0 rgba(0,0,0,.46),0 0 0 1px rgba(0,0,0,.28),0 12px 26px rgba(0,0,0,.18)!important}
@@ -117,7 +117,7 @@
       html body.navbar-unified .experience-route-copy{gap:1px!important}html body.navbar-unified .experience-route-copy strong{font-size:.57rem!important;letter-spacing:.13em!important;color:inherit!important}html body.navbar-unified .experience-route-copy small{display:none!important}
       html body.navbar-unified .experience-route-marker{width:4px!important;height:4px!important;background:rgba(var(--nav-luxury-gold),.72)!important;box-shadow:0 0 13px rgba(var(--nav-luxury-gold),.34)!important}
       html body.navbar-unified .experience-command-tools{gap:8px!important;padding-top:10px!important;border-top-color:rgba(var(--nav-luxury-gold),.14)!important}
-      html body.navbar-unified .experience-control,html body.navbar-unified .experience-language a{min-height:34px!important;border-radius:11px!important;border-color:rgba(var(--nav-luxury-gold),.16)!important;background:rgba(0,0,0,.18)!important;color:rgba(246,229,189,.68)!important;font-size:.54rem!important;letter-spacing:.12em!important}
+      html body.navbar-unified .experience-control,html body.navbar-unified .experience-language a{min-height:34px!important;border-radius:11px!important;border-color:rgba(var(--nav-luxury-gold),.16)!important;background:rgba(0,0,0,.18)!important;color:rgba(246,229,189,.9)!important;font-size:.54rem!important;letter-spacing:.12em!important}
       html body.navbar-unified .experience-control:hover,html body.navbar-unified .experience-control:focus-visible,html body.navbar-unified .experience-control[aria-pressed="true"],html body.navbar-unified .experience-language a:hover,html body.navbar-unified .experience-language a:focus-visible,html body.navbar-unified .experience-language a.active{border-color:rgba(var(--nav-luxury-gold),.36)!important;background:rgba(var(--nav-luxury-gold),.075)!important;color:#f8e7bd!important}
       @media(min-width:901px) and (pointer:fine){html body.navbar-unified.experience-cinematic .site-header.nav-cinematic-hidden,html body.navbar-unified.cinematic-mode .site-header.nav-cinematic-hidden,html[data-experience="cinematic"] body.navbar-unified .site-header.nav-cinematic-hidden{opacity:.20!important;background:linear-gradient(180deg,rgba(var(--nav-luxury-black),.30),rgba(var(--nav-luxury-black),.05),transparent)!important}}
       @media(max-width:760px){html body.navbar-unified .mobile-action-dock{border-color:rgba(var(--nav-luxury-gold),.30)!important;background:rgba(var(--nav-luxury-black),.94)!important;box-shadow:0 22px 58px rgba(0,0,0,.52),0 0 28px rgba(var(--nav-luxury-gold),.06)!important}.mobile-dock-action{color:rgba(246,229,189,.72)!important}.mobile-dock-action:focus-visible,.mobile-dock-action[aria-pressed="true"]{border-color:rgba(var(--nav-luxury-gold),.38)!important;background:rgba(var(--nav-luxury-gold),.08)!important;color:#f8e7bd!important}}
@@ -158,13 +158,33 @@
       html body.navbar-unified{--nav-h:64px!important}
       html body.navbar-unified .site-header .header-inner{min-height:var(--nav-h)!important;padding-block:0!important;align-items:center!important}
       html body.navbar-unified .site-header .brand{gap:2px!important;min-height:0!important;max-width:min(300px,28vw)!important}
-      html body.navbar-unified .site-header .brand-name,html body.navbar-unified .site-header .brand-name.unified-world-label{font-size:clamp(.72rem,.86vw,.98rem)!important;line-height:1!important;letter-spacing:.145em!important}
-      html body.navbar-unified .site-header .brand-sub-desktop,html body.navbar-unified .site-header .brand-sub-mobile{font-size:.48rem!important;line-height:1.05!important;letter-spacing:.18em!important}
+      html body.navbar-unified .site-header .brand-name,html body.navbar-unified .site-header .brand-name.unified-world-label{font-size:clamp(.875rem,1.12vw,1rem)!important;line-height:1.1!important;letter-spacing:.08em!important}
+      html body.navbar-unified .site-header .brand-sub-desktop,html body.navbar-unified .site-header .brand-sub-mobile{font-size:.6875rem!important;line-height:1.2!important;letter-spacing:.075em!important}
       html body.navbar-unified .desktop-nav.desktop-nav-compact{gap:clamp(1px,.18vw,4px)!important;align-items:center!important}
-      html body.navbar-unified .desktop-nav-compact .nav-button{min-height:30px!important;padding-inline:clamp(5px,.48vw,8px)!important;font-size:clamp(.50rem,.50vw,.60rem)!important;letter-spacing:.10em!important}
-      html body.navbar-unified .experience-menu-toggle{width:42px!important;min-width:42px!important;max-width:42px!important;height:32px!important;min-height:32px!important}
-      html body.navbar-unified .experience-menu-favicon{width:19px!important;height:19px!important}
+      html body.navbar-unified .desktop-nav-compact .nav-button{min-height:44px!important;padding-inline:clamp(6px,.7vw,12px)!important;font-size:clamp(.9375rem,1.12vw,1rem)!important;letter-spacing:.025em!important;white-space:nowrap!important}
+      html body.navbar-unified .experience-menu-toggle{width:44px!important;min-width:44px!important;max-width:44px!important;height:44px!important;min-height:44px!important}
+      html body.navbar-unified .site-header #experienceMenuToggle .experience-menu-favicon{width:18px!important;height:2px!important;background:#efd6a3!important;box-shadow:0 6px #efd6a3,0 -6px #efd6a3;transform:none!important}
+      html body.navbar-unified .site-header #experienceMenuToggle::after{display:none!important}
+      html body.navbar-unified #experienceMenu .experience-route-copy strong{font-size:.875rem!important;letter-spacing:.055em!important}
+      html body.navbar-unified #experienceMenu .experience-route-copy small{font-size:.8125rem!important;line-height:1.25!important}
+      html body.navbar-unified #experienceMenu :is(.experience-control,.experience-language a){min-height:44px!important;font-size:.8125rem!important;letter-spacing:.055em!important}
       @media(max-width:760px){html body.navbar-unified{--nav-h:64px!important}html body.navbar-unified .site-header .header-inner{min-height:var(--nav-h)!important}}
+      @media(max-width:900px){
+        html body.navbar-unified .site-header .header-inner{display:flex!important;justify-content:space-between!important;width:100%!important;padding-inline:clamp(14px,4vw,30px)!important;box-sizing:border-box}
+        html body.navbar-unified .site-header .brand{max-width:calc(100% - 56px)!important;min-width:0!important}
+        html body.navbar-unified .site-header .brand-name.unified-world-label{white-space:normal!important;line-height:1.16!important;overflow:visible!important;letter-spacing:.06em!important}
+        html body.navbar-unified .site-header .brand-sub-mobile{display:none!important}
+        html body.navbar-unified .site-header .desktop-nav-compact{display:flex!important;flex:0 0 44px!important;width:44px!important;gap:0!important}
+        html body.navbar-unified .site-header .desktop-nav-compact .nav-button,html body.navbar-unified .site-header .experience-menu-toggle{display:none!important}
+        html body.navbar-unified .site-header #mobileNavToggle{display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;gap:4px!important;width:44px!important;height:44px!important;min-width:44px!important;border:1px solid rgba(214,183,120,.45);border-radius:50%;color:#f2d399;background:transparent}
+        html body.navbar-unified .site-header #mobileNavToggle span{display:block!important;position:static!important;width:18px!important;height:2px!important;background:currentColor!important;transform:none!important;margin:0!important}
+        html body.navbar-unified .mobile-menu-overlay.is-open{transition-property:opacity!important}
+        html body.navbar-unified.mobile-menu-open .mobile-action-dock{visibility:hidden!important}
+        html body.navbar-unified .mobile-menu-overlay .mobile-menu-panel{top:14px!important;bottom:14px!important;box-sizing:border-box!important;overflow-y:auto!important;max-height:calc(100dvh - 28px)!important;overscroll-behavior:contain}
+        html body.navbar-unified .mobile-menu-overlay .mobile-menu-link{font-size:.875rem!important;letter-spacing:.04em!important}
+        html body.navbar-unified .mobile-menu-overlay .mobile-menu-close{flex:0 0 44px!important;height:44px!important}
+        html body.navbar-unified .mobile-menu-overlay .mobile-menu-panel :focus-visible{outline:2px solid #f4d58d!important;outline-offset:-3px}
+      }
     `;
     document.head.appendChild(style);
   };
@@ -323,6 +343,16 @@
     ["/press-kit/rap-ort/", "/press-kit/rap-ort/pl/"],
     ["/press-kit/rap-ort/pl/", "/press-kit/rap-ort/"],
     ["/rap-ort/conscience-report/", "/rap-ort/pl/"],
+    ["/rap-ort/uczestnictwo/", "/rap-ort/participation/"],
+    ["/rap-ort/participation/", "/rap-ort/uczestnictwo/"],
+    ["/rap-ort/raport-swiadka/generator/", "/rap-ort/witness-report/generator/"],
+    ["/rap-ort/witness-report/generator/", "/rap-ort/raport-swiadka/generator/"],
+    ["/rap-ort/wydarzenia/", "/rap-ort/events/"],
+    ["/rap-ort/events/", "/rap-ort/wydarzenia/"],
+    ["/rap-ort/wydarzenia/oswiecim-2026-05-25/", "/rap-ort/events/oswiecim-2026-05-25/"],
+    ["/rap-ort/events/oswiecim-2026-05-25/", "/rap-ort/wydarzenia/oswiecim-2026-05-25/"],
+    ["/rap-ort/wydarzenia/sydney-2026/", "/rap-ort/events/sydney-2026/"],
+    ["/rap-ort/events/sydney-2026/", "/rap-ort/wydarzenia/sydney-2026/"],
     ["/rap-ort/witness-report/", "/rap-ort/raport-swiadka/"],
     ["/rap-ort/raport-swiadka/", "/rap-ort/witness-report/"],
     ["/sztab/", "/sztab/pl/"],
@@ -378,7 +408,14 @@
     return false;
   };
 
-  const languageTarget = languagePairs.get(currentPath) || (isPolish ? "/" : "/pl/");
+  // Preserve public document context only. Never propagate entry codes or form values.
+  const participationPage = ["/rap-ort/uczestnictwo/", "/rap-ort/participation/"].includes(currentPath);
+  const eventPage = participationPage || ["/rap-ort/raport-swiadka/generator/", "/rap-ort/witness-report/generator/"].includes(currentPath);
+  const eventId = new URLSearchParams(window.location.search).get("event");
+  const eventQuery = eventPage && ["oswiecim20260525", "syd2026"].includes(eventId) ? "?event=" + eventId : "";
+  const section = participationPage && ["#generator", "#memory-pack", "#archive-gallery"].includes(window.location.hash) ? window.location.hash : "";
+  const languageTarget = (languagePairs.get(currentPath) || (isPolish ? "/" : "/pl/")) + eventQuery + section;
+  const currentLocaleUrl = currentPath + eventQuery + section;
 
   const routeIdentity = () => {
     if (currentPath === "/" || currentPath === "/pl/") {
@@ -442,7 +479,7 @@
         home: ["Veritas", "Veritas Humanum"],
         raport: ["Rap-Ort", "Rap-Ort"],
         sztab: ["SZTAB", "SZTAB"],
-        between: ["Między", "Między Wierszami"],
+        between: ["Między Wierszami", "Między Wierszami"],
         music: ["Muzyka", "Muzyka"],
         institutions: ["Instytucje", "Dla instytucji"],
         author: ["Autor", "Profil autorski"],
@@ -453,7 +490,7 @@
         home: ["Veritas", "Veritas Humanum"],
         raport: ["Rap-Ort", "Rap-Ort"],
         sztab: ["SZTAB", "SZTAB"],
-        between: ["Between", "Between the Lines"],
+        between: ["Between the Lines", "Between the Lines"],
         music: ["Music", "Music"],
         institutions: ["Institutions", "For Institutions"],
         author: ["Author", "Authorial Profile"],
@@ -475,15 +512,15 @@
 
   const navMeta = isPolish
     ? {
-        home: { hero: "/public/assets/heroes/veritas-humanum-hero.webp", description: "Glowna brama swiata Veritas.", group: "worlds" },
-        raport: { hero: "/public/assets/heroes/rap-ort-hero.webp", description: "Swiadectwo, pamiec i film.", group: "worlds" },
-        sztab: { hero: "/public/assets/heroes/sztab-hero.webp", description: "Pamiec, historia i album.", group: "worlds" },
-        between: { hero: "/public/assets/heroes/between-the-lines-hero.webp", description: "Kameralny swiat obrazu i slow.", group: "worlds" },
-        music: { hero: "/public/assets/heroes/music-hero.webp", description: "Mapa dzwieku Vibroslawa.", group: "worlds" },
+        home: { hero: "/public/assets/heroes/veritas-humanum-hero.webp", description: "Strona główna Veritas Humanum.", group: "worlds" },
+        raport: { hero: "/public/assets/heroes/rap-ort-hero.webp", description: "Świadectwo, pamięć i film.", group: "worlds" },
+        sztab: { hero: "/public/assets/heroes/sztab-hero.webp", description: "Pamięć, historia i album.", group: "worlds" },
+        between: { hero: "/public/assets/heroes/between-the-lines-hero.webp", description: "Kameralny świat obrazu i słów.", group: "worlds" },
+        music: { hero: "/public/assets/heroes/music-hero.webp", description: "Muzyka Vibrosława.", group: "worlds" },
         institutions: { hero: "/public/assets/heroes/for-institutions-hero.webp", description: "Formaty dla instytucji.", group: "support" },
         author: { hero: "/public/assets/heroes/authorial-profile-hero.webp", description: "Profil autorski i metoda.", group: "support" },
-        press: { hero: "/public/assets/heroes/press-recognition-hero.webp", description: "Wzmianki, media i slady.", group: "support" },
-        contact: { hero: "/public/assets/heroes/contact-hero.webp", description: "Kontakt i wspolpraca.", group: "support" },
+        press: { hero: "/public/assets/heroes/press-recognition-hero.webp", description: "Wzmianki, media i ślady.", group: "support" },
+        contact: { hero: "/public/assets/heroes/contact-hero.webp", description: "Kontakt i współpraca.", group: "support" },
       }
     : {
         home: { hero: "/public/assets/heroes/veritas-humanum-hero.webp", description: "Main gateway to Veritas.", group: "worlds" },
@@ -563,7 +600,7 @@
           <small>${identity.label}</small>
           <div class="experience-active-world" data-nav-key="${activeItem.key}">
             <span class="experience-world-thumb" style="--route-thumb:url('${activeItem.hero}')" aria-hidden="true"></span>
-            <span class="experience-active-copy"><strong>${activeItem.mobileLabel}</strong><em>${isPolish ? "Aktywna sciezka" : "Active route"}</em></span>
+            <span class="experience-active-copy"><strong>${activeItem.mobileLabel}</strong><em>${isPolish ? "Aktywna ścieżka" : "Active route"}</em></span>
           </div>
         </div>
         <nav class="experience-menu-links" aria-label="${isPolish ? "Pozostałe strony" : "More destinations"}">${commandPanelRoutes}</nav>
@@ -572,25 +609,29 @@
           <button class="experience-control" id="reducedMotionToggle" type="button" data-reduce-motion-toggle aria-pressed="false">${isPolish ? "Ogranicz ruch" : "Reduce Motion"}</button>
         </div>
         <div class="experience-language" aria-label="${isPolish ? "Zmiana języka" : "Language switch"}">
-          <a href="${isPolish ? languageTarget : currentPath}" class="${!isPolish ? "active" : ""}" hreflang="en">English</a>
-          <a href="${isPolish ? currentPath : languageTarget}" class="${isPolish ? "active" : ""}" hreflang="pl">Polski</a>
+          <a href="${isPolish ? languageTarget : currentLocaleUrl}" class="${!isPolish ? "active" : ""}" hreflang="en">English</a>
+          <a href="${isPolish ? currentLocaleUrl : languageTarget}" class="${isPolish ? "active" : ""}" hreflang="pl">Polski</a>
         </div>
       </div>
-      <div class="mobile-menu-overlay" id="mobileMenuOverlay" aria-hidden="true" role="dialog" aria-modal="true" tabindex="-1">
+      <div class="mobile-menu-overlay" id="mobileMenuOverlay" aria-label="${isPolish ? "Menu strony" : "Site menu"}" aria-hidden="true" role="dialog" aria-modal="true" tabindex="-1">
         <div class="mobile-menu-panel">
+          <div class="mobile-menu-head">
+            <div class="mobile-menu-title">Veritas Humanum</div>
+            <button class="mobile-menu-close" type="button" aria-label="${isPolish ? "Zamknij menu" : "Close menu"}">×</button>
+          </div>
           ${mobilePrimary}
           ${mobileSecondary}
           <button class="mobile-menu-link mobile-menu-button" id="mobileReducedMotionToggle" type="button" data-reduce-motion-toggle aria-pressed="false">${isPolish ? "Ogranicz ruch" : "Reduce Motion"}</button>
           <div class="mobile-lang-switch">
-            <a href="${isPolish ? languageTarget : currentPath}" class="${!isPolish ? "active" : ""}" hreflang="en">EN</a>
+            <a href="${isPolish ? languageTarget : currentLocaleUrl}" class="${!isPolish ? "active" : ""}" hreflang="en">EN</a>
             <span>|</span>
-            <a href="${isPolish ? currentPath : languageTarget}" class="${isPolish ? "active" : ""}" hreflang="pl">PL</a>
+            <a href="${isPolish ? currentLocaleUrl : languageTarget}" class="${isPolish ? "active" : ""}" hreflang="pl">PL</a>
           </div>
         </div>
       </div>
       <nav class="mobile-action-dock" aria-label="${isPolish ? "Szybkie akcje" : "Quick actions"}">
         <a class="mobile-dock-action" href="${isPolish ? "/pl/" : "/"}">${isPolish ? "Start" : "Home"}</a>
-        <button class="mobile-dock-action" id="mobileDockMenu" type="button" aria-controls="mobileMenuOverlay">Menu</button>
+        <button class="mobile-dock-action" id="mobileDockMenu" type="button" aria-expanded="false" aria-controls="mobileMenuOverlay">Menu</button>
         <button class="mobile-dock-action" id="mobileDockCinemaToggle" type="button" aria-pressed="false">${isPolish ? "Kino" : "Cinema"}</button>
       </nav>`;
 
@@ -732,37 +773,61 @@
   const menu = document.getElementById("mobileMenuOverlay");
   const toggle = document.getElementById("mobileNavToggle");
 
-  const openMenu = () => {
-    if (!menu || !toggle) return;
+  const dockMenu = document.getElementById("mobileDockMenu");
+  let opener = null;
+
+  const openMenu = (trigger) => {
+    if (!menu || !toggle || menu.classList.contains("is-open")) return;
+    opener = trigger === dockMenu || document.activeElement === dockMenu ? dockMenu : toggle;
+    dockMenu?.setAttribute("aria-expanded", "true");
+    const panel = menu.querySelector(".mobile-menu-panel");
+    if (panel) panel.scrollTop = 0;
     menu.classList.add("is-open", "open");
     menu.setAttribute("aria-hidden", "false");
     toggle.setAttribute("aria-expanded", "true");
     document.body.classList.add("mobile-menu-open");
     document.documentElement.dataset.mobileMenu = "open";
-    menu.querySelector("a,button")?.focus({ preventScroll: true });
+    requestAnimationFrame(() => {
+      if (menu.classList.contains("is-open")) menu.querySelector("button, a")?.focus({ preventScroll: true });
+    });
     document.dispatchEvent(new CustomEvent("site:mobile-menu-change", { detail: { open: true, source: "nav" } }));
   };
 
   const closeMenu = () => {
-    if (!menu || !toggle) return;
+    if (!menu || !toggle || !menu.classList.contains("is-open")) return;
+    dockMenu?.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("mobile-menu-open");
+    opener?.focus({ preventScroll: true });
+    opener = null;
     menu.classList.remove("is-open", "open");
     menu.setAttribute("aria-hidden", "true");
     toggle.setAttribute("aria-expanded", "false");
-    document.body.classList.remove("mobile-menu-open");
     document.documentElement.dataset.mobileMenu = "closed";
     document.dispatchEvent(new CustomEvent("site:mobile-menu-change", { detail: { open: false, source: "nav" } }));
   };
 
+  window.matchMedia("(min-width: 901px)").addEventListener("change", event => {
+    if (event.matches) closeMenu();
+  });
   window.openMobileMenu = openMenu;
   window.closeMobileMenu = closeMenu;
-  window.toggleMobileMenu = () => (menu?.classList.contains("is-open") ? closeMenu() : openMenu());
+  window.toggleMobileMenu = (event) => (menu?.classList.contains("is-open") ? closeMenu() : openMenu(event?.currentTarget));
 
   toggle?.addEventListener("click", window.toggleMobileMenu);
-  document.getElementById("mobileDockMenu")?.addEventListener("click", window.toggleMobileMenu);
+  dockMenu?.addEventListener("click", window.toggleMobileMenu);
   menu?.addEventListener("click", (event) => {
-    if (event.target === menu || event.target.closest("a")) closeMenu();
+    if (event.target === menu || event.target.closest("a, .mobile-menu-close")) closeMenu();
   });
   document.addEventListener("keydown", (event) => {
+    if (!menu?.classList.contains("is-open")) return;
     if (event.key === "Escape") closeMenu();
+    if (event.key !== "Tab") return;
+    const controls = [...menu.querySelectorAll("a[href], button:not(:disabled)")].filter(el => el.getClientRects().length);
+    const first = controls[0];
+    const last = controls[controls.length - 1];
+    if (first && (event.shiftKey ? document.activeElement === first : document.activeElement === last)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
   });
 })();
