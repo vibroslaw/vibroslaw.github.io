@@ -14,15 +14,9 @@
 
   const ASSETS = {
     background: [
-      '/public/assets/events/rap-ort/oswiecim20260525/backgrounds/witness-report-bg-a4.jpg',
       '/public/assets/reports/witness-report-bg-01-archival-paper-a4.jpg',
       '/public/assets/reports/witness-report-bg-a4-300dpi.png'
-    ],
-    texture: ['/public/assets/reports/witness-report-paper-texture.webp'],
-    titlePlate: {
-      pl: '/public/assets/reports/title-plates/title-raport-swiadka-dark.svg',
-      en: '/public/assets/reports/title-plates/title-witness-report-dark.svg'
-    }
+    ]
   };
 
   const FONT_PATHS = {
@@ -362,24 +356,9 @@
     canvas.width = PAGE.pxW;
     canvas.height = PAGE.pxH;
     const ctx = canvas.getContext('2d', { alpha: false });
-    const eventBg = eventKey() === 'oswiecim20260525'
-      ? ['/public/assets/events/rap-ort/oswiecim20260525/backgrounds/witness-report-bg-a4.jpg']
-      : [];
-    const background = await firstImage([...eventBg, ...ASSETS.background]);
+    const background = await firstImage(ASSETS.background);
     if (background) ctx.drawImage(background, 0, 0, PAGE.pxW, PAGE.pxH);
     else drawFallbackPaper(ctx);
-
-    const texture = await firstImage(ASSETS.texture);
-    if (texture) {
-      ctx.save();
-      ctx.globalAlpha = 0.13;
-      const pattern = ctx.createPattern(texture, 'repeat');
-      if (pattern) {
-        ctx.fillStyle = pattern;
-        ctx.fillRect(0, 0, PAGE.pxW, PAGE.pxH);
-      }
-      ctx.restore();
-    }
 
     ctx.save();
     const veil = ctx.createRadialGradient(PAGE.pxW / 2, PAGE.pxH * 0.47, 130, PAGE.pxW / 2, PAGE.pxH * 0.47, 1450);
@@ -401,8 +380,8 @@
     const kit = window.fontkit || window.Fontkit;
     if (!kit || !pdfDoc.registerFontkit) throw new Error('fontkit unavailable');
     pdfDoc.registerFontkit(kit);
-    const load = async (path) => {
-      try { return await pdfDoc.embedFont(await fetchBytes(path), { subset: true }); }
+    const load = async (path, subset = true) => {
+      try { return await pdfDoc.embedFont(await fetchBytes(path), { subset }); }
       catch (err) { console.warn(`Witness Report font unavailable: ${path}`, err); return null; }
     };
     const body = await load(FONT_PATHS.body);
@@ -414,7 +393,8 @@
       title: await load(FONT_PATHS.title) || fallback,
       body: body || fallback,
       bodyItalic: await load(FONT_PATHS.bodyItalic) || body || fallback,
-      quoteItalic: await load(FONT_PATHS.quoteItalic) || await load(FONT_PATHS.bodyItalic) || body || fallback,
+      // Subsetting this italic face drops glyphs in several PDF readers.
+      quoteItalic: await load(FONT_PATHS.quoteItalic, false) || await load(FONT_PATHS.bodyItalic) || body || fallback,
       meta: meta || fallback,
       metaBold: await load(FONT_PATHS.metaBold) || meta || fallback,
       mono: await load(FONT_PATHS.mono) || meta || fallback,
@@ -468,40 +448,6 @@
     page.drawLine({ start: { x: x1, y: y1 }, end: { x: x2, y: y2 }, color, thickness });
   }
 
-  async function svgToPngBytes(svgBytes, width, height) {
-    const svgText = new TextDecoder('utf-8').decode(svgBytes);
-    const blob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    try {
-      const img = new Image();
-      img.decoding = 'async';
-      await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; img.src = url; });
-      const canvas = document.createElement('canvas');
-      canvas.width = width;
-      canvas.height = height;
-      const ctx = canvas.getContext('2d');
-      ctx.clearRect(0, 0, width, height);
-      ctx.drawImage(img, 0, 0, width, height);
-      const png = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
-      return new Uint8Array(await png.arrayBuffer());
-    } finally { URL.revokeObjectURL(url); }
-  }
-
-  async function embedTitlePlate(pdfDoc) {
-    const eventPlate = eventKey() === 'oswiecim20260525'
-      ? `/public/assets/events/rap-ort/oswiecim20260525/title-plates/${lang === 'pl' ? 'title-raport-swiadka-dark.svg' : 'title-witness-report-dark.svg'}`
-      : null;
-    const asset = await firstBytes([eventPlate, ASSETS.titlePlate[lang]]);
-    if (!asset) return null;
-    try {
-      const pngBytes = asset.path.toLowerCase().endsWith('.svg') ? await svgToPngBytes(asset.bytes, 2400, 520) : asset.bytes;
-      return await pdfDoc.embedPng(pngBytes);
-    } catch (err) {
-      console.warn('Witness Report title plate unavailable.', err);
-      return null;
-    }
-  }
-
   function drawMetaField(page, label, value, cx, topY, width, fonts, colors) {
     line(page, cx - width / 2, topY, cx + width / 2, topY, colors.line, 0.55);
     drawCentered(page, String(label).toUpperCase(), fonts.metaBold, s(22), cx, topY - s(44), colors.muted, fonts);
@@ -530,12 +476,8 @@
     drawCentered(page, C.project, fonts.metaBold, s(39), cx, y(320), colors.muted, fonts);
     drawCentered(page, `${d.event ? C.eventEdition : C.publicEdition}: ${d.edition}`, fonts.meta, s(25), cx, y(380), colors.faint, fonts);
 
-    const plate = await embedTitlePlate(pdfDoc);
-    if (plate) {
-      const width = x(1580);
-      const height = width * (plate.height / plate.width);
-      page.drawImage(plate, { x: cx - width / 2, y: y(560) - height / 2, width, height });
-    } else drawCentered(page, C.title, fonts.title, s(112), cx, y(555), colors.ink, fonts);
+    // Keep the title as text so the printed page has no opaque image background.
+    drawCentered(page, C.title, fonts.title, s(120), cx, y(590), colors.ink, fonts);
 
     drawWrappedCentered(page, `“${d.quote[1]}”`, fonts.quoteItalic, s(50), cx, y(780), x(1670), colors.soft, s(74), fonts, 4);
     drawCentered(page, d.quote[2], fonts.meta, s(29), cx, y(1038), colors.muted, fonts);

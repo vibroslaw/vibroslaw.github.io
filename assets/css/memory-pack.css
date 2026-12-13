@@ -265,3 +265,11 @@
     transition: none !important;
   }
 }
+
+#generator, #memory-pack, #archive-gallery {
+  scroll-margin-top: calc(var(--nav-h, 64px) + 1.25rem);
+}
+.memory-pack-card:only-child {
+  grid-column: 1 / -1;
+  width: min(100%, 36rem);
+}

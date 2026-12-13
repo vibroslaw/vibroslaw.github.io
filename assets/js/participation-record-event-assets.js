@@ -18,44 +18,29 @@
         ? 'Małopolska Uczelnia Państwowa im. rtm. Witolda Pileckiego w Oświęcimiu'
         : 'Małopolska State University named after Cavalry Captain Witold Pilecki in Oświęcim',
       background: [
-        '/public/assets/events/rap-ort/oswiecim20260525/backgrounds/participation-record-bg-a4.jpg',
-        '/public/assets/events/rap-ort/oswiecim20260525/backgrounds/participation-record-bg-a3.jpg',
         '/public/assets/reports/participation-record-bg-03-ceremonial-frame-a4.jpg',
         '/public/assets/reports/participation-record-bg-a4-300dpi3.jpg'
       ],
       preview: [
-        '/public/assets/events/rap-ort/oswiecim20260525/backgrounds/participation-record-preview.webp',
-        '/public/assets/events/rap-ort/oswiecim20260525/backgrounds/participation-record-thumb.webp',
         '/public/assets/reports/participation-record-bg-03-ceremonial-frame-preview.webp',
         '/public/assets/reports/participation-record-bg-preview3.webp'
       ],
       titlePlate: lang === 'pl' ? [
         '/public/assets/events/rap-ort/oswiecim20260525/title-plates/title-zapis-uczestnictwa-anniversary-gold.svg',
         '/public/assets/events/rap-ort/oswiecim20260525/title-plates/title-zapis-uczestnictwa-gold.svg',
-        '/public/assets/events/rap-ort/shared/title-plates/title-zapis-uczestnictwa-gold.svg'
-      ] : [
-        '/public/assets/events/rap-ort/oswiecim20260525/title-plates/title-record-of-participation-anniversary-gold.svg',
-        '/public/assets/events/rap-ort/oswiecim20260525/title-plates/title-record-of-participation-gold.svg',
-        '/public/assets/events/rap-ort/shared/title-plates/title-record-of-participation-gold.svg'
-      ],
+      ] : [],
       seal: [
         '/public/assets/events/rap-ort/oswiecim20260525/accents/anniversary-edition-seal-gold.svg',
         '/public/assets/events/rap-ort/oswiecim20260525/accents/event-seal-gold.svg',
-        '/public/assets/events/rap-ort/shared/seals/anniversary-edition-seal-gold.svg',
-        '/public/assets/events/rap-ort/shared/seals/rap-ort-seal-gold.svg'
       ],
       accent: [
         '/public/assets/events/rap-ort/oswiecim20260525/accents/event-accent-gold.svg',
-        '/public/assets/events/rap-ort/shared/seals/vh-seal-gold.svg'
       ],
       signature: [
         '/public/assets/reports/author-signature-gold.svg',
         '/public/assets/reports/author-signature-placeholder.svg'
       ],
-      guide: [
-        '/public/assets/events/rap-ort/oswiecim20260525/downloads/instrukcja-druku-zapis-uczestnictwa.pdf',
-        '/public/assets/events/rap-ort/oswiecim20260525/downloads/print-guide-participation-record.pdf'
-      ]
+      guide: ['/public/assets/events/rap-ort/oswiecim20260525/downloads/instrukcja-druku-zapis-uczestnictwa.html']
     },
     syd2026: {
       code: 'SYD',
@@ -65,42 +50,21 @@
       edition: 'Sydney 2026',
       place: 'Polish Club Ashfield / Sydney',
       background: [
-        '/public/assets/events/rap-ort/syd2026/backgrounds/participation-record-bg-a4.jpg',
-        '/public/assets/events/rap-ort/syd2026/backgrounds/participation-record-bg-a3.jpg',
         '/public/assets/reports/participation-record-bg-01-archival-cinema-a4.jpg',
         '/public/assets/reports/participation-record-bg-a4-300dpi.jpg'
       ],
       preview: [
-        '/public/assets/events/rap-ort/syd2026/backgrounds/participation-record-preview.webp',
-        '/public/assets/events/rap-ort/syd2026/backgrounds/participation-record-thumb.webp',
         '/public/assets/reports/participation-record-bg-01-archival-cinema-preview.webp',
         '/public/assets/reports/participation-record-bg-preview.webp'
       ],
-      titlePlate: lang === 'pl' ? [
-        '/public/assets/events/rap-ort/syd2026/title-plates/title-zapis-uczestnictwa-gold.svg',
-        '/public/assets/events/rap-ort/shared/title-plates/title-zapis-uczestnictwa-gold.svg'
-      ] : [
-        '/public/assets/events/rap-ort/syd2026/title-plates/title-record-of-participation-gold.svg',
-        '/public/assets/events/rap-ort/shared/title-plates/title-record-of-participation-gold.svg'
-      ],
-      seal: [
-        '/public/assets/events/rap-ort/syd2026/accents/international-screening-seal-gold.svg',
-        '/public/assets/events/rap-ort/syd2026/accents/event-seal-gold.svg',
-        '/public/assets/events/rap-ort/shared/seals/international-screening-seal-gold.svg',
-        '/public/assets/events/rap-ort/shared/seals/rap-ort-seal-gold.svg'
-      ],
-      accent: [
-        '/public/assets/events/rap-ort/syd2026/accents/event-accent-gold.svg',
-        '/public/assets/events/rap-ort/shared/seals/vh-seal-gold.svg'
-      ],
+      titlePlate: lang === 'pl' ? ['/public/assets/reports/title-plates/title-zapis-uczestnictwa-gold.svg'] : [],
+      seal: [],
+      accent: [],
       signature: [
         '/public/assets/reports/author-signature-gold.svg',
         '/public/assets/reports/author-signature-placeholder.svg'
       ],
-      guide: [
-        '/public/assets/events/rap-ort/syd2026/downloads/print-guide-participation-record.pdf',
-        '/public/assets/events/rap-ort/syd2026/downloads/instrukcja-druku-zapis-uczestnictwa.pdf'
-      ]
+      guide: []
     }
   };
 
@@ -267,7 +231,7 @@
     }
     all('[data-pr-status]').forEach((node) => { node.textContent = copy.eventLocked; });
     const actions = q('.pr-form-actions');
-    if (actions && !actions.querySelector('[data-pr-premium-guide]')) {
+    if (actions && event.guide.length && !actions.querySelector('[data-pr-premium-guide]')) {
       const button = document.createElement('button');
       button.className = 'vh-button secondary';
       button.type = 'button';

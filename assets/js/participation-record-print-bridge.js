@@ -99,14 +99,14 @@
         ? 'Małopolska Uczelnia Państwowa im. rtm. Witolda Pileckiego w Oświęcimiu'
         : 'Małopolska State University named after Cavalry Captain Witold Pilecki in Oświęcim',
       bg: {
-        a4: [`${base}oswiecim20260525/backgrounds/participation-record-bg-a4.jpg`, `${base}oswiecim20260525/backgrounds/participation-record-bg-a3.jpg`, '/public/assets/reports/participation-record-bg-03-ceremonial-frame-a4.jpg'],
-        a3: [`${base}oswiecim20260525/backgrounds/participation-record-bg-a3.jpg`, `${base}oswiecim20260525/backgrounds/participation-record-bg-a4.jpg`, '/public/assets/reports/participation-record-bg-03-ceremonial-frame-a3.jpg']
+        a4: ['/public/assets/reports/participation-record-bg-03-ceremonial-frame-a4.jpg'],
+        a3: ['/public/assets/reports/participation-record-bg-03-ceremonial-frame-a3.jpg']
       },
       title: lang === 'pl'
         ? [`${base}oswiecim20260525/title-plates/title-zapis-uczestnictwa-anniversary-gold.svg`, `${base}oswiecim20260525/title-plates/title-zapis-uczestnictwa-gold.svg`, '/public/assets/reports/title-plates/title-zapis-uczestnictwa-gold.svg']
-        : [`${base}oswiecim20260525/title-plates/title-record-of-participation-anniversary-gold.svg`, `${base}oswiecim20260525/title-plates/title-record-of-participation-gold.svg`, '/public/assets/reports/title-plates/title-record-of-participation-gold.svg'],
+        : [], // The English artwork contains a baked-in checkerboard. Use the embedded font.
       seal: [`${base}oswiecim20260525/accents/anniversary-edition-seal-gold.svg`],
-      accent: [`${base}oswiecim20260525/accents/event-accent-gold.svg`, `${base}shared/seals/vh-seal-gold.svg`]
+      accent: [`${base}oswiecim20260525/accents/event-accent-gold.svg`]
     },
     syd2026: {
       code: 'SYD',
@@ -115,14 +115,14 @@
       edition: 'Sydney 2026',
       place: 'Polish Club Ashfield / Sydney',
       bg: {
-        a4: [`${base}syd2026/backgrounds/participation-record-bg-a4.jpg`, `${base}syd2026/backgrounds/participation-record-bg-a3.jpg`, '/public/assets/reports/participation-record-bg-01-archival-cinema-a4.jpg'],
-        a3: [`${base}syd2026/backgrounds/participation-record-bg-a3.jpg`, `${base}syd2026/backgrounds/participation-record-bg-a4.jpg`, '/public/assets/reports/participation-record-bg-01-archival-cinema-a3.jpg']
+        a4: ['/public/assets/reports/participation-record-bg-01-archival-cinema-a4.jpg'],
+        a3: ['/public/assets/reports/participation-record-bg-01-archival-cinema-a3.jpg']
       },
       title: lang === 'pl'
-        ? [`${base}syd2026/title-plates/title-zapis-uczestnictwa-gold.svg`, '/public/assets/reports/title-plates/title-zapis-uczestnictwa-gold.svg']
-        : [`${base}syd2026/title-plates/title-record-of-participation-gold.svg`, '/public/assets/reports/title-plates/title-record-of-participation-gold.svg'],
-      seal: [`${base}syd2026/accents/international-screening-seal-gold.svg`, `${base}syd2026/accents/event-seal-gold.svg`, `${base}shared/seals/rap-ort-seal-gold.svg`],
-      accent: [`${base}syd2026/accents/event-accent-gold.svg`, `${base}shared/seals/vh-seal-gold.svg`]
+        ? ['/public/assets/reports/title-plates/title-zapis-uczestnictwa-gold.svg']
+        : [], // The English artwork contains a baked-in checkerboard. Use the embedded font.
+      seal: [],
+      accent: []
     }
   };
 
@@ -339,7 +339,9 @@
       const height = width * (titlePlate.height / titlePlate.width);
       page.drawImage(titlePlate, { x: cx - width / 2, y: L.titleY * scale, width, height });
     } else {
-      centerText(page, copy.title, fonts.title, 30 * scale, cx, (L.titleY + 20) * scale, colors.gold);
+      const maxWidth = L.titleW * scale;
+      const size = Math.min(30 * scale, maxWidth / fonts.title.widthOfTextAtSize(copy.title, 1));
+      centerText(page, copy.title, fonts.title, size, cx, (L.titleY + 40) * scale, colors.gold);
     }
 
     const seal = await embedAsset(pdfDoc, eventData.seal, 2400);

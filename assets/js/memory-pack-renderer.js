@@ -9,7 +9,8 @@
       format: 'Format',
       recommended: 'Zastosowanie',
       open: 'Otwórz / pobierz',
-      generate: 'Utwórz dokument',
+      generate: 'Przejdź do formularza',
+      contact: 'Zapytaj o materiały',
       checking: 'Sprawdzanie materiału',
       comingSoon: 'Materiał w przygotowaniu',
       prepared: 'Przygotowane dla wersji wydarzenia',
@@ -21,7 +22,8 @@
       format: 'Format',
       recommended: 'Recommended use',
       open: 'Open / download',
-      generate: 'Create document',
+      generate: 'Go to form',
+      contact: 'Ask for materials',
       checking: 'Checking material',
       comingSoon: 'Asset coming soon',
       prepared: 'Prepared for event edition',
@@ -104,6 +106,12 @@
     section.id = 'memory-pack';
     section.dataset.memoryPack = pack.id;
 
+    // Event packs inherit the public form. Unreleased artwork stays out of the UI and network.
+    const items = new Map();
+    for (const entry of [...getMemoryPack('default', lang).items, ...pack.items]) {
+      if (entry.published && !entry.locked && !entry.fallback && entry.path) items.set(entry.id, entry);
+    }
+
     section.innerHTML = `
       <div class="vh-wrap memory-pack-wrap">
         <div class="memory-pack-head">
@@ -111,10 +119,11 @@
           <h2 class="vh-section-title" id="memory-pack-title">${escapeHtml(pack.title)}</h2>
           <p class="memory-pack-subtitle">${escapeHtml(pack.subtitle)}</p>
           <p class="memory-pack-description">${escapeHtml(pack.description)}</p>
+          <a class="vh-button secondary" href="${lang === 'pl' ? '/contact/pl/' : '/contact/'}">${copy.contact}</a>
           <p class="memory-pack-active-badge"><span>${escapeHtml(copy.active)}</span><strong>${escapeHtml(pack.label)}</strong></p>
         </div>
         <div class="memory-pack-grid">
-          ${pack.items.map((item) => `
+          ${Array.from(items.values()).map((item) => `
             <article class="memory-pack-card memory-pack-type-${escapeHtml(item.type)}" data-memory-pack-item="${escapeHtml(item.id)}">
               <div class="memory-pack-card-preview" aria-hidden="true">
                 <span>${escapeHtml(typeLabel(item.type))}</span>
@@ -198,7 +207,7 @@
     if (!root) return;
 
     const scheduleRender = () => window.setTimeout(() => renderActive(root), 0);
-    scheduleRender();
+    renderActive(root);
 
     root.addEventListener('change', (event) => {
       if (event.target?.matches('[name="eventPreset"]')) scheduleRender();

@@ -11,6 +11,7 @@ window.RapOrtMemoryPacks = (() => {
     description: data.description,
     format: data.format,
     path: data.path || '',
+    published: data.published === true,
     fallback: Boolean(data.fallback),
     locked: Boolean(data.locked),
     recommendedUse: data.recommendedUse || ''
@@ -37,14 +38,15 @@ window.RapOrtMemoryPacks = (() => {
           label: 'Wersja publiczna',
           title: 'Pakiet Uczestnika',
           subtitle: 'Pamiątkowe materiały po projekcji',
-          description: 'Zachowaj ślad wydarzenia: dokument, kartę refleksji i materiały pamiątkowe przygotowane dla uczestników.',
+          description: 'Zapis uczestnictwa możesz przygotować w przeglądarce. W sprawie innych materiałów skontaktuj się z autorem.',
           items: [
             {
               id: 'participation-record',
+              published: true,
               type: 'pdf',
               label: 'Zapis Uczestnictwa',
               description: 'Pamiątkowy dokument PDF generowany lokalnie po uzupełnieniu danych wydarzenia.',
-              format: 'PDF · A4 landscape',
+              format: 'PDF · A4 poziomo',
               path: '#generator',
               recommendedUse: 'Wygeneruj dokument powyżej, a następnie zachowaj go lokalnie lub wydrukuj.'
             },
@@ -92,10 +94,11 @@ window.RapOrtMemoryPacks = (() => {
           label: 'Public Preview',
           title: 'Participant Memory Pack',
           subtitle: 'Post-screening commemorative materials',
-          description: 'Keep a trace of the experience: your document, reflection card and commemorative materials prepared for participants.',
+          description: 'Create your participation record in this browser. Contact the author for other screening materials.',
           items: [
             {
               id: 'participation-record',
+              published: true,
               type: 'pdf',
               label: 'Participation Record',
               description: 'A commemorative PDF document generated locally after the event details are completed.',
@@ -149,7 +152,7 @@ window.RapOrtMemoryPacks = (() => {
           label: 'Oświęcim / MUP',
           title: 'Pakiet Uczestnika — Oświęcim / MUP',
           subtitle: 'Materiały po projekcji i rozmowie',
-          description: 'Zestaw pamiątkowych materiałów dla uczestników spotkania wokół projektu Rap-Ort: Prawda Sumienia.',
+          description: 'Zapis uczestnictwa możesz przygotować w przeglądarce. W sprawie innych materiałów skontaktuj się z autorem.',
           items: [
             {
               id: 'reflection-card',
@@ -213,7 +216,7 @@ window.RapOrtMemoryPacks = (() => {
           label: 'Oświęcim / MUP',
           title: 'Participant Memory Pack — Oświęcim / MUP',
           subtitle: 'Post-screening and conversation materials',
-          description: 'A set of commemorative materials for participants of the Rap-Ort: Prawda Sumienia screening and conversation.',
+          description: 'Create your participation record in this browser. Contact the author for other screening materials.',
           items: [
             {
               id: 'reflection-card',
@@ -279,7 +282,7 @@ window.RapOrtMemoryPacks = (() => {
           label: 'Sydney 2026',
           title: 'Pakiet Uczestnika — Sydney 2026',
           subtitle: 'Materiały pamiątkowe po projekcji',
-          description: 'Zestaw materiałów do pobrania przygotowany dla uczestników projekcji Rap-Ort i rozmowy online z autorem.',
+          description: 'Zapis uczestnictwa możesz przygotować w przeglądarce. W sprawie innych materiałów skontaktuj się z autorem.',
           items: [
             {
               id: 'reflection-card',
@@ -343,7 +346,7 @@ window.RapOrtMemoryPacks = (() => {
           label: 'Sydney 2026',
           title: 'Participant Memory Pack — Sydney 2026',
           subtitle: 'Post-screening commemorative materials',
-          description: 'A set of downloadable keepsakes prepared for participants of the Rap-Ort screening and live online Q&A.',
+          description: 'Create your participation record in this browser. Contact the author for other screening materials.',
           items: [
             {
               id: 'reflection-card',
