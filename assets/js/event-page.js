@@ -88,49 +88,4 @@
     url.searchParams.set('access', expected);
     link.setAttribute('href', `${url.pathname}${url.search}${url.hash}`);
   });
-
-  const typeAudio = {
-    enabled: false,
-    last: 0,
-    pool: [],
-    init() {
-      if (this.pool.length) return;
-      const src = '/public/assets/events/rap-ort/shared/audio/typewriter-key.mp3';
-      this.pool = Array.from({ length: 5 }, () => {
-        const a = new Audio(src);
-        a.preload = 'auto';
-        a.volume = 0.16;
-        return a;
-      });
-    },
-    play() {
-      if (!this.enabled || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const now = performance.now();
-      if (now - this.last < 38) return;
-      this.last = now;
-      const audio = this.pool.find((a) => a.paused) || this.pool[0];
-      try { audio.currentTime = 0; audio.play(); } catch (_) {}
-    }
-  };
-
-  const soundToggle = root.querySelector('[data-typewriter-toggle]');
-  const savedSound = localStorage.getItem('raportTypewriterSound') === 'true';
-  function setSound(on) {
-    typeAudio.enabled = on;
-    if (on) typeAudio.init();
-    localStorage.setItem('raportTypewriterSound', on ? 'true' : 'false');
-    if (soundToggle) {
-      soundToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
-      soundToggle.textContent = on
-        ? (lang === 'pl' ? 'Wyłącz dźwięk pisania' : 'Disable typing sound')
-        : (lang === 'pl' ? 'Włącz dźwięk pisania' : 'Enable typing sound');
-    }
-  }
-  setSound(savedSound);
-  soundToggle?.addEventListener('click', () => setSound(!typeAudio.enabled));
-  root.addEventListener('keydown', (event) => {
-    if (!(event.target instanceof HTMLTextAreaElement || event.target instanceof HTMLInputElement)) return;
-    if (event.ctrlKey || event.metaKey || event.altKey) return;
-    if (event.key.length === 1 || event.key === 'Backspace' || event.key === 'Enter' || event.key === ' ') typeAudio.play();
-  });
 })();
