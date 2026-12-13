@@ -202,12 +202,42 @@
     renderPack(root, pack, lang);
   }
 
+  // A form and the access panel above these destinations change size after page load.
+  function keepInitialAnchor(root) {
+    const hash = window.location.hash;
+    if (!['#memory-pack', '#archive-gallery'].includes(hash)) return;
+    const section = root.querySelector(hash);
+    if (!section) return;
+    let pending = true;
+    const align = () => {
+      if (!pending || window.location.hash !== hash) return;
+      const top = section.getBoundingClientRect().top;
+      if (top < 64 || top > window.innerHeight * 0.45) {
+        section.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+    };
+    const observer = 'ResizeObserver' in window ? new ResizeObserver(align) : null;
+    const events = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'hashchange', 'pagehide'];
+    const stop = () => {
+      pending = false;
+      observer?.disconnect();
+      events.forEach(name => window.removeEventListener(name, stop));
+      window.removeEventListener('load', align);
+    };
+    events.forEach(name => window.addEventListener(name, stop, { passive: true }));
+    observer?.observe(root);
+    window.addEventListener('load', align, { once: true });
+    requestAnimationFrame(align);
+    window.setTimeout(stop, 2500);
+  }
+
   function boot() {
     const root = document.querySelector('[data-participation-record]');
     if (!root) return;
 
     const scheduleRender = () => window.setTimeout(() => renderActive(root), 0);
     renderActive(root);
+    keepInitialAnchor(root);
 
     root.addEventListener('change', (event) => {
       if (event.target?.matches('[name="eventPreset"]')) scheduleRender();
