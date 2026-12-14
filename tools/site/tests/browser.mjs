@@ -80,7 +80,7 @@ try {
     await p.locator('#find').click();
     await p.waitForSelector('dialog[open] #query:focus');
     await p.locator('#query').fill('POLSKO trwaj');
-    await p.waitForSelector('#songs a');
+    await p.waitForSelector('#songs a svg');
     assert.equal(await p.locator('#songs a').first().getAttribute('href'),'https://open.spotify.com/track/5iMRuuSeevELqkcaErfB5X');
     await audit(p);
     await p.locator('#query').fill('polaci a cesi');

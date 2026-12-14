@@ -14,6 +14,7 @@ export function initSearch() {
   const songs = dialog.querySelector<HTMLElement>('#songs')!;
   const box = songs.querySelector('div')!;
   const results = dialog.querySelector<HTMLElement>('.results')!;
+  const arrow = dialog.querySelector<HTMLTemplateElement>('#external-mark')!;
   const fallback = dialog.querySelector<HTMLElement>('#alternative')!;
   let rows: Song[] | undefined;
   let failed = false;
@@ -40,7 +41,7 @@ export function initSearch() {
       const album = document.createElement('span');
       album.textContent = track.album;
       caption.append(album);
-      a.append(caption);
+      a.append(caption, arrow.content.cloneNode(true));
       box.append(a);
     }
     songs.hidden = !tracks.length;

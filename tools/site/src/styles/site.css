@@ -133,7 +133,7 @@ dialog::backdrop{background:#080705e6}
 .results a:focus-visible{outline-offset:-2px}
 .results a span{display:block;color:var(--muted);font-size:.88rem}
 #status{font-size:.93rem;color:var(--muted)}
-#songs a:after{content:'↗';color:var(--accent);font-size:1.15rem}
+#songs svg{color:var(--accent)}
 @media(max-width:76rem){
  .mast-inner{gap:.5rem}.tools{gap:.8rem}.nav{gap:1.4rem;font-size:.945rem}
  .lead{grid-column:span 7}.intro{max-width:23em}
