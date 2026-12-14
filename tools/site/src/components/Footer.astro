@@ -1,0 +1,24 @@
+---
+import {routes, labels, links, mail, type Lang} from '../data/site';
+import Brand from './Brand.astro';
+import Icon from './Icon.astro';
+interface Props { lang: Lang }
+const {lang} = Astro.props;
+const t = labels[lang];
+---
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-row">
+      <Brand lang={lang} />
+      <nav aria-label="Veritas Humanum">
+        {(['raport','sztab','between','music','institutions','press','author','contact'] as const).map(id => <a href={routes[id][lang][1]}>{routes[id][lang][0]}</a>)}
+        <a href={mail(t.press)}>{t.pressCTA}</a>
+      </nav>
+      <a id="scrollTopButton" class="to-top" href="#top" aria-label={t.top}><Icon name="up"/></a>
+    </div>
+    <div class="foot-base">
+      <p>© Piotr Lichwała <span>/</span> VIBROSŁAW</p>
+      <nav aria-label={t.social}>{links.map(([name, url]) => <a href={url} rel="noopener noreferrer" target="_blank">{name}<Icon name="arrow" size={12}/></a>)}</nav>
+    </div>
+  </div>
+</footer>

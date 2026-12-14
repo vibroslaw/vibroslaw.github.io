@@ -1,0 +1,55 @@
+---
+import {routes, worlds, primary, labels, languages, type Lang} from '../data/site';
+import Brand from './Brand.astro';
+import Icon from './Icon.astro';
+interface Props { lang: Lang; page: 'contact' | 'missing' }
+const { lang, page } = Astro.props;
+const t = labels[lang];
+---
+<a class="skip" href="#main">{t.skip}</a>
+<header class="mast" id="top">
+  <div class="mast-inner">
+    <Brand lang={lang}/>
+    <nav aria-label={t.nav} class="nav">
+      <details class="worlds">
+        <summary>{t.worlds}<Icon name="chevron" size={14}/></summary>
+        <div class="popover">
+          {worlds.map(k => <a href={routes[k][lang][1]} data-world={k}>{routes[k][lang][0]}</a>)}
+        </div>
+      </details>
+      {primary.map(k => <a href={routes[k][lang][1]} aria-current={page===k ? 'page' : undefined}>{routes[k][lang][0]}</a>)}
+    </nav>
+    <div class="tools">
+      <button type="button" id="find" aria-label={t.search} aria-haspopup="dialog" aria-controls="search" hidden><Icon name="search" size={23}/></button>
+      <nav class="langs" aria-label={t.lang}>
+        {languages.map(k => <a lang={k} hreflang={k} href={routes[page === 'missing' ? 'home' : 'contact'][k][1]} aria-current={k === lang && page !== 'missing' ? 'page' : undefined}>{k.toUpperCase()}</a>)}
+      </nav>
+      <details class="compact">
+        <summary aria-label={t.menu}><Icon name="menu" size={24}/><Icon name="close" size={24}/></summary>
+        <nav aria-label={t.nav} class="popover">
+          {['home', ...worlds, ...primary, 'press'].map(id => {
+            const k = id as keyof typeof routes;
+            return <a href={routes[k][lang][1]} aria-current={page===k ? 'page' : undefined} data-world={k}>{routes[k][lang][0]}</a>
+          })}
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+<dialog id="search" aria-labelledby="search-title"
+  data-wait={t.wait} data-empty={t.empty} data-count={t.count}>
+  <div class="finder-head">
+    <h2 id="search-title">{t.search}</h2>
+    <button type="button" data-close aria-label={t.close}><Icon name="close" size={24}/></button>
+  </div>
+  <label class="field"><Icon name="search" size={23}/><input id="query" type="search" autocomplete="off" maxlength="100" aria-label={t.placeholder} placeholder={t.placeholder}/></label>
+  <p role="status" id="status"></p>
+  <div class="results">
+    <section id="page-links">
+      <h3 class="overline">{t.pages}</h3>
+      {Object.values(routes).map(r => <a href={r[lang][1]}>{r[lang][0]}<Icon name="right" size={17}/></a>)}
+    </section>
+    <section id="songs" hidden><h3 class="overline">{t.tracks}</h3><div></div></section>
+    <a id="alternative" hidden href={routes.music[lang][1]}>{t.fail} <Icon name="right" size={17}/></a>
+  </div>
+</dialog>

@@ -1,0 +1,9 @@
+---
+import {routes, type Lang} from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<a class="brand" href={routes.home[lang][1]} aria-label={'Veritas Humanum · ' + routes.home[lang][0]}>
+  <img src="/vh/crest.webp" width="64" height="64" alt=""/>
+  <span>Veritas <span>Humanum</span></span>
+</a>

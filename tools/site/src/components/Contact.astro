@@ -1,0 +1,82 @@
+---
+import Site from '../layouts/Site.astro';
+import Icon from '../components/Icon.astro';
+import Mode from '../components/Mode.astro';
+import { email, mail, labels, routes, type Lang } from '../data/site';
+import { contact } from '../data/contact';
+
+interface Props { lang: Lang }
+const {lang} = Astro.props;
+const c = contact[lang];
+const t = labels[lang];
+const title = routes.contact[lang][0];
+const photos = ['projection','meeting','press'];
+const icons = ['screen','people','press'] as const;
+---
+<Site {lang} page="contact" title={title + ' — Piotr Lichwała / Vibrosław'} description={c.description} short={c.short}>
+  <section class="hero" aria-labelledby="page-title">
+    <div class="stage" aria-hidden="true">
+      <div class="scene">
+        <picture>
+          <source media="(max-width: 560px)" srcset="/vh/letter-s.webp"/>
+          <img class="photo" src="/vh/letter.webp" width="1600" height="900" fetchpriority="high" alt=""/>
+        </picture>
+        <img class="signature" src="/vh/signature.webp" width="560" height="158" alt=""/>
+      </div>
+      <div class="light"></div>
+    </div>
+    <div class="wrap hero-inner">
+      <div class="lead">
+        <p class="overline byline"><i aria-hidden="true"></i>Piotr Lichwała <span>/</span> Vibrosław</p>
+        <h1 id="page-title">{title}</h1>
+        <p class="intro">{c.intro}</p>
+        <div class="write">
+          <a class="action" href={mail(c.subject)}><Icon name="mail" size={21}/>{c.action}</a>
+          <div class="direct">
+            <a id="address" href={mail()}>{email}</a>
+            <button type="button" id="copy" aria-label={c.copy} title={c.copy} hidden data-copied={c.copied} data-select={c.select}>
+              <Icon name="copy" size={19}/><Icon name="ok" size={19}/>
+            </button>
+            <span id="copied" role="status"></span>
+          </div>
+        </div>
+        <div class="location">
+          <span><Icon name="pin" size={17}/>{c.location}</span>
+          <span><Icon name="globe" size={16}/>{c.languages}</span>
+        </div>
+      </div>
+      <Mode lang={lang}/>
+    </div>
+  </section>
+  <section class="topics wrap" aria-labelledby="reasons">
+    <h2 id="reasons">{c.heading}</h2>
+    <div class="choices">
+      {c.topics.map((item, i) => (
+        <a class="choice" href={mail(item.subject)}>
+          <img src={'/vh/' + photos[i] + '.webp'} width="768" height="432" alt=""/>
+          <div class="choice-top"><Icon name={icons[i]} size={28}/><Icon name="arrow" size={21}/></div>
+          <div class="choice-text"><h3>{item.title}</h3><p>{item.intro}</p></div>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="notes" aria-labelledby="notes-title">
+    <div class="wrap note-grid">
+      <div class="note-head">
+        <h2 id="notes-title">{c.notes}</h2>
+        <p>{c.notesLead}</p>
+        <a href={mail()}>{c.ask} <Icon name="arrow" size={16}/></a>
+      </div>
+      <div class="steps">
+        {c.guide.map(group => <details>
+          <summary>{group.title}<Icon name="plus"/></summary>
+          <ul>{group.points.map(point => <li>{point}</li>)}</ul>
+        </details>)}
+      </div>
+    </div>
+  </section>
+  <div class="wrap preferences" hidden>
+    <label><input id="quiet" type="checkbox"/>{t.quiet}</label>
+    <p id="motion-note" hidden>{t.noMotion}</p>
+  </div>
+</Site>

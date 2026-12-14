@@ -1,0 +1,24 @@
+@page{size:A4;margin:16mm 17mm}
+@media print{
+ html,body,main,main *{background:none!important;color:#181410!important;box-shadow:none!important;text-shadow:none!important}
+ body{container-type:normal}html{font-size:10.5pt;color-scheme:light}
+ .mast,.skip,dialog,.stage,.mode,.choice-top,.choice img,.preferences,.foot,main svg,.note-head a,.write .action,main button,#copied{display:none!important}
+ main .wrap{width:100%;padding:0;margin:0;min-height:0}
+ main .hero-inner,main .choices,main .choice,main .note-grid,main .lead{display:block}
+ main .hero{padding-bottom:5mm;border-bottom:1pt solid #777}
+ .hero-inner:after,main .topics h2:after,main .topics h2:before,.choice:after,.choice:before{display:none}
+ main .intro,main .note-head p,main .note-head h2{max-width:none}
+ main .lead h1{font-size:33pt;margin:3mm 0}
+ main .overline{font-size:10pt}
+ main .write,main .location,main .note-head p,main .choice p{margin:1mm 0;font-size:10.5pt}
+ main .direct a{font-size:13pt;text-decoration:none;padding:0}
+ main .location{display:flex}.location span+span:before{content:"·";height:auto;margin:0 .12rem;width:auto}.byline i{display:none}.byline{gap:.5rem}
+ main .topics h2,main .note-head h2{display:block;text-align:left;margin:7mm 0 3mm;font-size:19pt}
+ main .choice,main .steps details{min-height:0;padding:2mm 0;break-inside:avoid;overflow:visible;border-radius:0}
+ main .choice h3,main .steps summary{padding:1mm 0;font-size:15pt}
+ main .steps{margin-top:4mm}
+ main .steps details::details-content{display:block;content-visibility:visible;height:auto}
+ main .steps ul{display:block;line-height:1.45;padding-bottom:1mm}
+ main .notes{padding:0}
+ body:after{content:"VERITAS HUMANUM     /     piotrlichwala.com";display:block;margin-top:6mm;letter-spacing:.12em;font:10pt Georgia,serif}
+}

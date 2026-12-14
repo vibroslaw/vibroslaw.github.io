@@ -1,0 +1,20 @@
+/* Fetched only on an explicit Cinematic choice when the scene is on screen. */
+[data-mode="cinematic"] .stage{background:#110d09}
+[data-mode="cinematic"] .fine{filter:contrast(1.04) saturate(1.12)}
+[data-mode="cinematic"] .light{background:radial-gradient(ellipse at 68% 46%,#ffc35b22,transparent 48%);mix-blend-mode:screen}
+@media (prefers-reduced-motion:no-preference){
+  [data-motion="full"] .light{animation:lamp 10s ease-in-out infinite alternate}
+  [data-motion="full"] .fine{animation:resolve-frame .45s var(--ease) both}
+  [data-motion="full"] .scene{animation:approach 19s ease-in-out infinite alternate}
+  [data-motion="full"] .signature{animation:ink .65s var(--ease) both}
+  .motes{position:absolute;inset:0}
+  .motes i{position:absolute;display:block;width:2px;height:2px;border-radius:50%;background:#ffe7ac;box-shadow:0 0 6px 1px #ffc56c77;animation:float-up 11s ease-in-out infinite}
+  .motes i:nth-child(3n){height:3px;width:3px;filter:blur(1px)}
+  [data-mode="cinematic"][data-motion="full"] .choice img{transition:transform .65s var(--ease)}
+  [data-mode="cinematic"][data-motion="full"] .choice:is(:focus-visible,:hover) img{transform:scale(1.055)}
+}
+@keyframes lamp{from{opacity:.5;transform:translateX(-2%)}to{opacity:1;transform:translateX(2%)}}
+@keyframes ink{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes approach{from{scale:1}to{scale:1.037}}
+@keyframes resolve-frame{from{opacity:0}to{opacity:1}}
+@keyframes float-up{0%{transform:translate3d(-8px,2rem,0);opacity:0}35%{opacity:.66}100%{transform:translate3d(18px,-4rem,0);opacity:0}}

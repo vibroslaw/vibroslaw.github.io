@@ -1,0 +1,13 @@
+---
+import {labels, type Lang} from '../data/site';
+import Icon from './Icon.astro';
+interface Props { lang: Lang }
+const {lang} = Astro.props;
+const t = labels[lang];
+---
+<div class="mode" hidden>
+  <div class="modes" role="group" aria-label={t.mode}>
+    <button data-pick="lite" type="button" aria-pressed="true"><Icon name="feather" size={16}/>Lite</button>
+    <button data-pick="cinematic" type="button" aria-pressed="false"><Icon name="film" size={17}/>Cinematic</button>
+  </div>
+</div>

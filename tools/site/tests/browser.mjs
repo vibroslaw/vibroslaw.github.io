@@ -1,0 +1,167 @@
+// Run against the exact candidate. Permit only local GET requests in the test browser.
+import { chromium } from 'playwright-core';
+import { AxeBuilder } from '@axe-core/playwright';
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { resolve, extname, sep } from 'node:path';
+import assert from 'node:assert/strict';
+
+const [, , folder, executablePath] = process.argv;
+const root = resolve(folder);
+const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css',
+  '.json':'application/json','.woff2':'font/woff2','.webp':'image/webp'};
+const server = createServer(async (req,res) => {
+  try {
+    const uri = new URL(req.url, 'http://localhost').pathname;
+    const file = resolve(root, '.' + uri + (uri.endsWith('/') ? 'index.html' : ''));
+    if (!file.startsWith(root + sep) || req.method !== 'GET') throw Error();
+    const body = await readFile(file);
+    res.writeHead(200, {'Content-Type':types[extname(file)] || 'application/octet-stream'});
+    res.end(body);
+  } catch {
+    res.writeHead(404, {'Content-Type':types['.html']});
+    res.end(await readFile(root + '/404.html'));
+  }
+});
+await new Promise(done => server.listen(0,'127.0.0.1',done));
+const base = 'http://127.0.0.1:' + server.address().port;
+const browser = await chromium.launch({executablePath, args:['--disable-dev-shm-usage']});
+console.log('Browser', browser.version());
+const pages = ['/contact/pl/', '/contact/'];
+const errors = [];
+async function open(url, width, options={}) {
+  console.log("Viewport",url,width,Object.keys(options).join(","));
+  const c = await browser.newContext({ viewport: {width, height:860}, ...options });
+  const page = await c.newPage();
+  page.setDefaultTimeout(4500);
+  const requests = [];
+  await c.route('**/*', r => {
+    const address = r.request().url();
+    if (address.startsWith(base + '/') && r.request().method() === 'GET') {
+      requests.push(new URL(address).pathname);
+      return r.continue();
+    }
+    errors.push(address);
+    return r.abort();
+  });
+  page.on('pageerror', e => errors.push(e.message));
+  const status = (await page.goto(base + url)).status();
+  if (options.javaScriptEnabled !== false) await page.evaluate(() => document.fonts.ready);
+  return {c,page,requests,status};
+}
+async function fit(p, label) {
+  const overflow = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  assert(overflow <= 0, label + ' overflows by ' + overflow);
+}
+async function audit(page) {
+  console.log("Axe audit");
+  const result = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
+  assert.deepEqual(result.violations.map(v => [v.id,v.nodes.map(n=>n.target)]), []);
+}
+try {
+  for (const url of pages) {
+    const { c,page:p,requests,status } = await open(url, 1440, {permissions:['clipboard-read','clipboard-write']});
+    assert.equal(status,200);
+    assert.equal(await p.locator('html').getAttribute('data-mode'),'lite');
+    assert(!requests.some(r=>/music\.json|cinematic\.css|contact-hero/.test(r)));
+    await fit(p, url);
+    await audit(p);
+    await p.keyboard.press('Tab');
+    assert.equal(await p.locator(':focus').getAttribute('href'),'#main');
+    await p.keyboard.press('Enter');
+    assert.equal(await p.locator(':focus').getAttribute('id'),'main');
+    await p.locator('#copy').click();
+    assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),'peter.lichwala@gmail.com');
+    await p.locator('.worlds summary').click();
+    await p.keyboard.press('Tab');
+    assert(await p.locator('.worlds a:focus').count());
+    await p.keyboard.press('Escape');
+    assert(await p.locator('.worlds summary:focus').count());
+    await p.locator('#find').click();
+    await p.waitForSelector('dialog[open] #query:focus');
+    await p.locator('#query').fill('POLSKO trwaj');
+    await p.waitForSelector('#songs a');
+    assert.equal(await p.locator('#songs a').first().getAttribute('href'),'https://open.spotify.com/track/5iMRuuSeevELqkcaErfB5X');
+    await audit(p);
+    await p.locator('#query').fill('polaci a cesi');
+    assert.equal(await p.locator('#songs a').count(),1);
+    await p.keyboard.press('ArrowDown');
+    assert(await p.locator('#songs a:focus').count());
+    await p.locator('#query').fill('000xyzxyz000');
+    assert.equal(await p.locator('#songs a').count(),0);
+    await p.keyboard.press('Escape');
+    await p.waitForSelector('#find:focus');
+    await p.evaluate(() => scrollTo(0,0));
+    for (let trial=1; trial<=10; trial++) {
+      if (trial===1 || trial===10) console.log("Mode switch",trial);
+      await p.locator('[data-pick="cinematic"]').click();
+      await p.waitForSelector('.fine');
+      assert.equal(await p.locator('.fine').count(),1);
+      assert.equal(await p.locator('.motes').count(),1);
+      await p.locator('[data-pick="lite"]').click();
+      assert.equal(await p.locator('.fine,.motes,link[href*="cinematic"]').count(),0);
+    }
+    await p.locator('[data-pick="cinematic"]').click();
+    console.log("Language and reduced motion");
+    await p.locator('.langs a:not([aria-current])').click();
+    await p.waitForURL(base + pages[1-pages.indexOf(url)]);
+    await p.waitForSelector('.fine');
+    await p.emulateMedia({reducedMotion:'reduce'});
+    await p.waitForSelector('[data-motion="still"]');
+    assert.equal(await p.locator('.motes').count(),0);
+    assert.equal(await p.evaluate(() => document.getAnimations().length),0);
+    await c.close();
+    const phone = await open(url,390, {hasTouch:true, isMobile:true});
+    await phone.page.tap('.compact summary');
+    await phone.page.waitForSelector('.compact a');
+    await audit(phone.page);
+    await phone.page.keyboard.press('Escape');
+    assert(await phone.page.locator('.compact summary:focus').count());
+    await phone.page.tap('[data-pick="cinematic"]');
+    await phone.page.waitForSelector('.fine');
+    assert(!phone.requests.some(r => r.endsWith('contact-hero.webp')));
+    await phone.page.tap('#find');
+    await phone.page.fill('#query','62933');
+    await phone.page.waitForSelector('#songs a');
+    await fit(phone.page,'mobile search');
+    await phone.c.close();
+    for (const width of [320,390,768,1024,1366]) {
+      const {c,page} = await open(url,width,{javaScriptEnabled:false});
+      await fit(page,url + width);
+      assert.equal(await page.locator('a[href^="mailto:"][href*="subject"]').count(),5);
+      assert(await page.locator('#address').isVisible());
+      assert(!(await page.locator('#find').isVisible()));
+      if (width <= 1024) await page.locator('.compact summary').click();
+      else await page.locator('.worlds summary').click();
+      assert(await page.locator('a[href$="#worlds"]:visible').count());
+      await page.evaluate(() => {document.documentElement.style.fontSize='200%';});
+      await fit(page,'200% ' + width);
+      await c.close();
+    }
+    const fallback = await open(url,320);
+    await fallback.page.addInitScript(() => {
+      Object.defineProperty(window,'localStorage',{get:()=>{throw new Error('storage unavailable')}});
+      Object.defineProperty(navigator,'clipboard',{value:undefined});
+    });
+    await fallback.page.route('**/music.json', r => r.abort());
+    await fallback.page.reload();
+    await fallback.page.locator('#copy').click();
+    assert.equal(await fallback.page.evaluate(()=>String(getSelection())), 'peter.lichwala@gmail.com');
+    await fallback.page.locator('[data-pick="cinematic"]').click();
+    await fallback.page.waitForSelector('.fine');
+    await fallback.page.locator('#find').click();
+    await fallback.page.waitForSelector('#alternative');
+    await fallback.c.close();
+    console.log(url,'OK: menus, email, keyboard, motion, touch, no JS, blocked storage, search, axe');
+  }
+  const missing = await open('/a/b/z/', 360);
+  assert.equal(missing.status,404);
+  await fit(missing.page,'404');
+  assert.equal(await missing.page.locator('main a').count(),2);
+  await missing.c.close();
+  assert.deepEqual(errors,[]);
+  console.log('404 and request policy OK');
+} finally {
+  await browser.close();
+  server.close();
+}

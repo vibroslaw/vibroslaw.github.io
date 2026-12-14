@@ -1,0 +1,16 @@
+---
+import Site from '../layouts/Site.astro';
+import {routes} from '../data/site';
+---
+<Site page="missing" lang="pl" title="404 — Veritas Humanum">
+  <section class="wrap missing">
+    <p class="overline">Veritas Humanum</p>
+    <h1>404</h1>
+    <h2>Nie znaleziono strony</h2>
+    <p lang="en">Page not found</p>
+    <div class="write">
+      <a class="action" href={routes.home.pl[1]}>Strona główna</a>
+      <a lang="en" class="action" href={routes.home.en[1]}>Home</a>
+    </div>
+  </section>
+</Site>

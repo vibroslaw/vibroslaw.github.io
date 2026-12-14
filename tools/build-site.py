@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""Build the bilingual pilot in isolation. No changes to DNS, Pages or the working tree."""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+from html.parser import HTMLParser
+import json
+import os
+from pathlib import Path
+import re
+import runpy
+import shutil
+import subprocess
+import sys
+import tempfile
+from urllib.parse import urljoin, urlsplit, unquote
+from xml.etree import ElementTree
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "tools/site"
+GATE = runpy.run_path(str(ROOT / "tools/prepare-release.py"))
+Blocked, digest = GATE["Blocked"], GATE["digest"]
+DOMAIN = "https://piotrlichwala.com"
+CONTACTS = {"/contact/": "en", "/contact/pl/": "pl"}
+
+
+def require(condition, message):
+    if not condition:
+        raise Blocked(message)
+
+
+def route(name):
+    return "/" + name.removesuffix("index.html")
+
+
+def path(url):
+    return url[1:] + ("index.html" if url.endswith("/") else "")
+
+
+def ownership(rows, old):
+    owners = {}
+    for row in rows:
+        url = row["route"]
+        require(url not in owners, "Duplicate route owner: " + url)
+        require(row["renderer"] in ("astro", "legacy"), "Unrecognised owner")
+        owners[url] = row["renderer"]
+    pages = {route(name) for name in old if name.endswith(".html")}
+    require(set(owners) == pages, "Route inventory mismatch")
+    require({k for k, v in owners.items() if v == "astro"} == set(CONTACTS), "Unexpected migration")
+    return {path(k) for k, v in owners.items() if v == "astro"}
+
+
+def combine(legacy, taken, emitted):
+    require(taken <= legacy.keys(), "Unknown replacement")
+    kept = {k: v for k, v in legacy.items() if k not in taken}
+    names = {k.casefold() for k in kept}
+    for name in emitted:
+        require(name.casefold() not in names, "Route collision: " + name)
+        names.add(name.casefold())
+        require(not GATE["EXCLUDED"].search(name), "Unapproved public path")
+        require(name in taken or name == "404.html" or
+                re.fullmatch(r"vh/(?:bundle/)?[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\.(?:css|js|webp|woff2|txt|json)", name),
+                "Unplanned rendered file")
+    require(taken | {"404.html", "vh/print.css", "vh/music.json"} <= emitted.keys(), "Incomplete renderer output")
+    return {**kept, **emitted}
+
+
+class Document(HTMLParser):
+    def __init__(self, file):
+        super().__init__()
+        self.tags = []
+        self.feed(file.read_text(encoding="utf-8"))
+        self.close()
+        self.ids = [a["id"] for _, a in self.tags if "id" in a]
+        self.links = {a["href"] for tag, a in self.tags if tag == "a" and a.get("href")}
+        self.refs = [a[k] for tag, a in self.tags for k in ["src", "href", "srcset"]
+                     if tag in {"link", "img", "script", "a", "source"} and a.get(k)]
+        self.canonical = [a["href"] for _, a in self.tags if a.get("rel") == "canonical"]
+        self.alt = [(a["hreflang"], a["href"]) for _, a in self.tags if a.get("hreflang") and a.get("rel") == "alternate"]
+        self.lang, = [a.get("lang") for tag, a in self.tags if tag == "html"]
+        self.refresh = [a["content"].split("url=")[-1] for _, a in self.tags if a.get("http-equiv", "").lower() == "refresh"]
+        self.meta = {a.get("name", a.get("property")): a.get("content") for tag, a in self.tags if tag == "meta"}
+
+    def handle_starttag(self, tag, attrs):
+        self.tags.append((tag, dict(attrs)))
+
+
+def contact_check(url, page, original):
+    require(original.links <= page.links, "A contact link was lost at " + url)
+    for mark in ["description", "og:title", "og:site_name", "og:description", "og:image", "twitter:image"]:
+        require(page.meta[mark] == original.meta[mark], "Contact metadata drift: " + mark)
+    old = {s for s in original.links if s.startswith("mailto:")}
+    require(len(old) == 6 and old == {s for s in page.links if s.startswith("mailto:")}, "Email or subject changed")
+    require(page.canonical == [DOMAIN + url] and page.meta["og:url"] == DOMAIN + url, "Incorrect contact canonical")
+    expected = [(lang, DOMAIN + slug) for slug, lang in CONTACTS.items()] + [("x-default", DOMAIN + "/contact/")]
+    require(sorted(page.alt) == sorted(expected), "Language alternates are incomplete")
+    require(len(set(page.ids)) == len(page.ids), "Duplicate id on contact page")
+    require("noindex" not in page.meta.get("robots", ""), "Contact indexing blocked")
+
+
+def audit(root, rows, expected, source=ROOT):
+    GATE["verify_output"](root, expected)
+    require((root / "CNAME").read_text().strip() == urlsplit(DOMAIN).netloc, "Unexpected CNAME")
+    pages = {route(k): Document(root / k) for k in expected if k.endswith(".html")}
+    canonical = Counter()
+    checks = 0
+    for row in rows:
+        url = row["route"]
+        page = pages[url]
+        require(page.lang == row["lang"], "Wrong document language: " + url)
+        require(set(row.get("anchors", [])) <= set(page.ids), "Lost fragment: " + url)
+        require(page.refresh == ([row["redirect"]] if "redirect" in row else []), "Redirect changed: " + url)
+        require(len(page.canonical) <= 1, "Multiple canonical URLs: " + url)
+        if not page.refresh:
+            canonical.update(page.canonical)
+        if url in CONTACTS:
+            contact_check(url, page, Document(source / path(url)))
+    require(all(n == 1 for n in canonical.values()), "Conflicting canonical URLs")
+    require("noindex" in pages["/404.html"].meta["robots"], "Error page must be noindex")
+    for url, page in pages.items():
+        for target in page.refs + page.refresh + [page.meta.get("og:image", "")]:
+            if not target:
+                continue
+            ref = urlsplit(urljoin(DOMAIN + url, target))
+            if ref.hostname not in {urlsplit(DOMAIN).netloc, "www.piotrlichwala.com"}:
+                continue
+            dest = unquote(ref.path)
+            require(path(dest) in expected, "Broken dependency on " + url + ": " + dest)
+            if ref.fragment and route(path(dest)) in pages:
+                require(unquote(ref.fragment) in pages[route(path(dest))].ids, "Broken anchor on " + url)
+            checks += 1
+    sitemap = [s.text for s in ElementTree.parse(root / "sitemap.xml").iterfind(".//{*}loc")]
+    require(len(sitemap) == len(set(sitemap)) and all(DOMAIN + u in sitemap for u in CONTACTS), "Sitemap mismatch")
+    for item in sitemap:
+        require(item.startswith(DOMAIN + "/") and pages[urlsplit(item).path].canonical == [item], "Non-canonical sitemap entry")
+    print(f"Verified {len(rows)} routes plus 404, {len(sitemap)} sitemap URLs, {checks} internal references, {len(expected)} files.")
+
+
+def render(job, legacy):
+    package = job / "renderer"
+    shutil.copytree(SITE, package)
+    catalog = job / "tracks.json"
+    subprocess.run([sys.executable, "-B", str(ROOT / "tools/catalog/check.py"), "--out", str(catalog)], check=True)
+    env = {**os.environ, "ASTRO_TELEMETRY_DISABLED": "1", "VH_INPUT": str(legacy), "VH_CATALOG": str(catalog)}
+    def npm(*args):
+        subprocess.run(["npm", *args], cwd=package, env=env, check=True)
+    npm("ci", "--ignore-scripts", "--no-fund", "--no-audit", "--prefer-offline")
+    npm("run", "check")
+    npm("run", "build")
+
+
+def build(args):
+    GATE["prepare"](ROOT)
+    records = GATE["read_policy"](ROOT)
+    old = {k: sha for k, (role, sha) in records.items() if role != "source"}
+    rows = json.loads((SITE / "migration/legacy-routes.json").read_text())
+    taken = ownership(rows, old)
+    rendered = json.loads((SITE / "migration/rendered.json").read_text())
+    expected = combine(old, taken, rendered)
+    if args.verify:
+        audit(args.verify, rows, expected)
+        return
+    dest = args.out
+    require(not dest.exists() and not dest.is_symlink() and ROOT not in dest.resolve().parents, "Choose a new path outside the checkout")
+    dest = dest.resolve()
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".vh-", dir=dest.parent) as temp:
+        job = Path(temp)
+        legacy = job / "original"
+        GATE["prepare"](ROOT, legacy)
+        render(job, legacy)
+        output = job / "renderer/dist"
+        GATE["verify_output"](output, rendered)
+        ready = job / "merged"
+        ready.mkdir()
+        for name in expected:
+            target = ready / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile((output if name in rendered else legacy) / name, target)
+        audit(ready, rows, expected)
+        if args.browser:
+            subprocess.run(["node", "tests/browser.mjs", str(ready), str(args.browser.resolve())],
+                           cwd=job / "renderer", check=True)
+            GATE["verify_output"](ready, expected)
+        require(not dest.exists() and not dest.is_symlink(), "Destination exists")
+        ready.rename(dest)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__)
+    choice = ap.add_mutually_exclusive_group(required=True)
+    choice.add_argument("--out", type=Path)
+    choice.add_argument("--verify", type=Path)
+    ap.add_argument("--browser", type=Path, help="Optional Chromium executable for --out")
+    args = ap.parse_args()
+    try:
+        if args.browser and args.verify:
+            ap.error("--browser runs with --out")
+        build(args)
+    except (ValueError, KeyError, TypeError, OSError, subprocess.CalledProcessError) as error:
+        print("Blocked:", error, file=sys.stderr)
+        sys.exit(1)
