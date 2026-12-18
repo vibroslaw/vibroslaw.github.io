@@ -22,3 +22,18 @@
  main .notes{padding:0}
  body:after{content:"VERITAS HUMANUM     /     piotrlichwala.com";display:block;margin-top:6mm;letter-spacing:.12em;font:10pt Georgia,serif}
 }
+/* Keep dark-mode browser defaults out of the paper and printable cards. */
+@media print{
+ html:root{color-scheme:only light!important;background:#fff!important}
+ body{background-color:#fff!important}
+ body.print-card main [data-card]{
+  width:98mm;min-height:114mm;max-width:100%;margin:15mm auto 0;border:1pt solid #725534;
+  padding:9mm;outline:1px solid #bba87d;outline-offset:-2.4mm;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact
+ }
+ body.print-card main [data-card] h3{font-size:20pt;line-height:1.1;margin:6mm 0 4mm}
+ body.print-card main [data-card] img{width:18mm;height:18mm;margin:0 auto 4mm}
+ body.print-card main [data-card] p{font-size:11pt;line-height:1.42}
+ body.print-card main [data-card] p.overline,body.print-card main [data-card] .card-foot{font-size:8pt;letter-spacing:.13em;color:#715525!important}
+ body.print-card main [data-card] small{font-size:8pt}
+}

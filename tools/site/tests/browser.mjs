@@ -192,6 +192,14 @@ try {
     await p.waitForSelector('#reward');
     assert.match(await p.innerText('#score'),/^3 \/ 3/);
     assert.equal(await p.locator('[data-card]').count(),1);
+    await p.evaluate(()=>{window.print=()=>{};});
+    await p.click('[data-print]');
+    await p.emulateMedia({media:'print'});
+    assert.equal(await p.evaluate(()=>getComputedStyle(document.documentElement).backgroundColor),'rgb(255, 255, 255)');
+    assert(await p.locator('[data-card]').isVisible());
+    assert(!await p.locator('form').isVisible());
+    await p.emulateMedia({media:'screen'});
+    await p.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
     await fit(p,target);
     await audit(p);
     await p.goBack();
