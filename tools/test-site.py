@@ -24,8 +24,12 @@ class PilotTests(unittest.TestCase):
         self.assertEqual(len([r for r in rows if r.get("redirect")]), 17)
         self.assertEqual(sum(len(r.get("event", [])) for r in rows), 8)
         result = combine(old, taken, rendered)
-        self.assertEqual({k for k in old if old[k] != result[k]}, taken)
+        self.assertEqual({k for k in old if old[k] != result[k]}, taken | site["AUGMENTED"])
         self.assertTrue(all(not k.startswith("tools/") for k in result))
+
+    def test_no_shadow_page(self):
+        for name in ["utwory/custom.txt","tracks/folder/extra/index.html","dummy/index.html","music/extra.html"]:
+            self.assertRaises(blocked, combine, old, taken, {**rendered,name:"f"*64})
 
     def test_unknown_route(self):
         self.assertRaises(blocked, ownership, rows[:-1], old)
@@ -42,7 +46,7 @@ class PilotTests(unittest.TestCase):
 
     def test_unexpected_payload(self):
         for path in ("catalog.csv", "vh/private.js", "vh/demo.mp4", "vh/input.zip", "vh/.env", "vh/../../extra.js"):
-            self.assertRaises(blocked, combine, old, taken, {**rendered, path:"b"})
+            self.assertRaises(blocked, combine, old, taken, {**rendered, path:"b"*64})
 
     def test_print_required(self):
         self.assertRaises(blocked, combine, old, taken, {k:v for k,v in rendered.items() if k != "vh/print.css"})

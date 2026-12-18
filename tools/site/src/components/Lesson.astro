@@ -1,0 +1,46 @@
+---
+import Icon from './Icon.astro';
+import {pilot as l} from '../data/lesson';
+import {type Person} from '../data/music';
+import {type Lang} from '../data/site';
+interface Props {lang:Lang;person:Person}
+const {lang,person}=Astro.props;
+if(person.key!==l.person||!person.songs.includes(l.track))throw Error('Lesson context missing');
+const pl=lang==='pl';
+const copy=l[lang];
+---
+<section class="editorial lesson" id="lesson" data-lesson={l.id} data-revision={l.revision}>
+  <div><p class="overline">{pl?'Krótka lekcja':'Mini lesson'}</p><h2>{copy.title}</h2>
+    <a href={person.path[lang]} class="text-link">{person.name}<Icon name="right" size={17}/></a>
+  </div>
+  <div class="lesson-body">
+    <h3>{pl?'Dokumenty z 1910 roku':'Documents from 1910'}</h3>
+    <p>{person[lang]} {copy.evidence}</p>
+    <a id="source" class="text-link source" target="_blank" rel="noopener noreferrer" href={person.source}>{person.cite}<Icon name="arrow" size={16}/></a>
+    <h3>{pl?'Interpretacja':'Interpretation'}</h3><p>{copy.thought}</p>
+    <h3>{pl?'Do rozmowy':'For discussion'}</h3><p>{copy.prompt}</p>
+    <details id="quiz" hidden>
+      <summary><Icon name="book"/>{pl?'Sprawdź się · 3 pytania':'Test yourself · 3 questions'}<Icon name="chevron" size={17}/></summary>
+      <p>{pl?'Trzy trafne odpowiedzi odblokują kartę do wydruku. Możesz poprawić każdą odpowiedź.':'Three correct answers unlock a printable card. You can try again as often as you like.'}</p>
+      <form autocomplete="off">
+        {copy.questions.map(([question,options,key,why],i)=>
+          <fieldset data-key={key}><legend>{i+1}. {question}</legend>
+            {options.map((o,j)=><label><input type="radio" required name={'q'+i} value={j}/>{o}</label>)}
+            <div class="why" hidden><strong></strong> {why} <a href="#source">{pl?'Źródło':'Source'}</a></div>
+          </fieldset>)}
+        <button class="action" type="submit">{pl?'Sprawdź odpowiedzi':'Check answers'}</button>
+        <p id="score" tabindex="-1" role="status"></p>
+      </form>
+      <div id="reward" hidden>
+        <article data-card={l.card} data-revision={l.revision}>
+          <img width="70" height="70" src="/vh/crest.webp" alt=""/>
+          <p class="overline">Veritas Humanum · I</p>
+          <h3>{person.name}</h3><p>{person[lang]}</p>
+          <p class="card-foot">POLSKO, TRWAJ · VIBROSŁAW</p>
+          <small>{person.cite} · {l.date}</small>
+        </article>
+        <button type="button" class="text-link" data-print>{pl?'Drukuj kartę':'Print card'}<Icon name="arrow"/></button>
+      </div>
+    </details>
+  </div>
+</section>

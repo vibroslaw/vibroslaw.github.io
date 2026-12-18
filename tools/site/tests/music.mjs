@@ -1,0 +1,35 @@
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import assert from 'node:assert/strict';
+import {match} from '../src/scripts/match.ts';
+const load=name=>JSON.parse(readFileSync(join(process.argv[2],name),'utf8'));
+const {rows}=load('vh/music.json');
+const verses=load('vh/lyrics.json');
+const tracks=rows.filter(r=>r.kind==='track');
+assert.equal(tracks.length,112);
+assert.equal(verses.length,0);
+for(const lang of ['pl','en']){
+  const result=q=>match(rows,q,lang).map(h=>h.entry);
+  const paths=q=>result(q).map(r=>r.path[lang]);
+  for(const t of tracks)assert.equal(result(t.title[lang])[0],t);
+  const titles=q=>result(q).filter(r=>r.kind==='track').map(r=>r.title[lang]);
+  for(const q of ['polsko trwaj','POLSKO, TRWAJ','polsko trwja'])assert.equal(titles(q)[0],'Polsko, trwaj');
+  assert.deepEqual(titles('303'),['303','Trzysta Trzy (Witold Urbanowicz)']);
+  assert.deepEqual(titles('trzysta trzy'),titles('303').reverse());
+  assert.equal(titles('polaci a cesi')[0],'Poláci a Češi');
+  assert.equal(titles('ket jo barat')[0],'Lengyel Magyar két jó barát');
+  assert.equal(titles('zo').length,2);
+  assert.equal(titles('Pilecki').length,3);
+  assert.equal(result('Pilecki').filter(r=>r.kind==='person').length,1);
+  assert.equal(titles('62933')[0],'Cień pod Numerem 62933');
+  assert.ok(!titles('4859').some(t=>t.includes('62933')));
+  assert.ok(paths('4859')[0].endsWith('/witold-pilecki/'));
+  for(const q of ['62934','4858','raport trwa','000xyzxyz000'])assert.deepEqual(result(q),[]);
+  for(const q of ['rap-ort','rap ort'])assert.equal(result(q)[0].kind,'series');
+  assert.ok(paths('raport').length>1);
+  assert.equal(titles('operacja witold')[0],'Operacja Witold');
+  const sample=[{path:tracks[1].path,anchor:'zwrotka-2',text:'próba techniczna dopasowania'}];
+  assert.equal(match(rows,'proba techniczna',lang,sample)[0].anchor,'zwrotka-2');
+  assert.deepEqual(match(rows,'proba techniczna',lang),[]);
+}
+console.log('112 exact titles in two languages, aliases, order, numeric IDs, omissions and lyric fixture OK');

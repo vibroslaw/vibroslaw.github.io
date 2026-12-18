@@ -81,7 +81,7 @@ try {
     await p.waitForSelector('dialog[open] #query:focus');
     await p.locator('#query').fill('POLSKO trwaj');
     await p.waitForSelector('#songs a svg');
-    assert.equal(await p.locator('#songs a').first().getAttribute('href'),'https://open.spotify.com/track/5iMRuuSeevELqkcaErfB5X');
+    assert.equal(await p.locator('#songs a').first().getAttribute('href'),url==='/contact/pl/'?'/utwory/polsko-trwaj/':'/tracks/polsko-trwaj/');
     await audit(p);
     await p.locator('#query').fill('polaci a cesi');
     assert.equal(await p.locator('#songs a').count(),1);
@@ -153,6 +153,69 @@ try {
     await fallback.page.waitForSelector('#alternative');
     await fallback.c.close();
     console.log(url,'OK: menus, email, keyboard, motion, touch, no JS, blocked storage, search, axe');
+  }
+  for(const pl of [true,false]) {
+    const directory=pl?'/szukaj/':'/search/';
+    const prefix=pl?'/utwory/':'/tracks/';
+    const target=prefix+'polsko-trwaj/';
+    const {page:p,c,requests}=await open(directory,pl?1440:390,{hasTouch:true,permissions:['clipboard-read','clipboard-write']});
+    assert.equal(await p.locator('#az .row-track').count(),112);
+    await fit(p,directory);
+    await audit(p);
+    await p.locator('[data-search]').tap();
+    await p.fill('#query','polsko trwaj');
+    await p.waitForSelector('#songs a');
+    assert.equal(await p.locator('#songs a').first().getAttribute('href'),target);
+    if(pl){await p.keyboard.press('ArrowDown');await p.keyboard.press('Enter');}
+    else await p.locator('#songs a').first().tap();
+    await p.waitForURL(base+target);
+    await p.waitForSelector('[data-share]');
+    assert.equal(await p.locator('.listen a').getAttribute('href'),'https://open.spotify.com/track/5iMRuuSeevELqkcaErfB5X');
+    assert.equal(await p.locator('#film,#lyrics,video,iframe').count(),0);
+    assert.equal(await p.locator('.movement').count(),4);
+    assert.equal(await p.locator('#tracks .row-track').count(),17);
+    assert.equal(await p.locator('.langs a:not([aria-current])').getAttribute('href'),(pl?'/tracks/':'/utwory/')+'polsko-trwaj/');
+    await p.click('[data-share]');
+    assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),'https://piotrlichwala.com'+target);
+    await p.click('[data-pick=cinematic]');
+    await p.waitForSelector('.motes');
+    assert(!requests.some(r=>r.includes('contact-hero')||r.includes('letter')||r.includes('lyrics.json')));
+    await p.click('[data-pick=lite]');
+    assert.equal(await p.locator('.motes').count(),0);
+    await p.locator('#quiz summary').click();
+    for(const [i,v] of [0,2,0].entries())await p.check('input[name=q'+i+'][value="'+v+'"]');
+    await p.click('#quiz [type=submit]');
+    assert.match(await p.innerText('#score'),/^2 \/ 3/);
+    assert.equal(await p.locator('#reward:visible').count(),0);
+    await p.check('input[name=q0][value="1"]');
+    await p.click('#quiz [type=submit]');
+    await p.waitForSelector('#reward');
+    assert.match(await p.innerText('#score'),/^3 \/ 3/);
+    assert.equal(await p.locator('[data-card]').count(),1);
+    await fit(p,target);
+    await audit(p);
+    await p.goBack();
+    await p.waitForSelector('#search[open] #songs a');
+    assert.equal(await p.inputValue('#query'),'polsko trwaj');
+    await p.fill('#query','Pilecki');
+    assert.equal(await p.locator('#songs a').count(),4);
+    await p.locator('#songs a').first().click();
+    await p.waitForURL(base+(pl?'/osoby/':'/people/')+'witold-pilecki/');
+    assert.equal(await p.locator('.row-track').count(),3);
+    await audit(p);
+    await p.goto(base+prefix+'elzbieta-zawacka-zo-cisza-ktora-walczy-sztab-series-version/');
+    for(const width of [320,360,390,412,768,820,1024,1280,1440]){
+      await p.setViewportSize({width,height:810});
+      await fit(p,'long single '+width);
+    }
+    await c.close();
+    const off=await open(directory,320,{javaScriptEnabled:false});
+    assert.equal(await off.page.locator('#az .row-track').count(),112);
+    await off.page.locator('#az a[href="'+target+'"]').click();
+    await off.page.waitForURL(base+target);
+    assert(await off.page.locator('.listen a').isVisible());
+    await off.c.close();
+    console.log(directory,'keyboard, touch, back, tracks, quiz, sources, responsive layout and a11y OK');
   }
   const missing = await open('/a/b/z/', 360);
   assert.equal(missing.status,404);

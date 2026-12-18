@@ -2,8 +2,9 @@
 import {routes, worlds, primary, labels, languages, type Lang} from '../data/site';
 import Brand from './Brand.astro';
 import Icon from './Icon.astro';
-interface Props { lang: Lang; page: 'contact' | 'missing' }
-const { lang, page } = Astro.props;
+interface Props { lang: Lang; page: 'contact' | 'missing' | 'music'; pair?: Record<Lang,string> }
+const catalog=Astro.props.lang==='pl'?'/szukaj/':'/search/';
+const { lang, page, pair } = Astro.props;
 const t = labels[lang];
 ---
 <a class="skip" href="#main">{t.skip}</a>
@@ -20,9 +21,10 @@ const t = labels[lang];
       {primary.map(k => <a href={routes[k][lang][1]} aria-current={page===k ? 'page' : undefined}>{routes[k][lang][0]}</a>)}
     </nav>
     <div class="tools">
-      <button type="button" id="find" aria-label={t.search} aria-haspopup="dialog" aria-controls="search" hidden><Icon name="search" size={23}/></button>
+      <noscript><a href={catalog} aria-label={t.search}><Icon name="search"/></a></noscript>
+      <button type="button" id="find" aria-label={lang==='pl'?'Szukaj utworu':'Search music'} aria-haspopup="dialog" aria-controls="search" hidden><Icon name="search" size={21}/><span>{lang==="pl"?"Szukaj utworu":"Search music"}</span></button>
       <nav class="langs" aria-label={t.lang}>
-        {languages.map(k => <a lang={k} hreflang={k} href={routes[page === 'missing' ? 'home' : 'contact'][k][1]} aria-current={k === lang && page !== 'missing' ? 'page' : undefined}>{k.toUpperCase()}</a>)}
+        {languages.map(k => <a lang={k} hreflang={k} href={pair?.[k] ?? routes[page === 'missing' ? 'home' : 'contact'][k][1]} aria-current={k === lang && page !== 'missing' ? 'page' : undefined}>{k.toUpperCase()}</a>)}
       </nav>
       <details class="compact">
         <summary aria-label={t.menu}><Icon name="menu" size={24}/><Icon name="close" size={24}/></summary>
@@ -43,14 +45,16 @@ const t = labels[lang];
     <button type="button" data-close aria-label={t.close}><Icon name="close" size={24}/></button>
   </div>
   <label class="field"><Icon name="search" size={23}/><input id="query" type="search" autocomplete="off" maxlength="100" aria-label={t.placeholder} placeholder={t.placeholder}/></label>
-  <p role="status" id="status"></p>
-  <template id="external-mark"><Icon name="arrow" size={17}/></template>
+  <div class="status-bar"><p role="status" id="status"></p><a href={catalog}>{lang==='pl'?'Katalog A–Z':'Browse A–Z'}</a></div>
+  <template id="external-mark"><Icon name="right" size={17}/></template>
   <div class="results">
     <section id="page-links">
       <h3 class="overline">{t.pages}</h3>
       {Object.values(routes).map(r => <a href={r[lang][1]}>{r[lang][0]}<Icon name="right" size={17}/></a>)}
     </section>
-    <section id="songs" hidden><h3 class="overline">{t.tracks}</h3><div></div></section>
-    <a id="alternative" hidden href={routes.music[lang][1]}>{t.fail} <Icon name="right" size={17}/></a>
+    <section id="songs" hidden aria-label={t.tracks}><div></div>
+      <button id="more" hidden>{lang==='pl'?'Pokaż wszystkie wyniki':'Show all results'}</button>
+    </section>
+    <a id="alternative" hidden href={catalog}>{t.fail} <Icon name="right" size={17}/></a>
   </div>
 </dialog>

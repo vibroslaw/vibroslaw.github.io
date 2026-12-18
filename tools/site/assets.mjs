@@ -2,7 +2,7 @@
 import { mkdir, readFile, copyFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { z } from 'zod';
+
 
 const source = process.env.VH_INPUT;
 const music = process.env.VH_CATALOG;
@@ -47,11 +47,24 @@ for (const [from, name, variant, subsets] of [
 await copyFile('src/styles/cinematic.css', out + 'cinematic.css');
 await copyFile('src/styles/print.css', out + 'print.css');
 
-// No private registry, lyrics, draft descriptions or media in this navigation index.
-const clean = z.string().min(1).max(240).regex(/^[^<>\u0000-\u001f]+$/);
-const track = z.object({title: clean, release: clean, terms: z.array(clean).nonempty(),
-  listen: z.object({url: z.url().regex(/^https:\/\/open\.spotify\.com\/track\/[a-zA-Z0-9]{22}$/)})});
-const rows = z.array(track).nonempty().parse(JSON.parse(await readFile(music, 'utf8')));
-const index = rows.map(r => ({ title: r.title, album: r.release.replace('Pamięc ma imiona', 'Pamięć ma imiona'),
-  terms: r.terms, url: r.listen.url }));
-await writeFile(out + 'music.json', JSON.stringify(index));
+// Approved public release art only. Never request third-party assets during the build.
+const rows=JSON.parse(await readFile(music,'utf8'));
+for(const id of new Set(rows.map(s=>s.releaseId))){
+  if(!/^rel-[a-z0-9-]+$/.test(id))throw Error('Bad artwork key');
+  const key=id.slice(4);
+  const file='covers/'+key+'.webp';
+  await copyFile(file,out+'c-'+key+'.webp');
+  await image('t-'+key,file,104,81,14000);
+}
+await image('studio',asset('heroes/music-hero.webp'),1400,77,235000);
+
+// Keep the four fallback pages intact in the checkout, augment the rendered copies only.
+for (const folder of ['', 'pl/', 'music/', 'music/pl/']) {
+  const original = await readFile(join(source,folder,'index.html'),'utf8');
+  const pl=folder.endsWith('pl/');
+  const cta=pl?'<a class="vh-button secondary" href="/szukaj/">Szukaj utworu</a>':'<a class="vh-button secondary" href="/search/">Search music</a>';
+  const page=original.replace(/(<div class="vh-actions">\s*<a class="vh-button"[^>]*>[^<]*<\/a>)/,'$1 '+cta);
+  if(original===page) throw Error('Update directory link on '+folder);
+  await mkdir(join('public',folder),{recursive:true});
+  await writeFile(join('public',folder,'index.html'),page);
+}

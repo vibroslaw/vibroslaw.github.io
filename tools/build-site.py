@@ -51,7 +51,13 @@ def ownership(rows, old):
     return {path(k) for k, v in owners.items() if v == "astro"}
 
 
+AUGMENTED = {"index.html", "pl/index.html", "music/index.html", "music/pl/index.html", "sitemap.xml"}
+MUSIC = re.compile(r"(?:(?:utwory|tracks|osoby|people|albumy|albums)/[a-z0-9-]+|szukaj|search|(?:niepodlegla|unbroken)(?:/pl)?)/index\.html")
+
+
 def combine(legacy, taken, emitted):
+    taken = taken | AUGMENTED
+    require(all(re.fullmatch(r"[a-f0-9]{64}", sha) for sha in emitted.values()), "Invalid rendered digest")
     require(taken <= legacy.keys(), "Unknown replacement")
     kept = {k: v for k, v in legacy.items() if k not in taken}
     names = {k.casefold() for k in kept}
@@ -59,10 +65,10 @@ def combine(legacy, taken, emitted):
         require(name.casefold() not in names, "Route collision: " + name)
         names.add(name.casefold())
         require(not GATE["EXCLUDED"].search(name), "Unapproved public path")
-        require(name in taken or name == "404.html" or
+        require(name in taken or name == "404.html" or MUSIC.fullmatch(name) or
                 re.fullmatch(r"vh/(?:bundle/)?[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\.(?:css|js|webp|woff2|txt|json)", name),
                 "Unplanned rendered file")
-    require(taken | {"404.html", "vh/print.css", "vh/music.json"} <= emitted.keys(), "Incomplete renderer output")
+    require(taken | {"404.html", "vh/print.css", "vh/music.json", "vh/lyrics.json", "szukaj/index.html", "search/index.html"} <= emitted.keys(), "Incomplete renderer output")
     return {**kept, **emitted}
 
 
@@ -116,6 +122,42 @@ def audit(root, rows, expected, source=ROOT):
             canonical.update(page.canonical)
         if url in CONTACTS:
             contact_check(url, page, Document(source / path(url)))
+    new_pages = {route(name) for name in expected if MUSIC.fullmatch(name)}
+    for name in AUGMENTED - {"sitemap.xml"}:
+        old = Document(source / name)
+        current = pages[route(name)]
+        cta = "/szukaj/" if current.lang == "pl" else "/search/"
+        require(old.links | {cta} == current.links and old.canonical == current.canonical
+                and old.alt == current.alt and old.meta == current.meta, "Unplanned landing edit: " + name)
+    songs = json.loads((ROOT / "tools/catalog/music.json").read_text())["recordings"]
+    slugs = json.loads((SITE / "src/data/slugs.json").read_text())
+    people = json.loads((SITE / "src/data/people.json").read_text())
+    require(len(new_pages) == 2 * (len(songs) + len(people) + 6), "Incomplete music inventory")
+    for url in new_pages:
+        page = pages[url]
+        canonical.update(page.canonical)
+        require(page.canonical == [DOMAIN + url] and page.meta["og:url"] == DOMAIN + url
+                and page.meta["description"] and "noindex" not in page.meta.get("robots", ""), "Music SEO: " + url)
+        require(len(page.ids) == len(set(page.ids)), "Duplicate music id at " + url)
+        require(sum(tag == "h1" for tag, a in page.tags) == 1, "Heading count at " + url)
+        pair = dict(page.alt)
+        require(len(page.alt) == 3 and set(pair) == {"pl","en","x-default"}
+                and pair["x-default"] == pair["en"] and pair[page.lang] == DOMAIN + url, "Hreflang: " + url)
+        for lang in ("pl","en"):
+            peer = pages[urlsplit(pair[lang]).path]
+            require(peer.lang == lang and dict(peer.alt) == pair, "Missing reciprocal link")
+    index = json.loads((root / "vh/music.json").read_text())
+    for lang, folder, az in (("pl","utwory","/szukaj/"),("en","tracks","/search/")):
+        paths = {row["path"][lang] for row in index["rows"] if row["kind"] == "track"}
+        require(len(paths) == len(songs) and paths <= pages[az].links, "Search catalogue drift")
+        for song in songs:
+            url = "/" + folder + "/" + slugs[song["id"]] + "/"
+            require(url in paths and "https://open.spotify.com/track/" + song["trackId"] in pages[url].links,
+                    "Invalid recording target at " + url)
+            if song["id"] == "trk-np-017":
+                doc = pages[url]
+                require("film" not in doc.ids and not any(tag in {"iframe","video"} for tag, _ in doc.tags)
+                        and not any("watch?v=" in a or "youtu.be/" in a for a in doc.links), "Public media boundary")
     require(all(n == 1 for n in canonical.values()), "Conflicting canonical URLs")
     require("noindex" in pages["/404.html"].meta["robots"], "Error page must be noindex")
     for url, page in pages.items():
@@ -132,22 +174,38 @@ def audit(root, rows, expected, source=ROOT):
             checks += 1
     sitemap = [s.text for s in ElementTree.parse(root / "sitemap.xml").iterfind(".//{*}loc")]
     require(len(sitemap) == len(set(sitemap)) and all(DOMAIN + u in sitemap for u in CONTACTS), "Sitemap mismatch")
+    previous = {s.text for s in ElementTree.parse(source / "sitemap.xml").iterfind(".//{*}loc")}
+    require(set(sitemap) == previous | {DOMAIN + u for u in new_pages}, "Incorrect sitemap delta")
     for item in sitemap:
         require(item.startswith(DOMAIN + "/") and pages[urlsplit(item).path].canonical == [item], "Non-canonical sitemap entry")
-    print(f"Verified {len(rows)} routes plus 404, {len(sitemap)} sitemap URLs, {checks} internal references, {len(expected)} files.")
+    print(f"Verified {len(rows)} existing + {len(new_pages)} new routes plus 404, {len(sitemap)} sitemap URLs, {checks} internal references, {len(expected)} files.")
+
+
+def prepare_music(catalog):
+    checker = runpy.run_path(str(ROOT / "tools/catalog/check.py"))
+    data = checker["checked_data"]()
+    songs = checker["project"](data)
+    aliases = {s["id"]: s["aliases"] for s in data["recordings"]}
+    keys = ("id", "title", "kind", "date", "aliases", "source", "albumId", "count")
+    releases = {r["id"]: {k: r[k] for k in keys} for r in data["releases"]}
+    for song in songs:
+        song["aliases"] = aliases[song["id"]]
+        song["edition"] = releases[song["releaseId"]]
+    catalog.write_text(json.dumps(songs), encoding="utf-8")
 
 
 def render(job, legacy):
     package = job / "renderer"
     shutil.copytree(SITE, package)
     catalog = job / "tracks.json"
-    subprocess.run([sys.executable, "-B", str(ROOT / "tools/catalog/check.py"), "--out", str(catalog)], check=True)
+    prepare_music(catalog)
     env = {**os.environ, "ASTRO_TELEMETRY_DISABLED": "1", "VH_INPUT": str(legacy), "VH_CATALOG": str(catalog)}
     def npm(*args):
         subprocess.run(["npm", *args], cwd=package, env=env, check=True)
     npm("ci", "--ignore-scripts", "--no-fund", "--no-audit", "--prefer-offline")
     npm("run", "check")
     npm("run", "build")
+    subprocess.run(["node", "tests/music.mjs", "dist"], cwd=package, env=env, check=True)
 
 
 def build(args):

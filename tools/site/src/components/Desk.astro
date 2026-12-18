@@ -1,0 +1,14 @@
+---
+import {catalogue} from '../data/music';
+import {type Lang} from '../data/site';
+import Icon from './Icon.astro';
+import Mode from './Mode.astro';
+interface Props {lang:Lang;home?:boolean}
+const {lang,home}=Astro.props;
+---
+<div class="soundstage" aria-hidden="true"><div class="scene music-scene"><div class="light"></div></div></div>
+<div class="wrap deck">
+  {home?<span class="overline">Vibrosław</span>:
+    <a class="back-catalogue" href={catalogue[lang]}><Icon name="previous" size={17}/>{lang==='pl'?'Katalog utworów':'Music catalogue'}</a>}
+  <Mode {lang}/>
+</div>

@@ -1,0 +1,9 @@
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {urls} from '../data/music';
+import type {APIRoute} from 'astro';
+export const GET:APIRoute = ({site}) => {
+  const original=readFileSync(join(process.env.VH_INPUT!, 'sitemap.xml'), 'utf8');
+  const extra=urls.map(url=>'  <url><loc>'+new URL(url,site).href+'</loc></url>').join('\n');
+  return new Response(original.replace('</urlset>',extra+'\n</urlset>'),{headers:{'Content-Type':'application/xml'}});
+};

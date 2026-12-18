@@ -1,0 +1,88 @@
+---
+import {mail,routes,type Lang} from '../data/site';
+import {actLabel,catalogue,contents,pad,time,finalEn,tracks,type Album,type Track} from '../data/music';
+import Icon from './Icon.astro';
+import Desk from './Desk.astro';
+import TrackList from './TrackList.astro';
+import Lesson from './Lesson.astro';
+interface Props {lang:Lang;song?:Track;album:Album}
+const {lang,song,album:a}=Astro.props;
+const pl=lang==='pl';
+const list=contents(a);
+const title=song?.title??a.title;
+const prev=song?list[song.position-2]:undefined;
+const next=song?list[song.position]:undefined;
+const person=song?.profiles.find(p=>p.kind==='subject');
+const lesson=song?.profiles.find(p=>p.kind==='lesson');
+const intro=song?.descriptionPl?(pl?song.descriptionPl:finalEn):undefined;
+const format=a.kind==='single'?(pl?'Singiel':'Single'):(song?(pl?'Utwór ':'Track ')+pad(song.position)+' / '+pad(a.count):'Album');
+const length=time(song?song.durationMs:list.reduce((n,t)=>n+t.durationMs,0));
+const world=a.world==='raport'?routes.raport:a.world==='sztab'?routes.sztab:undefined;
+const selected=song?.media;
+---
+<section class="record-hero" aria-labelledby="name">
+  <Desk {lang}/>
+  <div class="wrap record">
+    <div class="sleeve" aria-hidden="true">
+      <div class="disc"><div></div></div>
+      <div class="cover"><img alt="" fetchpriority="high" width="640" height="640" src={a.cover}/></div>
+    </div>
+    <div class="record-info">
+      <p class="overline cue"><i></i>{format}{song?.act&&<><b>◆</b>{actLabel(song.act,lang)}</>}</p>
+      <h1 id="name" class:list={{long:title.length>21,verylong:title.length>35}}>{title}</h1>
+      {song&&a.path&&<a class="album-title" href={a.path[lang]}>{a.title}<Icon name="arrow" size={16}/></a>}
+      <p class="stamp"><a href={routes.author[lang][1]}>VIBROSŁAW</a><i></i>{a.date.slice(0,4)}<i></i>{length}
+        {song?.advisory&&<small class="warning">Explicit</small>}</p>
+      <div class="listen">
+        <a class="action" href={song?.listen.url??a.listen} target="_blank" rel="noopener noreferrer"><Icon name="play" size={19}/>{pl?'Słuchaj w Spotify':'Listen on Spotify'}</a>
+        <button hidden type="button" data-share><Icon name="link" size={20}/>{pl?'Kopiuj link':'Copy link'}</button>
+        <div class="share-status" role="status"></div>
+      </div>
+    </div>
+  </div>
+  <nav class="wrap chapters" aria-label={pl?'Na tej stronie':'On this page'}>
+    {intro&&<a href="#about">{pl?'O utworze':'About this track'}</a>}
+    {person&&<a href="#story">{pl?'Postać':'History'}</a>}
+    {selected?.lyrics&&<a href="#lyrics">{pl?'Tekst':'Lyrics'}</a>}
+    {selected?.film&&<a href="#film">{pl?'Film':'Video'}</a>}
+    {lesson&&<a href="#lesson">{pl?'Krótka lekcja':'Mini lesson'}</a>}
+    {a.path?<a href="#tracks">{pl?'Lista utworów':'Track list'}</a>:<a href={catalogue[lang]+'#singles'}>{pl?'Wszystkie single':'All singles'}</a>}
+    <a class="other-services" href={a.source} target="_blank" rel="noopener noreferrer">{pl?'Inne serwisy':'Other platforms'}<Icon name="arrow" size={14}/></a>
+  </nav>
+</section>
+<div class="wrap body-music">
+  {intro&&<section id="about" class="editorial"><h2>{pl?'O utworze':'About this track'}</h2><p>{intro}</p></section>}
+  {person&&<section id="story" class="editorial">
+    <div><p class="overline">{pl?'Historia':'History'}</p><h2>{person.name}</h2></div>
+    <div><p>{person[lang]}</p>
+      <a class="text-link" href={person.path[lang]}>{pl?'Źródło i powiązane nagrania':'Source and related tracks'}<Icon name="right" size={18}/></a>
+      {song?.id==='trk-np-010'&&<a class="text-link" href={mail(pl?'List z końca świata – prośba o podgląd kuratorski':'List z końca świata – curator preview request')}>
+        {pl?'Zapytaj o podgląd kuratorski filmu':'Request a curator preview of the film'}<Icon name="mail" size={17}/></a>}
+    </div>
+  </section>}
+  {selected?.lyrics&&<section class="editorial" id="lyrics">
+    <h2>{pl?'Tekst':'Lyrics'}</h2>
+    <div lang={selected.lyrics.language}>{selected.lyrics.sections.map(v=>
+      <p id={v.anchor} tabindex="-1">{v.lines.map(line=><>{line}<br/></>)}</p>)}</div>
+  </section>}
+  {selected?.film&&<section id="film" class="editorial"><h2>{pl?'Film':'Video'}</h2>
+    <a class="text-link" href={selected.film.url} rel="noopener noreferrer" target="_blank">{pl?'Obejrzyj w YouTube':'Watch on YouTube'}<Icon name="arrow"/></a>
+  </section>}
+  {lesson&&<Lesson {lang} person={lesson}/>}
+  {song&&(prev||next)&&<nav class="adjacent" aria-label={pl?'Nawigacja po albumie':'Album navigation'}>
+    {prev&&<a href={prev.path[lang]}><Icon name="previous"/><div><span>{pl?'Poprzedni utwór':'Previous track'}</span>{prev.title}</div></a>}
+    {next&&<a href={next.path[lang]}><div><span>{pl?'Następny utwór':'Next track'}</span>{next.title}</div><Icon name="right"/></a>}
+    {!next&&a.path&&<a href={a.path[lang]}><div><span>{pl?'Cały album':'Full album'}</span>{a.title}</div><Icon name="disc"/></a>}
+  </nav>}
+  {a.path&&<section class="editorial album-detail" id="tracks">
+    <div><p class="overline">{song?'Album':pl?'Lista utworów':'Track list'}</p>
+      <h2>{song?<a href={a.path[lang]}>{a.title}</a>:pl?'Utwory':'Tracks'}</h2>
+      {world&&<a class="text-link" href={world[lang][1]}>{world[lang][0]}<Icon name="right"/></a>}
+    </div>
+    <TrackList {lang} {list} albumView current={song}/>
+  </section>}
+  {!a.path&&<section class="editorial">
+    <div><p class="overline">Vibrosław</p><h2>{pl?'Inne single':'More singles'}</h2></div>
+    <TrackList {lang} list={tracks.filter(t=>t!==song&&!t.album.path).slice(0,4)}/>
+  </section>}
+</div>

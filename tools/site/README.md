@@ -1,4 +1,4 @@
-# Veritas Humanum · bilingual pilot
+# Veritas Humanum · music and contact pages
 
 This project builds a separate static candidate. It never updates Pages, DNS, the existing contact HTML or the live domain. The old release process in `tools/RELEASE.md` remains the fallback. The reviewed stage 3 catalogue supplies public listening metadata only.
 
@@ -10,20 +10,20 @@ Use an unmodified checkout, Python 3.10+, Node 24 and npm 11. The reference buil
 python3 -B tools/test-release.py
 python3 -B tools/catalog/test.py
 python3 -B tools/test-site.py
-python3 -B tools/build-site.py --out ../veritas-4 --browser /absolute/path/to/chromium
-python3 -B tools/build-site.py --verify ../veritas-4
-python3 -m http.server 8000 --bind 127.0.0.1 --directory ../veritas-4
+python3 -B tools/build-site.py --out ../veritas-5 --browser /absolute/path/to/chromium
+python3 -B tools/build-site.py --verify ../veritas-5
+python3 -m http.server 8000 --bind 127.0.0.1 --directory ../veritas-5
 ```
 
-Open /contact/pl/ and /contact/. A local static server can serve /404.html directly. The browser suite also simulates a nested missing address with an HTTP 404 response. A generic Python server uses its built-in response at arbitrary missing addresses. Check the real server after a separately approved deployment.
+Open /szukaj/, /search/, /utwory/polsko-trwaj/, /tracks/polsko-trwaj/, /contact/pl/ and /contact/. A local static server can serve /404.html directly. The browser suite also simulates a nested missing address with an HTTP 404 response. A generic Python server uses its built-in response at arbitrary missing addresses. Check the real server after a separately approved deployment.
 
 Omit the browser argument for a build without interactive tests. Use the full command before handoff. The optional test runner opens a loopback server, blocks requests outside the test origin and never dispatches an email. The print stylesheet is served separately. Print each contact URL to A4 with browser headers and footers off. All guide details should appear without expanding them first.
 
 ## Control points
 
 - `tools/release-files.tsv` pins every input. All files in this directory are source only. The old builder restores the reviewed fallback into a temporary directory.
-- `migration/legacy-routes.json` maps original routes to a renderer, document language, retained IDs, redirects and event parameters. Existing dependencies and unmodified destinations are retained byte for byte. Only the two contacts change owner. Each is rendered from Contact.astro.
-- `assets.mjs` consumes the named local photographs, icon and signature and generates sized WebP files, locally served Latin and Latin Extended fonts with licenses, separate stylesheets and a public search index. The full contact picture is requested on larger screens only after explicit Cinematic selection. Music searches open an existing track directly on Spotify. No unreleased entries, editorial workflow or song text is imported.
+- `migration/legacy-routes.json` maps original routes to a renderer, document language, retained IDs, redirects and event parameters. Existing dependencies and unmodified destinations are retained byte for byte. Only the two contacts change owner. Each is rendered from Contact.astro. Four pages get an additive search link in the rendered copy. The sitemap preserves prior entries and includes every new canonical music route.
+- `assets.mjs` consumes the named local photographs, icon and signature and generates sized WebP files, locally served Latin and Latin Extended fonts with licenses, separate stylesheets and a public search index. The full contact picture is requested on larger screens only after explicit Cinematic selection. Search results point to the bilingual recording pages. Their listening links open individual recordings on Spotify. No editorial data is imported.
 - `src/styles/theme.css` has shared spacing, typography and accent rules. Use .world-surface with a reviewed data-world key. Some presets are reserved for future releases. Only existing public routes appear in the menus.
 - A plain visit writes no preferences. After interaction, siteCinematicMode and siteReducedMotion share existing browser settings with legacy pages. The system motion preference wins. No tracker or external media player is included here.
 - `migration/rendered.json` pins every generated filename and SHA-256 digest. Mismatches, output collisions, unexpected paths, missing anchors, duplicate canonical URLs, missing links, altered message subjects and sitemap drift stop packaging. The output directory appears only after verification.
@@ -31,6 +31,15 @@ Omit the browser argument for a build without interactive tests. Use the full co
 
 ## Reviewing a change
 
-Copy this source directory to a disposable workspace outside the repository. Run the fallback builder there from the checkout using a new sibling destination and run the catalogue validator with --out to a separate JSON file. In the disposable source copy set VH_INPUT to the absolute fallback directory and VH_CATALOG to the validated JSON path. Set ASTRO_TELEMETRY_DISABLED=1. Run npm ci --ignore-scripts, npm run check and npm run build. Review dist, test links, inspect the two languages and print output. Update individual rendered hashes only after review. Update the matching source checksums, including the hash of the rendered manifest, then reproduce the build from a clean checkout. Keep nonpublic evidence outside Git.
+Copy this source directory to a disposable workspace outside the repository. Run the fallback builder there from the checkout using a new sibling destination and call prepare_music from tools/build-site.py on a new JSON path outside the checkout. This validates the catalog and passes the public releases and aliases to the renderer. In the disposable source copy set VH_INPUT to the absolute fallback directory and VH_CATALOG to the validated JSON path. Set ASTRO_TELEMETRY_DISABLED=1. Run npm ci --ignore-scripts, npm run check and npm run build. Review dist, test links, inspect the two languages and print output. Update individual rendered hashes only after review. Update the matching source checksums, including the hash of the rendered manifest, then reproduce the build from a clean checkout. Keep nonpublic evidence outside Git.
 
 The browser suite covers simulated layouts, keyboard, touch, search, navigation, motion, denied storage, absent JavaScript and automated accessibility checks. Real devices, human assistive-technology testing and provider-side availability remain separate tests.
+
+## Recording catalogue
+
+- Keep the artist's existing release and recording IDs. Never derive published paths again when display titles change. Allocate one stable slug per recording in src/data/slugs.json. Album language paths live in src/data/music.ts. A single is represented by its recording. PL and EN are page languages.
+- covers/ holds 640px WebP editions of the artist's artwork from the corresponding public HyperFollow pages. Each filename uses the matching release ID without rel-. Source links are in tools/catalog/music.json. Thumbnails are generated locally.
+- src/data/people.json contains the reviewed subject and lesson relationships, bilingual context, and the reference for each fact. Each person appears once across editions. The pilot lesson and card have separate revision data in src/data/lesson.ts. The quiz keeps answers in memory until the visitor leaves. There are no accounts, scores in storage, or automatic enrolments.
+- Keep all unpublished work outside this repository. src/data/media.json accepts only public media keyed by recording ID. For approved lyrics supply approved=true, language and sections with unique anchor, lines and searchable. Indexing is a separate permission per section. For an authorised film supply approved=true, visibility=public and the reviewed YouTube watch URL. Two blocked track IDs require an explicit code review before any film can be added. Do not infer permissions from dates.
+- src/scripts/match.ts and search.ts run locally. Queries are never sent to a server. Opening the dialog loads /vh/music.json. The separate lyrics index is not requested when empty. Browser history temporarily restores the last view on Back. With scripts disabled use the complete directory and ordinary links.
+- Tests in tests/music.mjs pin exact titles, aliases, numeric precision and an empty public lyrics index at this milestone. Test counts, indexes and route expectations should change together with reviewed content. tests/browser.mjs tests keyboard and touch targets, the quiz, clipboard, language alternates, Lite, Cinematic, no-JS navigation and accessibility. Always review real devices and externally hosted media before launch.

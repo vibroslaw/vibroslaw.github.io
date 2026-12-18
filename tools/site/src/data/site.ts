@@ -34,14 +34,14 @@ export function mail(subject = '') {
 }
 export const labels = {
   pl: { nav: 'Nawigacja główna', skip: 'Przejdź do treści', worlds: 'Światy', lang: 'Wybór języka',
-    menu: 'Menu', mode: 'Tryb wyświetlania', close: 'Zamknij', search: 'Szukaj', placeholder: 'Tytuł utworu, album lub dział',
-    pages: 'Na stronie', tracks: 'Nagrania na Spotify', top: 'Wróć na górę', social: 'Oficjalne kanały', tagline: 'Muzyka, film i pamięć.',
+    menu: 'Menu', mode: 'Tryb wyświetlania', close: 'Zamknij', search: 'Szukaj', placeholder: 'Tytuł, album, postać lub pseudonim',
+    pages: 'Na stronie', tracks: 'Wyniki wyszukiwania', top: 'Wróć na górę', social: 'Oficjalne kanały', tagline: 'Muzyka, film i pamięć.',
     quiet: 'Ogranicz ruch', noMotion: 'Animacje wyłączone w ustawieniach urządzenia.', fail: 'Otwórz katalog muzyczny',
-    empty: 'Brak wyników. Spróbuj wpisać krótszy tytuł.', wait: 'Wczytuję nagrania…', count: 'Liczba wyników',
+    empty: 'Brak wyników. Spróbuj podać sam tytuł.', wait: 'Wczytuję nagrania…', count: 'Liczba wyników',
     press: 'Zapytanie medialne', pressCTA: 'Kontakt dla prasy' },
   en: { nav: 'Main navigation', skip: 'Skip to content', worlds: 'Worlds', lang: 'Language',
-    menu: 'Menu', mode: 'Display mode', close: 'Close', search: 'Search', placeholder: 'Song title, album or page',
-    pages: 'On this site', tracks: 'Recordings on Spotify', top: 'Back to top', social: 'Official channels', tagline: 'Music, film and memory.',
+    menu: 'Menu', mode: 'Display mode', close: 'Close', search: 'Search', placeholder: 'Song, album, name or alias',
+    pages: 'On this site', tracks: 'Search results', top: 'Back to top', social: 'Official channels', tagline: 'Music, film and memory.',
     quiet: 'Reduce motion', noMotion: 'Your device settings disable motion.', fail: 'Open the music catalogue',
     empty: 'No results. Try a shorter title.', wait: 'Loading recordings…', count: 'Results',
     press: 'Media enquiry', pressCTA: 'Press enquiries' }

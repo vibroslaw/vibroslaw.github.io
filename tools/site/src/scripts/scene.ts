@@ -43,7 +43,7 @@ export function initScene() {
       style.href = '/vh/cinematic.css';
       document.head.append(style);
     }
-    if (!hi) {
+    if (!hi && !scene!.classList.contains('music-scene')) {
       const photo = new Image();
       hi = photo;
       photo.className = 'fine';

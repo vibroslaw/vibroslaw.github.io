@@ -1,0 +1,19 @@
+---
+import {type Lang} from '../data/site';
+import {actLabel,pad,time,type Track} from '../data/music';
+import Icon from './Icon.astro';
+interface Props {lang:Lang;list:Track[];current?:Track;albumView?:boolean}
+const {lang,list,current,albumView}=Astro.props;
+---
+<div class="list-tracks">
+  {list.map((s,i)=><>
+    {albumView&&s.act&&list[i-1]?.act!==s.act&&<h3 class="movement overline">{actLabel(s.act,lang)}</h3>}
+    <a class="row-track" href={s.path[lang]} aria-current={s===current?'page':undefined}>
+      {albumView?<span class="num">{s===current?<Icon name="disc" size={19}/>:pad(s.position)}</span>:
+        <img src={s.album.thumb} loading="lazy" alt="" width="50" height="50"/>}
+      <div>{s.title}{s.advisory&&<small class="warning" title="Explicit">E</small>}
+      {!albumView&&<span>{s.album.path?s.album.title+' · '+pad(s.position):(lang==='pl'?'Singiel':'Single')+' · '+s.album.date.slice(0,4)}</span>}</div>
+      <span class="duration">{time(s.durationMs)}</span><Icon name="right" size={17}/>
+    </a>
+  </>)}
+</div>

@@ -18,3 +18,14 @@
 @keyframes approach{from{scale:1}to{scale:1.037}}
 @keyframes resolve-frame{from{opacity:0}to{opacity:1}}
 @keyframes float-up{0%{transform:translate3d(-8px,2rem,0);opacity:0}35%{opacity:.66}100%{transform:translate3d(18px,-4rem,0);opacity:0}}
+[data-mode="cinematic"] .sleeve{filter:drop-shadow(0 1.6rem 1.2rem #000b) drop-shadow(-.1rem .1rem 1.7rem #e28c342c)}
+[data-mode="cinematic"] .disc{translate:2% 0}
+[data-mode="cinematic"] .cover{overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+ [data-motion="full"] .disc{animation:record-out 1.5s var(--ease) both}
+ [data-motion="full"] .disc div{animation:turn 14s linear infinite}
+ [data-motion="full"] .cover:before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 34%,#ffda851c,transparent 62%);animation:shine 11s ease-in-out infinite}
+}
+@keyframes record-out{from{translate:-22% 0}to{translate:2% 0}}
+@keyframes shine{0%,50%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
+@keyframes turn{to{rotate:1turn}}
