@@ -22,6 +22,8 @@ SITE = ROOT / "tools/site"
 GATE = runpy.run_path(str(ROOT / "tools/prepare-release.py"))
 Blocked, digest = GATE["Blocked"], GATE["digest"]
 DOMAIN = "https://piotrlichwala.com"
+LANDINGS = {base + suffix: lang for base in ("/", "/music/", "/for-institutions/")
+            for lang, suffix in (("en", ""), ("pl", "pl/"))}
 CONTACTS = {"/contact/": "en", "/contact/pl/": "pl"}
 
 
@@ -47,12 +49,12 @@ def ownership(rows, old):
         owners[url] = row["renderer"]
     pages = {route(name) for name in old if name.endswith(".html")}
     require(set(owners) == pages, "Route inventory mismatch")
-    require({k for k, v in owners.items() if v == "astro"} == set(CONTACTS), "Unexpected migration")
+    require({k for k, v in owners.items() if v == "astro"} == set(CONTACTS) | set(LANDINGS), "Unexpected migration")
     return {path(k) for k, v in owners.items() if v == "astro"}
 
 
-AUGMENTED = {"index.html", "pl/index.html", "music/index.html", "music/pl/index.html", "sitemap.xml"}
-MUSIC = re.compile(r"(?:(?:utwory|tracks|osoby|people|albumy|albums)/[a-z0-9-]+|szukaj|search|(?:niepodlegla|unbroken)(?:/pl)?)/index\.html")
+AUGMENTED = {"sitemap.xml"}
+MUSIC = re.compile(r"(?:(?:utwory|tracks|osoby|people|albumy|albums)/[a-z0-9-]+|szukaj|search|(?:niepodlegla|unbroken|quod-manet)(?:/pl)?)/index\.html")
 
 
 def combine(legacy, taken, emitted):
@@ -123,16 +125,30 @@ def audit(root, rows, expected, source=ROOT):
         if url in CONTACTS:
             contact_check(url, page, Document(source / path(url)))
     new_pages = {route(name) for name in expected if MUSIC.fullmatch(name)}
-    for name in AUGMENTED - {"sitemap.xml"}:
-        old = Document(source / name)
-        current = pages[route(name)]
-        cta = "/szukaj/" if current.lang == "pl" else "/search/"
-        require(old.links | {cta} == current.links and old.canonical == current.canonical
-                and old.alt == current.alt and old.meta == current.meta, "Unplanned landing edit: " + name)
+    for url, lang in LANDINGS.items():
+        old, current = Document(source / path(url)), pages[url]
+        en = url.removesuffix("pl/") if lang == "pl" else url
+        alternates = {"en": DOMAIN + en, "pl": DOMAIN + en + "pl/", "x-default": DOMAIN + en}
+        cta = "/szukaj/" if lang == "pl" else "/search/"
+        require(old.links | {cta} <= current.links, "Lost original destination: " + url)
+        require(old.canonical == current.canonical == [DOMAIN + url]
+                and len(current.alt) == 3 and dict(current.alt) == alternates, "Landing URL mismatch: " + url)
+        require(current.meta["og:url"] == DOMAIN + url and current.meta["og:image"] == old.meta["og:image"]
+                and current.meta["description"] and "noindex" not in current.meta.get("robots", ""), "SEO: " + url)
+        require(len(current.ids) == len(set(current.ids)) and sum(t == "h1" for t, _ in current.tags) == 1,
+                "Landing structure: " + url)
+        require(not any(t in {"video","iframe","audio"} for t, _ in current.tags), "Unexpected media embed")
+        videos = {s for s in current.links if "watch?v=" in s or "youtu.be/" in s}
+        require(videos == ({"https://youtu.be/xmJfA3YDbCg"} if url == "/pl/" else set()), "Opening film: " + url)
+        if en == "/":
+            require("instant" in current.ids and ("https://youtu.be/xmJfA3YDbCg" if lang == "pl" else
+                    "/rap-ort/prawda-sumienia/") in current.links, "Missing opening route: " + url)
+        if en == "/for-institutions/":
+            require({"address","enquiry","school","venue"} <= set(current.ids), "Incomplete offer")
     songs = json.loads((ROOT / "tools/catalog/music.json").read_text())["recordings"]
     slugs = json.loads((SITE / "src/data/slugs.json").read_text())
     people = json.loads((SITE / "src/data/people.json").read_text())
-    require(len(new_pages) == 2 * (len(songs) + len(people) + 6), "Incomplete music inventory")
+    require(len(new_pages) == 2 * (len(songs) + len(people) + 7), "Incomplete music inventory")
     for url in new_pages:
         page = pages[url]
         canonical.update(page.canonical)
@@ -173,7 +189,7 @@ def audit(root, rows, expected, source=ROOT):
                 require(unquote(ref.fragment) in pages[route(path(dest))].ids, "Broken anchor on " + url)
             checks += 1
     sitemap = [s.text for s in ElementTree.parse(root / "sitemap.xml").iterfind(".//{*}loc")]
-    require(len(sitemap) == len(set(sitemap)) and all(DOMAIN + u in sitemap for u in CONTACTS), "Sitemap mismatch")
+    require(len(sitemap) == len(set(sitemap)) and all(DOMAIN + u in sitemap for u in set(CONTACTS) | set(LANDINGS)), "Sitemap mismatch")
     previous = {s.text for s in ElementTree.parse(source / "sitemap.xml").iterfind(".//{*}loc")}
     require(set(sitemap) == previous | {DOMAIN + u for u in new_pages}, "Incorrect sitemap delta")
     for item in sitemap:

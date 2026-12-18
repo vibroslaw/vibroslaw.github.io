@@ -29,3 +29,15 @@
 @keyframes record-out{from{translate:-22% 0}to{translate:2% 0}}
 @keyframes shine{0%,50%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
 @keyframes turn{to{rotate:1turn}}
+[data-mode="cinematic"] .backdrop img{filter:saturate(1.1) contrast(1.045)}
+[data-mode="cinematic"] .foyer .light{background:radial-gradient(ellipse at 74% 50%,#ffcf7e42,transparent 37%)}
+[data-mode="cinematic"] .screen-link i{box-shadow:0 0 1.25rem #f5b45b40,inset 0 0 1rem #ffc57240}
+@media(prefers-reduced-motion:no-preference){
+ [data-motion="full"] .foyer .scene{animation:through 23s ease-in-out infinite alternate}
+ [data-motion="full"] .panel img{transition:transform .95s var(--ease)}
+ [data-motion="full"] .panel:is(:focus-visible,:hover) img{transform:scale(1.06)}
+ [data-motion="full"] .spotlight:not([hidden]) .jacket{animation:reveal .85s var(--ease) both}
+ [data-motion="full"] .backdrop img:not([hidden]){animation:resolve-frame .7s ease-out}
+}
+@keyframes through{from{scale:1;translate:0}to{scale:1.09;translate:-.7% 1%}}
+@keyframes reveal{from{opacity:.55;transform:perspective(60rem) rotateY(-10deg) translateX(2%)}to{opacity:1;transform:none}}

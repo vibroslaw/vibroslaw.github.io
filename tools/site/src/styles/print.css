@@ -37,3 +37,23 @@
  body.print-card main [data-card] p.overline,body.print-card main [data-card] .card-foot{font-size:8pt;letter-spacing:.13em;color:#715525!important}
  body.print-card main [data-card] small{font-size:8pt}
 }
+@media print{
+ .backdrop,.auditorium :is(.pair-actions,.entry-links),.format>.inline-link,#draft,.instant,.base-line,.screen-link,.editions{display:none!important}
+ main .auditorium .top-line{padding:0}
+ main .auditorium .top-line:after{content:"VIBROSŁAW   /   VERITAS HUMANUM";font-weight:600;font-size:9pt;letter-spacing:.12em}
+ main .enquiry h2+p{display:none}
+ main .enquiry .print-enquiry{display:block}
+ main .auditorium h1,main .foyer h1,main .record-room h1{margin:2mm 0;font-size:26pt;max-width:none}
+ main .auditorium .promise{max-width:none}
+ main #formats h2,main .enquiry h2,main #presentation-path h2{margin:0;font-size:18pt}
+ main #formats .section-head{margin:4mm 0 0}
+ main .format,main .venue,main .enquiry{padding:3mm 0;break-inside:avoid;gap:5mm}
+ main .format{grid-template-columns:3fr 5fr}
+ main .format h3,main .venue h2{font-size:14pt;margin:1mm 0}
+ main .venue p,main .enquiry p:not(.overline),main .format div>p:not(.overline){margin:0;line-height:1.36;font-size:10pt}
+ main .enquiry{display:block}
+ main .enquiry #address{margin:2mm 0 0}
+ main .references div,main .entry-links{margin:0}
+ main .references a,main .entry-links a{min-height:0;font-size:10pt}
+ main .auditorium .overline,main .format .overline{font-size:9pt;letter-spacing:.04em}
+}

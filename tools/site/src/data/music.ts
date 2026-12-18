@@ -76,11 +76,13 @@ export const pages=[
   {id:'az',path:catalogue},...discs.map(a=>({id:a.id,path:a.path})),
   ...tracks.map(t=>({id:t.id,path:t.path})),...people.map(p=>({id:p.key,path:p.path}))
 ];
-export const urls=pages.flatMap(p=>languages.map(lang=>p.path[lang]));
+export const quod={pl:'/quod-manet/pl/',en:'/quod-manet/'};
+export const urls=[...pages.flatMap(p=>languages.map(lang=>p.path[lang])),...Object.values(quod)];
 if(new Set(urls).size!==urls.length)throw Error('Duplicate URL');
 const pair=(s:string)=>({pl:s,en:s});
 export const finalEn='“Polsko, trwaj” closes the fourth act, “Generations”, and the album “Niepodległa. Pamięć ma imiona”. After “Przekazanie”, one question returns. What will the next generation do with the memories it inherits?';
 export const index:Entry[]=[
+  {kind:'album',title:pair('Quod Manet'),aliases:[],path:quod,info:pair('VIBROSŁAW · 22.12.2026'),cover:'quod-manet'},
   {title:pair('Rap-Ort'),path:{pl:routes.raport.pl[1],en:routes.raport.en[1]},aliases:['rap ort','raport'],kind:'series',info:pair('Veritas Humanum')},
   ...tracks.map((t):Entry=>({
     kind:'track',title:pair(t.title),path:t.path,aliases:t.aliases,

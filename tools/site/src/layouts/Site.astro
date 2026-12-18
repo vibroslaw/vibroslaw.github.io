@@ -6,7 +6,7 @@ import '../styles/theme.css';
 import '../styles/site.css';
 
 interface Props {
-  lang: Lang; page: 'contact' | 'missing' | 'music'; title: string;
+  lang: Lang; page: 'contact' | 'missing' | 'music' | 'home' | 'institutions'; title: string;
   description?: string; short?: string; pair?: Record<Lang,string>; cover?: string; entity?: Record<string,unknown>; world?: string;
 }
 const {lang, page, title, description, short, pair, cover, entity, world='veritas'} = Astro.props;
@@ -38,13 +38,13 @@ const locale = lang === 'pl' ? 'pl_PL' : 'en_GB';
     <meta property="og:locale:alternate" content={lang === 'pl' ? 'en_GB' : 'pl_PL'}/>
     <meta property="og:description" content={short ?? description}/>
     <meta property="og:image" content={image}/>
-    <meta name="twitter:card" content={cover?"summary":"summary_large_image"}/>
+    <meta name="twitter:card" content={cover?.startsWith("/vh/c-")?"summary":"summary_large_image"}/>
     <meta name="twitter:image" content={image}/>
     <script type="application/ld+json" is:inline set:html={JSON.stringify({
-      '@context': 'https://schema.org', '@type': page === 'music' ? 'WebPage' : 'ContactPage',
+      '@context': 'https://schema.org', '@type': page !== 'contact' ? 'WebPage' : 'ContactPage',
       url: canonical, name: title, inLanguage: lang, description,
       isPartOf: { '@type': 'WebSite', url: abs('/'), name: 'Veritas Humanum' },
-      ...(page==='music' ? {mainEntity:entity} : {
+      ...(page!=='contact' ? {mainEntity:entity} : {
         about: { '@type': 'Person', name: 'Piotr Lichwała', alternateName: 'VIBROSŁAW', url: abs(routes.author[lang][1]) }
       })
     }).replaceAll('<', '\\u003c')}></script>

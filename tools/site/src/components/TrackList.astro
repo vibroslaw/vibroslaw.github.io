@@ -7,7 +7,7 @@ const {lang,list,current,albumView}=Astro.props;
 ---
 <div class="list-tracks">
   {list.map((s,i)=><>
-    {albumView&&s.act&&list[i-1]?.act!==s.act&&<h3 class="movement overline">{actLabel(s.act,lang)}</h3>}
+    {albumView&&s.act&&list[i-1]?.act!==s.act&&<h3 class="movement overline" id={'act-'+s.act}>{actLabel(s.act,lang)}</h3>}
     <a class="row-track" href={s.path[lang]} aria-current={s===current?'page':undefined}>
       {albumView?<span class="num">{s===current?<Icon name="disc" size={19}/>:pad(s.position)}</span>:
         <img src={s.album.thumb} loading="lazy" alt="" width="50" height="50"/>}

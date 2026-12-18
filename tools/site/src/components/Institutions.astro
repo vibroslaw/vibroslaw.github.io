@@ -1,0 +1,104 @@
+---
+import {type Lang,routes,email,mail} from '../data/site';
+import {catalogue,time} from '../data/music';
+import {closing,memory} from '../data/gallery';
+import Mode from './Mode.astro';
+import Icon from './Icon.astro';
+interface Props {lang:Lang}
+const {lang}=Astro.props;
+const pl=lang==='pl';
+const formats=pl?[
+  ['film','65–70 min','Pokaz filmu','Rap-Ort. Prawda Sumienia. Polski dźwięk i angielskie napisy. Dla muzeów, kin i ośrodków polonijnych. Możliwe krótkie wprowadzenie.'],
+  ['talk','90–110 min','Pokaz i rozmowa','Film z wprowadzeniem i rozmową z Piotrem Lichwałą. Na pytania przewidujemy 20–30 minut. Udział autora na miejscu lub zdalnie po uzgodnieniu.'],
+  ['programme','110–120+ min','Program rozszerzony','Projekcja, dyskusja i praca z wybranymi materiałami. Dla szkół średnich, uczelni i organizatorów wydarzeń rocznicowych.'],
+  ['school','ok. 45 min','Lekcja z Niepodległą','Propozycja pracy z wybranymi nagraniami po polsku. Uczniowie słuchają, sprawdzają źródło i odpowiadają na trzy pytania.']
+]:[
+  ['film','65–70 min','Film screening','Rap-Ort. Truth of Conscience. Polish audio with English subtitles. For museums, cinemas and Polish communities abroad. An introduction is optional.'],
+  ['talk','90–110 min','Screening and Q&A','An introduction, the film and a 20–30 minute discussion with Piotr Lichwała. In person or online by arrangement.'],
+  ['programme','110–120+ min','Extended programme','Screening, discussion and work with selected materials. For secondary schools, universities and commemorative events.'],
+  ['school','~45 min','Niepodległa in class','A suggested lesson using selected songs in Polish. Students listen, check a source and answer three questions.']
+];
+const filmPage=routes.film[lang][1];
+const events=pl?'/rap-ort/wydarzenia/':'/rap-ort/events/';
+const kit='/press-kit/rap-ort/'+(pl?'pl/':'');
+const more=pl?['Polonia i wydarzenia dwujęzyczne','Zgoda na wykorzystanie materiału']:['Polish communities and bilingual events','Permission to use material'];
+---
+<section class="auditorium" aria-labelledby="page-title">
+  <div class="backdrop" aria-hidden="true"><div class="scene music-scene">
+    <img src="/vh/theatre.webp" alt="" fetchpriority="high"/><div class="light"></div>
+  </div></div>
+  <div class="wrap">
+    <div class="top-line"><p class="overline engraved">{pl?'Dla instytucji':'For institutions'}</p><Mode {lang}/></div>
+    <h1 id="page-title">{pl?'Pokazy i lekcje':'Screenings and lessons'}</h1>
+    <p class="promise">{pl?'Zaproś publiczność na film „Rap-Ort. Prawda Sumienia” albo poprowadź lekcję z muzyką z albumu „Niepodległa”.':'Bring Rap-Ort. Truth of Conscience to your audience or explore Polish history in class through the songs of Niepodległa.'}</p>
+    <div class="pair-actions"><a href="#formats" class="action">{pl?'Porównaj formaty':'Compare formats'}<Icon name="chevron"/></a>
+      <a class="inline-link" href="#enquiry">{pl?'Przygotuj zapytanie':'Plan an event'}<Icon name="right"/></a></div>
+    <nav class="entry-links" aria-label={pl?'Dla kogo':'For visitors'}>
+      <a href="#school">{pl?'Dla szkół':'Schools'}</a>
+      <a href="#venue">{pl?'Dla organizatorów':'Venues'}</a>
+      <a href={kit}>{pl?'Dla mediów':'Press kit'}</a>
+      <a href={catalogue[lang]}>{pl?'Dla słuchaczy':'Listeners'}</a>
+    </nav>
+  </div>
+</section>
+<section class="wrap exhibit" id="formats">
+  <div class="section-head"><div><p class="overline">{pl?'Czas i przebieg':'Running times'}</p><h2>{pl?'Wybierz format':'Choose a format'}</h2></div>
+    <a class="inline-link" href={filmPage}>{pl?'O filmie Rap-Ort':'About the film'}<Icon name="right"/></a></div>
+  {formats.map(([key,length,name,about])=>
+    <article class="format" id={key}>
+      <div><p class="overline">{key==='school'?'Niepodległa':'Rap-Ort'} · {length}</p><h3>{name}</h3></div>
+      <div><p>{about}</p>
+      {key==='school'&&<div class="entry-links">
+       <a href={closing.path[lang]+'#lesson'}>Polsko, trwaj · {time(closing.durationMs)} · {pl?'lekcja':'lesson'}<Icon name="right" size={16}/></a>
+       <a href={memory.album.path[lang]}>{pl?'17 utworów · 4 akty':'17 tracks · 4 acts'}<Icon name="right" size={16}/></a>
+      </div>}</div>
+      <a class="inline-link" href="#enquiry" data-format={key} aria-label={(pl?'Zapytaj o format — ':'Enquire about ')+name}>{pl?'Zapytaj':'Enquire'}<Icon name="right" size={18}/></a>
+    </article>)}
+</section>
+<section id="venue" class="wrap venue">
+  <div><h2>{pl?'Przed wydarzeniem':'Before the event'}</h2>
+    <p>{pl?'Na projekcję przygotuj ekran, zaciemnioną salę i nagłośnienie. Zaplanuj próbę obrazu, napisów i dźwięku. Do rozmowy zdalnej potrzebne jest stabilne łącze i mikrofon. Do lekcji wystarczą głośniki oraz dostęp do materiałów i źródeł.':'For a screening, arrange a screen, a darkened room and a sound system. Test the image, subtitles and audio. A remote Q&A also needs a stable connection and microphone. For class, provide speakers and access to the tracks and sources.'}</p>
+  </div>
+  <div><h2>{pl?'Co ustalamy wspólnie':'By arrangement'}</h2>
+    <p>{pl?'Podaj termin, kraj, język spotkania i wielkość grupy. Autor potwierdzi dostępność, koszty, sposób dostarczenia materiałów i zakres zgody na pokaz. Przed publicznym odtworzeniem filmu lub muzyki uzgodnij warunki z autorem.':'Include the date, country, event language and audience size. The artist will confirm availability, fees, delivery and the scope of permission. Agree terms before any public screening or music playback.'}</p>
+  </div>
+</section>
+<section class="wrap enquiry" id="enquiry">
+  <div>
+    <p class="overline">Piotr Lichwała · VIBROSŁAW</p>
+    <h2>{pl?'Porozmawiajmy o terminie':'Discuss a date'}</h2>
+    <p>{pl?'Napisz bezpośrednio lub skorzystaj ze szkicu. Ostateczną treść zatwierdzisz w swojej poczcie.':'Email directly or start with a draft. Review and send the message in your email app.'}</p>
+    <p class="print-enquiry">{pl?'W zapytaniu podaj instytucję, miejscowość, datę, format i liczbę osób.':'Please include your organisation, location, date, format and audience size.'}</p>
+    <a id="address" href={mail(pl?'Zapytanie instytucjonalne o pokaz':'Institutional screening enquiry')}>{email}</a>
+    <button hidden type="button" id="copy" class="inline-link" data-copied={pl?'Adres skopiowany.':'Address copied.'} data-select={pl?'Zaznaczono adres. Skopiuj go ręcznie.':'Address selected. Copy it manually.'}><Icon name="copy" size={17}/>{pl?'Kopiuj adres':'Copy address'}<Icon name="ok" size={17}/></button>
+    <p role="status" id="copied"></p>
+  </div>
+  <div id="draft" hidden>
+    <label>{pl?'Temat wiadomości':'Enquiry'}
+      <select id="topic">
+        {formats.map(([key,,name])=><option value={key}>{key==='school'?'Niepodległa':'Rap-Ort'} · {name}</option>)}
+        {more.map((s,i)=><option value={'topic-'+i}>{s}</option>)}
+      </select>
+    </label>
+    <label>{pl?'Instytucja, miasto i kraj':'Organisation, city and country'}<input autocomplete="off" maxlength="85" type="text"/></label>
+    <label>{pl?'Proponowany termin':'Preferred dates'}<input autocomplete="off" maxlength="50" type="text"/></label>
+    <label>{pl?'Publiczność, liczba osób i język':'Audience, size and language'}<input autocomplete="off" maxlength="75" type="text"/></label>
+    <details><summary>{pl?'Podgląd szkicu':'Preview draft'}</summary><p id="draft-body"></p></details>
+    <div class="pair-actions"><a class="action" id="draft-mail" href={'mailto:'+email}>{pl?'Otwórz pocztę':'Open email app'}<Icon name="mail" size={18}/></a>
+      <button type="button" id="copy-text" class="inline-link">{pl?'Kopiuj treść':'Copy draft'}<Icon name="copy" size={17}/></button></div>
+    <p id="draft-status" role="status"></p>
+  </div>
+</section>
+<section id="presentation-path" class="wrap references">
+  <h2>{pl?'Droga Rap-Ort':'Rap-Ort on the road'}</h2>
+  <div>
+    <a href={pl?filmPage+'#project-road':'/rap-ort/prawda-sumienia/events/#brzeszcze'}>Brzeszcze<Icon name="right"/></a>
+    <a href={events+'oswiecim-2026-05-25/'}>Oświęcim · MUP<Icon name="right"/></a>
+    <a href={events+'sydney-2026/'}>Sydney · Polish Club Ashfield<Icon name="right"/></a>
+    <a href={kit}>{pl?'Materiały prasowe':'Press kit'}<Icon name="right"/></a>
+    <a href={routes.press[lang][1]}>{pl?'Relacje w mediach':'Press coverage'}<Icon name="right"/></a>
+  </div>
+</section>
+<script>
+  import '../scripts/enquiry';
+</script>

@@ -1,5 +1,5 @@
 ---
-import {discs,people,tracks} from '../data/music';
+import {quod,discs,people,tracks} from '../data/music';
 import {labels,type Lang} from '../data/site';
 import TrackList from './TrackList.astro';
 import Desk from './Desk.astro';
@@ -21,7 +21,7 @@ const groups=letters.map(l=>({l,id:'az-'+(l==='0–9'?'0':l.toLowerCase()),list:
       <Icon name="search"/>{labels[lang].placeholder}<Icon name="right"/>
     </button>
     <nav aria-label={pl?'Na tej stronie':'On this page'}>
-      <a href="#az">{pl?'Utwory':'Tracks'} A–Z · {tracks.length}</a><a href="#albums">{pl?'Albumy':'Albums'} · {discs.length}</a>
+      <a href="#az">{pl?'Utwory':'Tracks'} A–Z · {tracks.length}</a><a href="#albums">{pl?'Albumy':'Albums'} · {discs.length+1}</a>
       <a href="#singles">{pl?'Single':'Singles'} · {tracks.filter(t=>!t.album.path).length}</a>
       <a href="#people">{pl?'Postacie':'People'} · {people.length}</a>
     </nav>
@@ -30,7 +30,9 @@ const groups=letters.map(l=>({l,id:'az-'+(l==='0–9'?'0':l.toLowerCase()),list:
 <div class="wrap body-music">
   <section id="albums" class="shelf">
     <h2>{pl?'Albumy':'Albums'}</h2>
-    <div>{discs.map(a=><a href={a.path[lang]}><img src={a.cover} alt="" width="640" height="640"/>{a.title}</a>)}</div>
+    <div>{discs.map(a=><a href={a.path[lang]}><img src={a.cover} alt="" width="640" height="640"/>{a.title}</a>)}
+      <a href={quod[lang]}><img src="/vh/c-quod-manet.webp" loading="lazy" alt="" width="640" height="640"/>Quod Manet · 22.12.2026</a>
+    </div>
   </section>
   <section id="az">
     <h2>{pl?'Utwory od A do Z':'Tracks A to Z'}</h2>

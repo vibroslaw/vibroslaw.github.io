@@ -1,5 +1,5 @@
 // Only named, already reviewed inputs reach the static renderer.
-import { mkdir, readFile, copyFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, copyFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import sharp from 'sharp';
 
@@ -49,7 +49,7 @@ await copyFile('src/styles/print.css', out + 'print.css');
 
 // Approved public release art only. Never request third-party assets during the build.
 const rows=JSON.parse(await readFile(music,'utf8'));
-for(const id of new Set(rows.map(s=>s.releaseId))){
+for(const id of new Set([...rows.map(s=>s.releaseId),'rel-quod-manet'])){
   if(!/^rel-[a-z0-9-]+$/.test(id))throw Error('Bad artwork key');
   const key=id.slice(4);
   const file='covers/'+key+'.webp';
@@ -58,13 +58,13 @@ for(const id of new Set(rows.map(s=>s.releaseId))){
 }
 await image('studio',asset('heroes/music-hero.webp'),1400,77,235000);
 
-// Keep the four fallback pages intact in the checkout, augment the rendered copies only.
-for (const folder of ['', 'pl/', 'music/', 'music/pl/']) {
-  const original = await readFile(join(source,folder,'index.html'),'utf8');
-  const pl=folder.endsWith('pl/');
-  const cta=pl?'<a class="vh-button secondary" href="/szukaj/">Szukaj utworu</a>':'<a class="vh-button secondary" href="/search/">Search music</a>';
-  const page=original.replace(/(<div class="vh-actions">\s*<a class="vh-button"[^>]*>[^<]*<\/a>)/,'$1 '+cta);
-  if(original===page) throw Error('Update directory link on '+folder);
-  await mkdir(join('public',folder),{recursive:true});
-  await writeFile(join('public',folder,'index.html'),page);
-}
+// Existing archive photographs. Small screens have a lighter doorway image.
+const scenic = (key, input, width=1100) => image(key,asset('heroes/'+input+'-hero.webp'),width,81,292000);
+await scenic('portal','veritas-humanum',1760);
+await scenic('portal-s','veritas-humanum',960);
+await scenic('theatre','for-institutions',1480);
+await scenic('witness','prawda-sumienia');
+await scenic('portraits','sztab');
+await scenic('reading','between-the-lines');
+for(const name of ['memory','identity','resistance','personal-cinematic'])
+  await image(name,asset('music/playlists/'+name+'-window.webp'),860,80,180000);

@@ -2,10 +2,13 @@
 import {routes, worlds, primary, labels, languages, type Lang} from '../data/site';
 import Brand from './Brand.astro';
 import Icon from './Icon.astro';
-interface Props { lang: Lang; page: 'contact' | 'missing' | 'music'; pair?: Record<Lang,string> }
+interface Props { lang: Lang; page: 'contact' | 'missing' | 'music' | 'home' | 'institutions'; pair?: Record<Lang,string> }
 const catalog=Astro.props.lang==='pl'?'/szukaj/':'/search/';
 const { lang, page, pair } = Astro.props;
 const t = labels[lang];
+const featured=[
+  ['Niepodległa','niepodlegla','stone'],['UNBROKEN','unbroken','atlas'],['Quod Manet','quod-manet','home-light']
+].map(([label,slug,world])=>({label,world,link:'/'+slug+'/'+(lang==='pl'?'pl/':'')}));
 ---
 <a class="skip" href="#main">{t.skip}</a>
 <header class="mast" id="top">
@@ -16,6 +19,7 @@ const t = labels[lang];
         <summary>{t.worlds}<Icon name="chevron" size={14}/></summary>
         <div class="popover">
           {worlds.map(k => <a href={routes[k][lang][1]} data-world={k}>{routes[k][lang][0]}</a>)}
+          {featured.map(a=><a href={a.link} data-world={a.world}>{a.label}</a>)}
         </div>
       </details>
       {primary.map(k => <a href={routes[k][lang][1]} aria-current={page===k ? 'page' : undefined}>{routes[k][lang][0]}</a>)}
@@ -33,6 +37,7 @@ const t = labels[lang];
             const k = id as keyof typeof routes;
             return <a href={routes[k][lang][1]} aria-current={page===k ? 'page' : undefined} data-world={k}>{routes[k][lang][0]}</a>
           })}
+          {featured.map(a=><a href={a.link} data-world={a.world}>{a.label}</a>)}
         </nav>
       </details>
     </div>

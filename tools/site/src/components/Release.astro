@@ -1,6 +1,7 @@
 ---
 import {mail,routes,type Lang} from '../data/site';
 import {actLabel,catalogue,contents,pad,time,finalEn,tracks,type Album,type Track} from '../data/music';
+import {guide,closing} from '../data/gallery';
 import Icon from './Icon.astro';
 import Desk from './Desk.astro';
 import TrackList from './TrackList.astro';
@@ -19,9 +20,10 @@ const format=a.kind==='single'?(pl?'Singiel':'Single'):(song?(pl?'Utwór ':'Trac
 const length=time(song?song.durationMs:list.reduce((n,t)=>n+t.durationMs,0));
 const world=a.world==='raport'?routes.raport:a.world==='sztab'?routes.sztab:undefined;
 const selected=song?.media;
+const story=!song&&a.path?guide(a.key):undefined;
 ---
 <section class="record-hero" aria-labelledby="name">
-  <Desk {lang}/>
+  <Desk {lang} photo={story?.photo}/>
   <div class="wrap record">
     <div class="sleeve" aria-hidden="true">
       <div class="disc"><div></div></div>
@@ -41,6 +43,7 @@ const selected=song?.media;
     </div>
   </div>
   <nav class="wrap chapters" aria-label={pl?'Na tej stronie':'On this page'}>
+    {story&&<a href="#listen-guide">{pl?'Od czego zacząć':'Where to start'}</a>}
     {intro&&<a href="#about">{pl?'O utworze':'About this track'}</a>}
     {person&&<a href="#story">{pl?'Postać':'History'}</a>}
     {selected?.lyrics&&<a href="#lyrics">{pl?'Tekst':'Lyrics'}</a>}
@@ -51,6 +54,20 @@ const selected=song?.media;
   </nav>
 </section>
 <div class="wrap body-music">
+  {story&&<section class="editorial" id="listen-guide">
+    <div>
+      <p class="overline">{story.name}</p><h2>{pl?'Od czego zacząć':'Where to start'}</h2>
+      <a href={routes.music[lang][1]+'#'+a.key} class="text-link">{pl?'Pozostałe albumy':'Explore more albums'}<Icon name="right"/></a>
+      {a.world==='raport'&&<a class="text-link" href={routes.film[lang][1]}>{pl?'Droga filmu':'Film and screenings'}<Icon name="right"/></a>}
+      {a.world==='stone'&&<a class="text-link" href={closing.path[lang]+'#lesson'}>{pl?'Polsko, trwaj · lekcja':'Polsko, trwaj · lesson'}<Icon name="book"/></a>}
+    </div>
+    <div><p>{story[lang]}</p>
+      <nav class="trail" aria-label={pl?'Propozycja odsłuchu':'Listening guide'}>
+        {story.picks.map(n=><a href={list[n-1].path[lang]}><span>{pad(n)}</span>{list[n-1].title}<Icon name="right" size={16}/></a>)}
+      </nav>
+      {a.world==='stone'&&<div class="act-links">{[1,2,3,4].map(n=><a href={'#act-'+n}>{actLabel(n,lang)}</a>)}</div>}
+    </div>
+  </section>}
   {intro&&<section id="about" class="editorial"><h2>{pl?'O utworze':'About this track'}</h2><p>{intro}</p></section>}
   {person&&<section id="story" class="editorial">
     <div><p class="overline">{pl?'Historia':'History'}</p><h2>{person.name}</h2></div>

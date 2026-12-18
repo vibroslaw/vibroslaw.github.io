@@ -20,7 +20,7 @@ taken = ownership(rows, old)
 class PilotTests(unittest.TestCase):
     def test_split(self):
         self.assertEqual(len(rows), 81)
-        self.assertEqual(len(taken), 2)
+        self.assertEqual(len(taken), 8)
         self.assertEqual(len([r for r in rows if r.get("redirect")]), 17)
         self.assertEqual(sum(len(r.get("event", [])) for r in rows), 8)
         result = combine(old, taken, rendered)

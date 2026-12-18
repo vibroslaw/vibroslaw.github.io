@@ -1,0 +1,32 @@
+---
+import Site from './Site.astro';
+import { routes, labels, type Lang } from '../data/site';
+import { quod } from '../data/music';
+import { newRelease } from '../data/gallery';
+import Front from '../components/Front.astro';
+import Records from '../components/Records.astro';
+import Institutions from '../components/Institutions.astro';
+import '../styles/landing.css';
+interface Props { lang:Lang; section:'home'|'music'|'institutions'|'quod' }
+const {lang,section}=Astro.props;
+const pl=lang==='pl';
+const t=labels[lang];
+const info={
+  home:[pl?'Muzyka, film i historia':'Music, film and history',pl?'Odkryj Veritas Humanum Piotra Lichwały. Posłuchaj muzyki VIBROSŁAWA, poznaj bohaterów utworów i wybierz film lub lekcję dla klasy.':'Discover Veritas Humanum by Piotr Lichwała. Listen to VIBROSŁAW, meet the people behind the songs and find a film or a classroom resource.','veritas-humanum-og'+(pl?'-pl':'')],
+  music:[pl?'Albumy i utwory':'Albums and tracks',pl?'Muzyka VIBROSŁAWA. Odkryj albumy, wybierz pierwszy utwór i znajdź single w katalogu A–Z.':'Music by VIBROSŁAW. Choose an album, start with a selected track or find a single in the A–Z catalogue.','music-og'],
+  institutions:[pl?'Pokazy i lekcje dla instytucji':'Screenings and lessons for institutions',pl?'Zorganizuj pokaz Rap-Ort, rozmowę z autorem lub lekcję z muzyką z albumu Niepodległa. Sprawdź czas, wymagania i formy współpracy.':'Host a Rap-Ort screening, a conversation with the artist or a music lesson with Niepodległa. Check timings and venue requirements.','for-institutions-og'],
+  quod:['Quod Manet',pl?'Quod Manet — album VIBROSŁAWA. Data premiery, okładka i oficjalna strona wydania w DistroKid.':'Quod Manet by VIBROSŁAW. Release date, artwork and official release page on DistroKid.','']
+}[section];
+const pair=section==='quod'?quod:{pl:routes[section].pl[1],en:routes[section].en[1]};
+const entity=section==='quod'?{'@type':'MusicAlbum',name:'Quod Manet',byArtist:{'@type':'Person',name:'VIBROSŁAW'},sameAs:newRelease}:undefined;
+---
+<Site {lang} page={section==='quod'?'music':section} {pair} {entity}
+  title={info[0]+' — '+(section==='music'||section==='quod'?'VIBROSŁAW · ':'')+'Veritas Humanum'}
+  description={info[1]} world={section==='quod'?'home-light':'veritas'}
+  cover={section==='quod'?'/vh/c-quod-manet.webp':'/public/assets/og/'+info[2]+'.jpg'}>
+  {section==='home'?<Front {lang}/>:section==='institutions'?<Institutions {lang}/>:<Records {lang} single={section==='quod'}/>}
+  <div class="wrap preferences" hidden>
+    <label><input id="quiet" type="checkbox"/>{t.quiet}</label>
+    <p id="motion-note" hidden>{t.noMotion}</p>
+  </div>
+</Site>

@@ -1,0 +1,104 @@
+---
+import {type Lang,routes,links,mail} from '../data/site';
+import {catalogue,tracks,quod} from '../data/music';
+import {collection,newRelease,spotify,memory} from '../data/gallery';
+import Quick from './Quick.astro';
+import Icon from './Icon.astro';
+import Mode from './Mode.astro';
+interface Props {lang:Lang;single:boolean}
+const {lang,single}=Astro.props;
+const pl=lang==='pl';
+const releases=[
+ ...collection.map(item=>({
+    key:item.album.key,world:item.album.world,cover:item.album.cover,photo:item.photo,
+    title:item.name,link:item.album.path[lang],text:item[lang],example:item.example,
+    label:item.album.date.slice(0,4)+' · '+item.album.count+(pl?' utworów':' tracks')})),
+ {key:'quod-manet',world:'home-light',cover:'/vh/c-quod-manet.webp',photo:'personal-cinematic',
+    title:'Quod Manet',link:quod[lang],text:pl?'Co po nas zostaje? Na okładce linie papilarne układają się w przejście. W jego świetle stoi dziecko.':'What remains of us? On the cover, the lines of a fingerprint form a doorway. A child stands in the light.',
+    label:pl?'Premiera · 22 grudnia 2026':'Release · 22 December 2026',example:undefined}
+];
+const first=single?releases.length-1:0;
+const musicEnquiry=mail()+'?subject='+(pl?'Zapytanie%20o%20muzykę%20/%20współpracę%20-%20Vibrosław':'Music%20use%20/%20collaboration%20-%20Vibroslaw');
+const list=single?releases.slice(first):releases;
+const singles=tracks.filter(t=>!t.album.path).length;
+---
+<section class="record-room" aria-labelledby="page-title">
+  {!single&&releases.map(item=><span id={item.key} class="album-entry" aria-hidden="true"></span>)}
+  <div class="backdrop" aria-hidden="true"><div class="scene music-scene">
+    {list.map((item,i)=><img data-photo={item.key} hidden={i!==0} loading={i===0?'eager':'lazy'} alt="" src={'/vh/'+item.photo+'.webp'}/>)}
+    <div class="light"></div>
+  </div></div>
+  <div class="wrap">
+    <div class="top-line">
+      {single?<a class="inline-link" href={routes.music[lang][1]}><Icon name="previous"/>{pl?'Albumy':'Albums'}</a>:
+        <h1 class="overline engraved" id="page-title">{pl?'Albumy':'Albums'} · Vibrosław</h1>}
+      <Mode {lang}/>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      {list.map((item,i)=>
+       <div class="spotlight" hidden={i!==0} data-feature={item.key} data-world={item.world}>
+         <div class="jacket"><img width="640" height="640" alt="" src={item.cover} loading={i===0?'eager':'lazy'}/></div>
+         <div>
+           <p class="overline">{item.label}</p>
+           {single?<h1 id="page-title">{item.title}</h1>:<h2>{item.title}</h2>}
+           <p class="promise">{item.text}</p>
+           <div class="pair-actions">
+             {single?<a class="action" href={newRelease} target="_blank" rel="noopener noreferrer">{pl?'Strona wydania w DistroKid':'Release page on DistroKid'}<Icon name="arrow" size={18}/></a>:
+             <a class="action" href={item.link}>{pl?'Otwórz album':'Explore album'}<Icon name="right" size={19}/></a>}
+             {item.example?<a class="inline-link" href={item.example.path[lang]}><Icon name="disc"/>{item.example.title}</a>:
+               !single&&<a class="inline-link" href={newRelease} rel="noopener noreferrer" target="_blank">DistroKid <Icon name="arrow" size={16}/></a>}
+           </div>
+         </div>
+       </div>)}
+    </div>
+    <nav class="editions" aria-label={pl?'Wybierz album':'Choose album'}>
+      {releases.map((item,i)=>
+        <a href={item.link} data-choose={single?undefined:item.key} aria-current={i===first?'true':undefined}>
+          <img src={item.cover} loading="lazy" width="92" height="92" alt=""/><span>{item.title}</span>
+        </a>)}
+    </nav>
+  </div>
+</section>
+<section class="wrap browse">
+  <div><p class="overline">{pl?'Katalog':'Catalogue'} · {tracks.length} {pl?'nagrań':'tracks'}</p>
+    <h2>{pl?'Znajdź utwór':'Find a song'}</h2>
+  </div>
+  <div><Quick {lang}/><div class="entry-links">
+     <a href={catalogue[lang]}>{pl?'Utwory A–Z':'Tracks A–Z'}<Icon name="right" size={16}/></a>
+     <a href={catalogue[lang]+'#singles'}>{pl?'Single':'Singles'} · {singles}<Icon name="right" size={16}/></a>
+     <a href={catalogue[lang]+'#people'}>{pl?'Postacie':'People'}<Icon name="right" size={16}/></a>
+  </div></div>
+</section>
+<nav class="wrap references" aria-label={pl?'Projekty i odsłuch':'Projects and listening'}>
+  <h2 class="overline">{pl?'Dalej w świat muzyki':'More to explore'}</h2>
+  <div>
+    <a href={routes.raport[lang][1]}>{pl?'Droga Rap-Ort':'The Rap-Ort story'}<Icon name="right" size={16}/></a>
+    <a href="/sztab/raport-z-pamieci/">SZTAB · Raport z Pamięci {pl?'(EN)':''}<Icon name="right" size={16}/></a>
+    <a href={memory.album.source} target="_blank" rel="noopener noreferrer">Niepodległa · DistroKid<Icon name="arrow" size={15}/></a>
+    <a href={spotify} target="_blank" rel="noopener noreferrer">Spotify<Icon name="arrow" size={15}/></a>
+    <a href={links[0][1]} target="_blank" rel="noopener noreferrer">YouTube<Icon name="arrow" size={15}/></a>
+    <a href={musicEnquiry}>{pl?'Współpraca muzyczna':'Music enquiries'}<Icon name="mail" size={16}/></a>
+    <a href={mail()}>{pl?'Napisz do autora':'Email the artist'}<Icon name="mail" size={16}/></a>
+  </div>
+</nav>
+<script>
+  const links=Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-choose]'));
+  const highlights=document.querySelectorAll<HTMLElement>('[data-feature],[data-photo]');
+  function select(link:HTMLAnchorElement){
+    const key=link.dataset.choose;
+    for(const peer of document.querySelectorAll<HTMLAnchorElement>('.langs a'))peer.setAttribute('href',peer.getAttribute('href')!.split('#')[0]+'#'+key);
+    links.forEach(a=>a===link?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+    highlights.forEach(s=>s.hidden=(s.dataset.feature??s.dataset.photo)!==key);
+  }
+  function restore(){
+    const active=links.find(a=>'#'+a.dataset.choose===location.hash);
+    if(active)select(active);
+  }
+  links.forEach(a=>a.addEventListener('click',e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.hasAttribute('aria-current'))return;
+    e.preventDefault();select(a);
+    try{history.replaceState(history.state,'','#'+a.dataset.choose)}catch{/* optional */}
+  }));
+  window.addEventListener('hashchange',restore);
+  restore();
+</script>

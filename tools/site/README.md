@@ -1,4 +1,4 @@
-# Veritas Humanum · music and contact pages
+# Veritas Humanum · home, music, institutions and contact
 
 This project builds a separate static candidate. It never updates Pages, DNS, the existing contact HTML or the live domain. The old release process in `tools/RELEASE.md` remains the fallback. The reviewed stage 3 catalogue supplies public listening metadata only.
 
@@ -10,19 +10,19 @@ Use an unmodified checkout, Python 3.10+, Node 24 and npm 11. The reference buil
 python3 -B tools/test-release.py
 python3 -B tools/catalog/test.py
 python3 -B tools/test-site.py
-python3 -B tools/build-site.py --out ../veritas-5 --browser /absolute/path/to/chromium
-python3 -B tools/build-site.py --verify ../veritas-5
-python3 -m http.server 8000 --bind 127.0.0.1 --directory ../veritas-5
+python3 -B tools/build-site.py --out ../veritas-6 --browser /absolute/path/to/chromium
+python3 -B tools/build-site.py --verify ../veritas-6
+python3 -m http.server 8000 --bind 127.0.0.1 --directory ../veritas-6
 ```
 
-Open /szukaj/, /search/, /utwory/polsko-trwaj/, /tracks/polsko-trwaj/, /contact/pl/ and /contact/. A local static server can serve /404.html directly. The browser suite also simulates a nested missing address with an HTTP 404 response. A generic Python server uses its built-in response at arbitrary missing addresses. Check the real server after a separately approved deployment.
+Start at /pl/ or /. Explore /music/pl/, /music/, /for-institutions/pl/ and /for-institutions/. Open /szukaj/, /search/, /utwory/polsko-trwaj/, /tracks/polsko-trwaj/, /contact/pl/ and /contact/. A local static server can serve /404.html directly. The browser suite also simulates a nested missing address with an HTTP 404 response. A generic Python server uses its built-in response at arbitrary missing addresses. Check the real server after a separately approved deployment.
 
 Omit the browser argument for a build without interactive tests. Use the full command before handoff. The optional test runner opens a loopback server, blocks requests outside the test origin and never dispatches an email. The print stylesheet is served separately. Print each contact URL to A4 with browser headers and footers off. All guide details should appear without expanding them first.
 
 ## Control points
 
 - `tools/release-files.tsv` pins every input. All files in this directory are source only. The old builder restores the reviewed fallback into a temporary directory.
-- `migration/legacy-routes.json` maps original routes to a renderer, document language, retained IDs, redirects and event parameters. Existing dependencies and unmodified destinations are retained byte for byte. Only the two contacts change owner. Each is rendered from Contact.astro. Four pages get an additive search link in the rendered copy. The sitemap preserves prior entries and includes every new canonical music route.
+- `migration/legacy-routes.json` maps original routes to a renderer, document language, retained IDs, redirects and event parameters. Existing dependencies and unmodified destinations are retained byte for byte. Eight routes are rendered from Astro. The six home, music and institution entry points retain their old links and the two contact pages retain their metadata. The sitemap preserves prior entries and includes every new canonical music route.
 - `assets.mjs` consumes the named local photographs, icon and signature and generates sized WebP files, locally served Latin and Latin Extended fonts with licenses, separate stylesheets and a public search index. The full contact picture is requested on larger screens only after explicit Cinematic selection. Search results point to the bilingual recording pages. Their listening links open individual recordings on Spotify. No editorial data is imported.
 - `src/styles/theme.css` has shared spacing, typography and accent rules. Use .world-surface with a reviewed data-world key. Some presets are reserved for future releases. Only existing public routes appear in the menus.
 - A plain visit writes no preferences. After interaction, siteCinematicMode and siteReducedMotion share existing browser settings with legacy pages. The system motion preference wins. No tracker or external media player is included here.
@@ -41,5 +41,13 @@ The browser suite covers simulated layouts, keyboard, touch, search, navigation,
 - covers/ holds 640px WebP editions of the artist's artwork from the corresponding public HyperFollow pages. Each filename uses the matching release ID without rel-. Source links are in tools/catalog/music.json. Thumbnails are generated locally.
 - src/data/people.json contains the reviewed subject and lesson relationships, bilingual context, and the reference for each fact. Each person appears once across editions. The pilot lesson and card have separate revision data in src/data/lesson.ts. The quiz keeps answers in memory until the visitor leaves. There are no accounts, scores in storage, or automatic enrolments.
 - Keep all unpublished work outside this repository. src/data/media.json accepts only public media keyed by recording ID. For approved lyrics supply approved=true, language and sections with unique anchor, lines and searchable. Indexing is a separate permission per section. For an authorised film supply approved=true, visibility=public and the reviewed YouTube watch URL. Two blocked track IDs require an explicit code review before any film can be added. Do not infer permissions from dates.
-- src/scripts/match.ts and search.ts run locally. Queries are never sent to a server. Opening the dialog loads /vh/music.json. The separate lyrics index is not requested when empty. Browser history temporarily restores the last view on Back. With scripts disabled use the complete directory and ordinary links.
+- src/scripts/match.ts and search.ts run locally. Queries are never sent to a server. The first inline query or opening the dialog loads /vh/music.json. The separate lyrics index is not requested when empty. Browser history temporarily restores the last view on Back. With scripts disabled use the complete directory and ordinary links.
 - Tests in tests/music.mjs pin exact titles, aliases, numeric precision and an empty public lyrics index at this milestone. Test counts, indexes and route expectations should change together with reviewed content. tests/browser.mjs tests keyboard and touch targets, the quiz, clipboard, language alternates, Lite, Cinematic, no-JS navigation and accessibility. Always review real devices and externally hosted media before launch.
+
+## Stage 6 entry points
+
+- Home uses /pl/ and /. Keep #worlds and #manifesto. The PL link opens the public 1:53 film “Raport trwa” in YouTube. There is no player, local clip or autoplay. The English link leads to the subtitled film project. Do not substitute unpublished videos. Each search uses the same catalogue as the header, with no query in the URL. The inline list shows up to four matches, Enter follows the top suggestion and the arrow button shows the complete list.
+- Album editions at /music/pl/ and /music/ are regular links without JS. With JS the selector changes the feature in place. The main action opens the edition. Stable album hashes carry the choice to the other language. Five listening guides in src/data/gallery.ts use the catalogue order. Niepodległa also has act anchors. Singles and public profiles remain in the A–Z directory.
+- Quod Manet is an additional release page and search entry only. Its cover and announced date come from https://distrokid.com/hyperfollow/vibrosaw/quod-manet (checked 2026-12-18). Keep /quod-manet/ and /quod-manet/pl/ when reviewed recordings are added. At that point replace the manual entry and the two route wrappers with a single catalogue mapping, change the counts, and retest both languages. No automatic release or track import is scheduled.
+- The institutional offer has four formats, links to records of presentations and a local enquiry draft. Draft fields are never sent to a backend or saved by the site. Opening the mail app is separate from sending. Print uses the public brief and omits draft fields. Timing for the classroom example is a proposal. Confirm language, licensing, dates and availability for each event.
+- Fallback and production remain separate. This branch adds no publication workflow. Always test the exact merged output, including static copies of the old routes. A plain checkout serves the fallback until a reviewed build is deployed.

@@ -54,8 +54,14 @@ async function fit(p, label) {
   assert(overflow <= 0, label + ' overflows by ' + overflow);
 }
 async function audit(page) {
-  console.log("Axe audit");
+  console.log("Axe audit",new URL(page.url()).pathname);
+  // Let the browser paint the final fonts and layout after navigation or resizing.
+  await page.evaluate(async()=>{
+    await document.fonts.ready;
+    await new Promise(ready=>requestAnimationFrame(()=>requestAnimationFrame(ready)));
+  });
   const result = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
+  for(const v of result.violations)console.error(v.id,v.nodes[0]?.failureSummary);
   assert.deepEqual(result.violations.map(v => [v.id,v.nodes.map(n=>n.target)]), []);
 }
 try {
@@ -224,6 +230,101 @@ try {
     assert(await off.page.locator('.listen a').isVisible());
     await off.c.close();
     console.log(directory,'keyboard, touch, back, tracks, quiz, sources, responsive layout and a11y OK');
+  }
+  for (const pl of [true,false]) {
+    const home=pl?'/pl/':'/',music='/music'+home,offer='/for-institutions'+home;
+    const track=(pl?'/utwory/':'/tracks/')+'polsko-trwaj/';
+    const az=pl?'/szukaj/':'/search/';
+    const {page:p,c,requests}=await open(home,pl?1440:390,{hasTouch:true,permissions:['clipboard-read','clipboard-write']});
+    assert(!requests.some(r=>/music\.json|cinematic\.css|contact-hero/.test(r)));
+    assert.equal(await p.locator('.gallery a').count(),6);
+    assert.equal(await p.locator('.screen-link').getAttribute('href'),pl?'https://youtu.be/xmJfA3YDbCg':'/rap-ort/prawda-sumienia/');
+    assert.equal(await p.locator('iframe,video,audio').count(),0);
+    for(const width of [320,390,768,1024,1440]){
+      await p.setViewportSize({width,height:844});
+      await fit(p,home);
+      assert(await p.locator('#start-query').evaluate(e=>e.getBoundingClientRect().bottom<=innerHeight));
+      if(width===390||width===1440)await audit(p);
+    }
+    if(!pl)await p.setViewportSize({width:390,height:844});
+    await p.tap('[data-pick="cinematic"]');
+    await p.waitForSelector('.motes');
+    assert(!requests.some(r=>/letter|contact-hero/.test(r)));
+    await p.emulateMedia({reducedMotion:'reduce'});
+    await p.waitForSelector('[data-motion=still]');
+    assert.equal(await p.locator('.motes').count(),0);
+    await p.tap('[data-pick="lite"]');
+    await p.emulateMedia({reducedMotion:'no-preference'});
+    await p.fill('#start-query','Quod Manet');
+    await p.waitForSelector('#suggestions div a');
+    assert.equal(await p.locator('#suggestions div a').first().getAttribute('href'),'/quod-manet'+home);
+    await p.fill('#start-query','sztab');
+    await p.click('[data-expand]');
+    await p.waitForSelector('#search[open] #songs a');
+    assert.equal(await p.inputValue('#query'),'sztab');
+    await p.keyboard.press('Escape');
+    await p.fill('#start-query','polsko trwaj');
+    await p.waitForSelector('#suggestions div a[href="'+track+'"]');
+    if(pl)await p.keyboard.press('Enter');
+    else await p.locator('#suggestions div a').first().tap();
+    await p.waitForURL(base+track);
+    await p.goto(base+music);
+    await audit(p);
+    for (const id of ['sztab','sztab-ii','rap-ort-prawda-sumienia','niepodlegla','quod-manet','unbroken']){
+      await p.tap('[data-choose="'+id+'"]');
+      assert.equal(await p.locator('[data-feature]:visible').getAttribute('data-feature'),id);
+      assert.equal(await p.locator('[data-photo]:visible').getAttribute('data-photo'),id);
+      await fit(p,music+id);
+    }
+    await p.click('.langs a:not([aria-current])');
+    await p.waitForSelector('[data-feature=unbroken]:visible');
+    await p.click('[data-feature=unbroken] .action');
+    await p.waitForSelector('#listen-guide');
+    assert.equal(await p.locator('.trail a').count(),4);
+    await audit(p);
+    await p.goto(base+'/niepodlegla'+home);
+    assert.equal(await p.locator('.act-links a').count(),4);
+    assert.equal(await p.locator('#tracks .row-track').count(),17);
+    await p.goto(base+'/quod-manet'+home);
+    assert.equal(await p.locator('.spotlight .action').getAttribute('href'),'https://distrokid.com/hyperfollow/vibrosaw/quod-manet');
+    assert.equal(await p.locator('main .row-track,main audio,main video').count(),0);
+    await audit(p);
+    await p.goto(base+offer);
+    await audit(p);
+    assert.equal(await p.locator('#school a').first().getAttribute('href'),track+'#lesson');
+    for(const key of ['talk','programme','film','school']){
+      await p.tap('[data-format='+key+']');
+      assert.equal(await p.inputValue('#topic'),key);
+    }
+    await p.locator('#draft input').first().fill('Łódź & York #1');
+    await p.locator('#draft input').nth(1).fill('2027');
+    const draft=new URL(await p.locator('#draft-mail').getAttribute('href'));
+    assert.equal(draft.protocol,'mailto:');
+    assert.equal(draft.pathname,'peter.lichwala@gmail.com');
+    assert.match(draft.searchParams.get('subject'),/Niepodległa/);
+    assert.match(draft.searchParams.get('body'),/Łódź & York #1/);
+    assert(!p.url().includes('York'));
+    await p.click('#copy-text');
+    assert.match(await p.evaluate(()=>navigator.clipboard.readText()),/Łódź & York #1/);
+    await p.click('#copy');
+    assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),'peter.lichwala@gmail.com');
+    await p.emulateMedia({media:'print'});
+    assert(!await p.locator('#draft').isVisible());
+    assert(await p.locator('#address').isVisible());
+    await p.emulateMedia({media:'screen'});
+    await c.close();
+    const lite=await open(home,320,{javaScriptEnabled:false});
+    for(const href of [home,music,offer,'/quod-manet'+home]){
+      await lite.page.goto(base+href);
+      await fit(lite.page,href);
+      assert(await lite.page.locator('a[href="'+az+'"]:visible').count());
+      if(href===offer)assert(await lite.page.locator('#address').isVisible());
+      if(href===music)assert.equal(await lite.page.locator('.editions a:visible').count(),6);
+      await lite.page.evaluate(()=>{document.documentElement.style.fontSize='200%'});
+      await fit(lite.page,href+' 200%');
+    }
+    await lite.c.close();
+    console.log(home,'direct search, gallery, album retention, motion, draft, print, no JS and a11y OK');
   }
   const missing = await open('/a/b/z/', 360);
   assert.equal(missing.status,404);

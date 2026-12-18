@@ -1,4 +1,5 @@
 import {fold,match,type Entry,type Verse} from './match';
+import {instant} from './instant';
 const lang=document.documentElement.lang==='pl'?'pl':'en';
 const pl=lang==='pl';
 const kind=pl?{series:'Seria',track:'Utwór',album:'Album',person:'Historia',page:'Strona'}:
@@ -62,8 +63,18 @@ export function initSearch(){
   async function openSearch(){
     if(!dialog.open)dialog.showModal();
     input.focus({preventScroll:true});input.select();
-    if(rows||pending)return display();
-    pending=true;failed=false;display();
+    display();
+    await load();
+    display();
+  }
+  let request:Promise<void>|undefined;
+  function load(){
+    if(rows)return Promise.resolve();
+    if(!request)request=read().finally(()=>{request=undefined;});
+    return request;
+  }
+  async function read(){
+    pending=true;failed=false;if(dialog.open)display();
     try{
       const response=await fetch('/vh/music.json');
       if(!response.ok)throw Error();
@@ -77,8 +88,12 @@ export function initSearch(){
       }
       rows=data.rows;
     }catch{failed=true;}
-    finally{pending=false;display();}
+    finally{pending=false;}
   }
+  instant(lang,load,()=>({entries:[...(rows??[]),...pages],verses,failed}),(query,field)=>{
+    if(!dialog.showModal){location.assign(fallback.href);return;}
+    input.value=query;initiator=field;expanded=true;void openSearch();
+  });
   for(const button of openers){
     button.hidden=false;
     button.addEventListener('click',()=>{
