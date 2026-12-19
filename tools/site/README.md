@@ -140,3 +140,11 @@ The development build remains separate from the live domain. This branch changes
 - The two SZTAB volumes have 27 and 14 songs. Their index starts with both volumes visible. A track list shortcut selects a single album. Selecting a different cover updates the text and the stage. The separate film version of Zo stays outside the 41 album tracks.
 - The gold mark in covers/vh-emblem.webp is the 192 px transparent export of the owner's crest. Keep the original outline and detail. The browser shares this one derivative between the header and footer.
 - Sleeve.astro keeps the cover over a partially visible disc. Cinematic adds motion at the viewer's request. Lite, reduced motion and the pause control keep the same core content and layout. No additional analytics or remote media requests are required by the six entrances.
+
+## Stage 13.2
+
+The homepage grid and the bilingual world chooser use WorldCards.astro and WorldStrip.astro. Both use the order and keys in src/data/worlds.ts. Keep existing fragments stable for shared links. A project without a cover uses the book layout. Entries without recordings remain readable.
+
+- Lite shows a still frame, a jacket and eight small scene thumbnails. Larger images load when the collection opens or enters the viewport.
+- Cinematic loads transitions.css together with cinematic.css. Each project has its own wipe on the background plate. The main record animation and camera remain independent. Economy rendering and reduced motion skip these wipes.
+- On /swiaty/ or /worlds/ use the grid control, then the arrow keys, Home, End, Enter or Escape. Check the selected card and focus after closing. Switching to Lite during a transition must clear all previous plates and light effects.

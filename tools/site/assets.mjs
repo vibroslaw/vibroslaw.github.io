@@ -1,5 +1,5 @@
 // Only named, already reviewed inputs reach the static renderer.
-import { mkdir, readFile, copyFile } from 'node:fs/promises';
+import { mkdir, readFile, copyFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import sharp from 'sharp';
 
@@ -48,7 +48,7 @@ for (const [from, name, variant, subsets] of [
 // Small, reviewed Extended-A slices. Keep the original sets for less common letters.
 for (const family of ['ibm-plex-sans','eb-garamond'])
   await copyFile('fonts/'+family+'-a.woff2',out+family+'-a.woff2');
-await copyFile('src/styles/cinematic.css', out + 'cinematic.css');
+await writeFile(out+'cinematic.css',(await Promise.all(['cinematic','transitions'].map(s=>readFile('src/styles/'+s+'.css','utf8')))).join('\n'));
 await copyFile('src/styles/print.css', out + 'print.css');
 
 // Approved public release art only. Never request third-party assets during the build.
@@ -109,6 +109,10 @@ const scenery=[
 for(const [key,file,width] of scenery){
   await image('film-'+key,asset(file),width,80,330000);
   await image('frame-'+key,asset(file),544,72,100000);
+  // Small strip images only. Richer artwork is requested on demand.
+  const cut=await sharp(asset(file)).resize(168,110,{fit:'cover',position:key==='sztab'||key==='miedzy-wierszami'?'east':'centre'}).webp({quality:73}).toBuffer();
+  if(cut.length>9500)throw Error('Strip image exceeds budget');
+  await writeFile(out+'sw-'+key+'.webp',cut);
   if(['miedzy-wierszami','assylum'].includes(key)){
     await image('mini-'+key,asset(file),136,75,19000);
   }
@@ -116,6 +120,5 @@ for(const [key,file,width] of scenery){
 // The moving image code has no dependencies at runtime and is never requested by Lite.
 const ts=(await import('typescript')).default;
 const motion=await readFile('src/scripts/projector.ts','utf8');
-const {writeFile}=await import('node:fs/promises');
 const result=ts.transpileModule(motion,{compilerOptions:{target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.ESNext,removeComments:true}});
 await writeFile(out+'projector.js',result.outputText);

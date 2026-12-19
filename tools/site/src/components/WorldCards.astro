@@ -1,0 +1,47 @@
+---
+import {worldsFor} from '../data/worlds';
+import {routes,type Lang} from '../data/site';
+import {pad} from '../data/music';
+import Icon from './Icon.astro';
+import '../styles/cards.css';
+interface Props {lang:Lang; home?:boolean}
+const {lang,home}=Astro.props;
+const pl=lang==='pl',list=worldsFor(lang);
+const pick=(a:string,b:string)=>pl?a:b;
+const direct=(key:string,url:string)=>key==='rap-ort-prawda-sumienia'?routes.raport[lang][1]:key==='sztab'?routes.sztab[lang][1]:url;
+const base=routes.cinema[lang][1];
+const target=(k:string)=>(home?base:'')+'#'+k;
+const Tag=home?'div':'dialog';
+
+---
+<Tag class:list={['vh-room',home?'vh-home':'vh-index']} aria-labelledby={home?undefined:'vh-choose-title'} data-cards>
+ {!home&&<div class="vh-room-heading">
+  <div><p class="overline">Veritas Humanum</p><h2 id="vh-choose-title">{pick('Wybierz świat','Choose a world')}</h2></div>
+  <button type="button" data-exit-cards aria-label={pick('Zamknij wybór światów','Close world chooser')}><Icon name="close" size={21}/></button>
+ </div>}
+ <div class:list={['vh-cards',{gallery:home}]}>
+  {list.map((w,i)=>
+    <div class="vh-case" data-skin={w.key}>
+     <a href={target(w.key)} class="vh-ticket" data-entry={w.key}>
+       <span class="vh-shot" aria-hidden="true">
+        <img hidden class="vh-place" alt="" data-photo-src={'/vh/frame-'+w.key+'.webp'} width="544" height="544" fetchpriority="low" decoding="async"/>
+        <noscript><img class="vh-place" alt="" src={'/vh/frame-'+w.key+'.webp'} loading="lazy"/></noscript>
+        <span class="vh-colour"></span>
+       </span>
+       <span class="vh-ticket-top"><span>{pad(i+1)}</span><span>{w.label}</span></span>
+       <span hidden class:list={['vh-object',{'vh-leaf':!w.cover}]} aria-hidden="true">
+        {w.cover&&<span class="vh-mini-vinyl"></span>}
+        <span class="vh-jacket">
+          <img data-photo-src={w.cover?w.cover.replace('/vh/c-','/vh/lite-'):'/vh/frame-'+w.key+'.webp'} alt="" width="220" height="220" fetchpriority="low" decoding="async"/>
+          {!w.cover&&<span>{w.name}</span>}
+        </span>
+       </span>
+       <span class="vh-inscription"><strong>{w.name}</strong><span>{w.subtitle}</span></span>
+       <span class="vh-enter">{home&&!w.to&&pick('Czytaj prolog','Read prologue')}<Icon name="right" size={18}/></span>
+     </a>
+     {home&&w.to&&<a class="vh-direct" href={direct(w.key,w.to)} aria-label={w.name+' · '+(i===1||i===2||!w.cover?pick('O projekcie','About the project'):w.action)}>{i===1||i===2||!w.cover?pick('O projekcie','About the project'):w.action}<Icon name="arrow" size={14}/></a>}
+    </div>
+  )}
+ </div>
+</Tag>
+<script>import '../scripts/cards';</script>

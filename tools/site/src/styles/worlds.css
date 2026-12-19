@@ -31,7 +31,7 @@
 .take-story{font-size:clamp(1.01rem,1.3vw,1.23rem);line-height:1.65;color:#eee9e0;max-width:26em;margin:1.55rem 0 1.85rem;text-wrap:pretty}
 .take-actions{flex-wrap:wrap;gap:.7rem 1.65rem}
 .open-album,.take-sample{gap:.62rem;font-size:.98rem;font-weight:500;min-height:3.28rem}
-.reel .open-album{display:inline-flex;border-radius:3px;justify-content:space-between;padding:.72rem 1.28rem;gap:1.6rem;color:#151210;text-shadow:none;box-shadow:0 .45rem 1.66rem #0003;background:var(--film-gold)}
+.reel .open-album{display:inline-flex;border-radius:2rem;justify-content:space-between;padding:.72rem 1.28rem;gap:1.6rem;color:#151210;text-shadow:none;box-shadow:0 .45rem 1.66rem #0003;background:var(--film-gold)}
 .reel .open-album:hover{background:#fff6df}
 .take-sample{max-width:min(100%,17rem);text-align:left}
 .take-sample svg,.take-sample:hover,.art-label:hover,.reel-foot [data-turn]:hover{color:var(--film-gold)}
@@ -39,7 +39,7 @@
 .exhibit-art{display:flex;flex-direction:column;align-items:center;position:relative;padding:1.25rem 0 1rem;justify-self:center;width:100%;min-width:0}
 .exhibit-object{position:relative;isolation:isolate;display:block;width:min(100%,var(--film-cover)*1.29);margin-inline:auto;text-align:center;perspective:1100px;color:#fff4dd;cursor:zoom-in;touch-action:pan-y pinch-zoom}
 .exhibit-object:disabled{opacity:1;cursor:default}
-.exhibit-object img,.cuts img{user-select:none;-webkit-user-drag:none;pointer-events:none}
+.exhibit-object img{user-select:none;-webkit-user-drag:none;pointer-events:none}
 .exhibit-object:after{content:'';position:absolute;bottom:-12%;left:-2%;width:104%;height:16%;z-index:-3;background:radial-gradient(ellipse,#000c 0%,#0005 45%,transparent 72%)}
 .reel-sleeve{isolation:isolate;position:relative}
 .folio{position:relative;width:77.5%;aspect-ratio:1;box-shadow:-.12rem 0 #2a211c,-.27rem .05rem #0b0b0b,1rem .5rem 2rem #0009,0 2.4rem 2.8rem #0005;isolation:isolate;background:#191614}
@@ -61,21 +61,6 @@
 .book-art small{font-size:.67rem;letter-spacing:.18em}
 .art-concept .loupe{left:auto;right:4%}.art-concept .art-label{margin-right:0}
 .reel-foot{gap:1.4rem;padding:1.3rem 0 max(1.3rem,env(safe-area-inset-bottom));border-top:1px solid #ebd9bd38}
-.counter{font:400 1.12rem var(--display);font-variant-numeric:tabular-nums;gap:.64rem;color:#d6cbbd;padding-top:.2rem}
-.counter span{font-size:2.4rem;color:var(--film-gold)}
-.counter i{background:currentColor;width:1px;height:1.44rem;transform:rotate(23deg);opacity:.52}
-.reel-foot [data-turn]{border-radius:50%;border:1px solid #e6d6ba5e;flex-shrink:0;min-height:2.85rem;min-width:2.85rem}
-.reel-foot [data-turn]:hover{border-color:var(--film-gold)}
-.cuts{flex:1;display:flex;gap:clamp(.35rem,1vw,1.15rem);min-width:0;justify-content:space-between;overflow-x:auto;scrollbar-width:none;padding:.2rem}
-.cuts::-webkit-scrollbar{display:none}
-.cuts a{position:relative;display:grid;justify-items:center;gap:.55rem;min-width:3.4rem;flex:1;align-content:start;padding:.22rem 0;color:#c8c0b8;text-align:center}
-.cuts a:focus-visible{outline-offset:0}
-.cuts a>span{position:relative;display:block;width:100%;height:clamp(2.8rem,4.22vw,4.6rem);overflow:hidden;border:1px solid #ddd4bf55;border-radius:2px}
-.cuts img{width:100%;height:100%;object-fit:cover;object-position:center 38%;filter:saturate(.7);opacity:.65}
-.cuts a b{font-size:clamp(.71rem,1vw,.9rem);font-weight:400;line-height:1.2}
-.cuts a:is([aria-current],:hover) img{opacity:1;filter:none}
-.cuts a:is([aria-current],:hover){color:var(--film-gold)}
-.cuts a[aria-current] span{outline:1px solid var(--film-gold);outline-offset:2px;border-color:var(--film-gold)}
 .reel-announce{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .folio picture,.jacket picture,.cover picture{display:block}
 .reel-note{padding:2.5rem 0;font-size:.94rem;color:#d6cdbc;gap:2.5rem}
@@ -88,10 +73,10 @@
  .take{padding-block:1rem 2.5rem;min-height:0}.take-story{margin:1rem 0 1.4rem;line-height:1.5;font-size:1rem}
  .take h2{font-size:min(8vw,13svh)}.take[data-key] h2{max-height:none}
  .take-sub{font-size:1.9rem}.exhibit-art{padding:.5rem 0}
- .reel-foot{padding-block:.75rem}.cuts a>span{height:3.1rem}
+ .reel-foot{padding-block:.75rem}
 }
 @media(max-width:72rem){
- .reel-foot{gap:.8rem}.cuts{gap:.8rem}.cuts a{min-width:5rem}.take-label{gap:.66rem;letter-spacing:.12em}
+ .reel-foot{gap:.8rem}.take-label{gap:.66rem;letter-spacing:.12em}
  .take-actions{gap:.45rem .9rem}.take-sample{max-width:14rem}
 }
 @media(max-width:64rem){
@@ -127,9 +112,6 @@
  .reel .reel-mat:after{background:linear-gradient(0deg,var(--film-ink) 9%,rgba(var(--film-ink-rgb),.94) 31%,rgba(var(--film-ink-rgb),.64) 52%,transparent 70%,rgba(var(--film-ink-rgb),.4) 94%,rgba(var(--film-ink-rgb),.87))}
  .reel .still-frame{width:100%;left:0;height:64%;mask-image:linear-gradient(#000 40%,transparent)}
  .reel-foot{gap:.62rem;padding-block:.73rem max(1rem,env(safe-area-inset-bottom))}
- .cuts{gap:.8rem}.cuts a{min-width:3.02rem;gap:0}
- .cuts a b{position:absolute;clip-path:inset(50%)}.cuts a>span{height:3.02rem}
- .reel-foot [data-turn]{min-width:2.75rem;min-height:2.75rem}
  .reel-note{align-items:flex-start;flex-direction:column;gap:.85rem;padding-block:1.5rem}
  .book-art div strong{font-size:1.55rem}.book-art div small{font-size:.56rem}.book-art div{padding:9%}
 }
@@ -201,14 +183,11 @@
  .exhibit-art{padding:0;grid-area:1/2}
  .exhibit-object{width:calc(var(--film-cover)*1.29);margin:auto}
  .exhibit-object .loupe{left:auto;right:24%;bottom:2%;width:1.8rem;height:1.8rem}
- .exhibit-art .art-label,.cuts b,.cuts a b,.counter{display:none}
+ .exhibit-art .art-label,
  .art-concept .loupe{right:4%}
  .art-concept .book-art div strong{font-size:clamp(1.14rem,2.48vw,1.6rem)}
  .book-art small{font-size:.51rem}.book-art i{margin-bottom:.45rem}
  .reel .reel-foot{gap:.72rem;padding:.22rem 0 max(.22rem,env(safe-area-inset-bottom))}
- .cuts{gap:1rem;padding:.25rem}
- .cuts a{min-width:2.85rem;gap:0;padding:.1rem 0}
- .cuts a>span{height:2.7rem}
  .art-panel button{width:min(100%,89dvh - 7.1rem)}
  .art-body{display:grid;grid-template-columns:1fr 1.18fr;gap:.3rem;overflow:visible}
  .art-bar{padding:.2rem 1rem}.art-notes,.art-panel{padding:1rem}.art-notes{overflow:auto}

@@ -1,0 +1,25 @@
+---
+import {worldsFor} from '../data/worlds';
+import {type Lang} from '../data/site';
+import {pad} from '../data/music';
+import Icon from './Icon.astro';
+interface Props {lang:Lang}
+const {lang}=Astro.props;
+const pl=lang==='pl',list=worldsFor(lang);
+---
+<div class="vh-rail">
+  <button class="vh-browse" type="button" data-open-cards hidden aria-haspopup="dialog" aria-label={pl?'Wszystkie światy':'All worlds'} title={pl?'Wszystkie światy':'All worlds'}>
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+    <span>{pl?'Wszystkie':'All worlds'}</span>
+  </button>
+  <button type="button" data-turn="-1" hidden aria-label={pl?'Poprzedni świat':'Previous world'}><Icon name="previous" size={21}/></button>
+  <nav class="cuts vh-cuts" aria-label={pl?'Wybierz świat':'Select world'}>
+    {list.map((w,i)=>
+     <a href={'#'+w.key} data-cut={w.key} data-skin={w.key} aria-current={i===0?'true':undefined}>
+      <span class="vh-still"><img src={'/vh/sw-'+w.key+'.webp'} alt="" width="168" height="110"/></span>
+      <small>{pad(i+1)}</small><i aria-hidden="true"></i>
+      <b>{w.name}</b>
+     </a>)}
+  </nav>
+  <button type="button" data-turn="1" hidden aria-label={pl?'Następny świat':'Next world'}><Icon name="right" size={21}/></button>
+</div>

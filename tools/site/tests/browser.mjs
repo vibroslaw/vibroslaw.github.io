@@ -238,7 +238,7 @@ try {
     const az=pl?'/szukaj/':'/search/';
     const {page:p,c,requests}=await open(home,pl?1440:390,{hasTouch:true,permissions:['clipboard-read','clipboard-write']});
     assert(!requests.some(r=>/music\.json|cinematic\.css|contact-hero/.test(r)));
-    assert.equal(await p.locator('.gallery a').count(),6);
+    assert.equal(await p.locator('.gallery [data-entry]').count(),8);
     assert.equal(await p.locator('.screen-link').getAttribute('href'),pl?'https://youtu.be/xmJfA3YDbCg':'/rap-ort/prawda-sumienia/');
     assert.equal(await p.locator('iframe,video,audio').count(),0);
     for(const width of [320,390,768,1024,1440]){
@@ -505,6 +505,21 @@ try {
     await p.click('[data-pick=cinematic]');
     await p.waitForSelector('.motes[data-quality]');
     await p.waitForSelector('.panel-plate');
+    await p.click('[data-open-cards]');
+    const gallery=p.locator('.vh-index[open]');
+    assert.deepEqual(await gallery.locator('[data-entry]').evaluateAll(links=>links.map(a=>a.dataset.entry)),all);
+    assert.equal(await gallery.locator('a:focus').getAttribute('data-entry'),all[0]);
+    await p.keyboard.press('End');
+    assert.equal(await gallery.locator('a:focus').getAttribute('data-entry'),all[7]);
+    await p.keyboard.press('ArrowLeft');
+    await p.keyboard.press('Enter');
+    assert.equal(await p.locator('dialog[open]').count(),0);
+    assert.equal(await p.getAttribute('.take:visible','id'),all[6]);
+    await p.click('[data-open-cards]');
+    assert.equal(await gallery.locator('a:focus').getAttribute('data-entry'),all[6]);
+    await p.keyboard.press('Escape');
+    assert.equal(await p.locator('[data-open-cards]:focus').count(),1);
+    await p.click('[data-cut="'+all[0]+'"]');
     await p.click('[data-tour]');
     assert.equal(await p.getAttribute('[data-tour]','aria-pressed'),'true');
     await p.keyboard.press('ArrowRight');

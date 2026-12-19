@@ -33,6 +33,8 @@ export function initScene() {
     try{localStorage.setItem(k,String(v))}catch{/* stay local to this document */}
   }
   function stop(){
+    scene.querySelector('.vh-refraction')?.remove();
+    picture?.removeAttribute('data-reveal');
     motes?.remove();motes=undefined;
     scene.style.removeProperty('--lens');
     notify();
@@ -59,15 +61,29 @@ export function initScene() {
     pending=img;
     img.alt='';img.decoding='async';
     img.className='panel-plate';
+    img.dataset.plate=land;
     img.onload=()=>{
       if(img!==pending||!film)return;
       const old=picture;
       scene.querySelectorAll('.past-frame').forEach(el=>el.remove());
+      scene.querySelector('.vh-refraction')?.remove();
+      const moving=html.dataset.motion==='full'&&html.dataset.live==='true';
+      // Use a transition for a new world or a direct link, never for a resize.
+      const different=old?old.dataset.plate!==land:location.hash==='#'+land;
       if(old){
-        if(html.dataset.motion==='full'){
+        if(moving&&!low){
+          old.removeAttribute('data-reveal');
           old.classList.add('past-frame');
           window.setTimeout(()=>old.remove(),790);
         }else old.remove();
+      }
+      if(moving&&!low&&stage?.classList.contains('reel')&&different){
+        img.dataset.reveal=land;
+        const cue=document.createElement('div');
+        cue.className='vh-refraction';cue.dataset.reveal=land;
+        cue.setAttribute('aria-hidden','true');
+        scene.insertBefore(cue,scene.querySelector('.light'));
+        window.setTimeout(()=>cue.remove(),1020);
       }
       scene.insertBefore(img,scene.querySelector('.light'));
       picture=img;pending=undefined;

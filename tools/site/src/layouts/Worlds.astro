@@ -2,6 +2,8 @@
 import Site from './Site.astro';
 import {worldsFor} from '../data/worlds';
 import {labels,routes,type Lang} from '../data/site';
+import WorldCards from '../components/WorldCards.astro';
+import WorldStrip from '../components/WorldStrip.astro';
 import {time,pad} from '../data/music';
 import Mode from '../components/Mode.astro';
 import Icon from '../components/Icon.astro';
@@ -68,19 +70,9 @@ const entity={'@type':'ItemList',name:title,numberOfItems:worlds.length,itemList
             </div>
           </article>)}
       </div>
-      <div class="reel-foot">
-        <div class="counter" aria-hidden="true"><span data-no>01</span><i></i>{pad(worlds.length)}</div>
-        <button type="button" data-turn="-1" hidden aria-label={pl?'Poprzedni świat':'Previous world'}><Icon name="previous" size={21}/></button>
-        <nav class="cuts" aria-label={pl?'Wybierz świat':'Select world'}>
-          {worlds.map((w,i)=>
-            <a href={'#'+w.key} data-cut={w.key} aria-current={i===0?'true':undefined} aria-label={w.name}>
-              <span><img src={w.thumb} alt="" width="104" height="104"/><i></i></span>
-              <b>{w.name}</b>
-            </a>)}
-        </nav>
-        <button type="button" data-turn="1" hidden aria-label={pl?'Następny świat':'Next world'}><Icon name="right" size={21}/></button>
-      </div>
+      <div class="reel-foot"><WorldStrip {lang}/></div>
     </div>
+    <WorldCards {lang}/>
     <div class="reel-announce" role="status" aria-atomic="true"></div>
     <dialog class="art-room" aria-labelledby="room-caption">
       <div class="art-bar"><h2 id="room-caption">{pl?'Zbliżenie':'Close-up'}</h2><button type="button" data-leave autofocus>{pl?'Zamknij':'Close'}<Icon name="close" size={18}/></button></div>

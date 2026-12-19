@@ -1,5 +1,4 @@
-import { discs, contents, quod } from './music';
-import { routes, type Lang } from './site';
+import { discs, contents } from './music';
 
 const story = {
   niepodlegla: {
@@ -48,20 +47,3 @@ export const press=[
   ['Clare Mulley','https://claremulley.com/2026/03/22/zo-inspires-an-animated-short/'],
   ['BroadwayWorld','https://www.broadwayworld.com/sarasota/article/Photos-Michael-Raver-Stars-in-REMEMBER-THIS-THE-LESSON-OF-JAN-KARSKI-at-Sarasota-Jewish-Theatre-20260205']
 ];
-export function gallery(lang:Lang){
-  const pl=lang==='pl';
-  return [
-    {title:'Rap-Ort',tag:pl?'Film i album':'Film and album',src:'witness',world:'raport',to:routes.raport[lang][1],
-     text:pl?'Pilecki i Cyrankiewicz. Dwie drogi przez Auschwitz.':'Pilecki and Cyrankiewicz. Two paths through Auschwitz.'},
-    {title:'Niepodległa',tag:pl?'Cztery akty':'Four acts',src:'resistance',world:'stone',to:memory.album.path[lang],
-     text:pl?'Od „123” do „Polsko, trwaj”.':'From “123” to “Polsko, trwaj”.'},
-    {title:'SZTAB',tag:pl?'Dwa albumy':'Two albums',src:'portraits',world:'sztab',to:routes.sztab[lang][1],
-     text:pl?'Wrzesień 1939 i ludzie, których pamiętamy.':'September 1939 and the people we remember.'},
-    {title:'UNBROKEN',tag:pl?'Cztery języki':'Four languages',src:'identity',world:'atlas',to:atlas.album.path[lang],
-     text:pl?'Historie, które przekraczają granice.':'Stories that cross borders.'},
-    {title:'Quod Manet',tag:pl?'Wydanie · 22.12.2026':'Release · 22 Dec 2026',src:'c-quod-manet',world:'home-light',to:quod[lang],
-     text:pl?'Co po nas zostaje?':'What remains of us?'},
-    {title:routes.between[lang][0],tag:pl?'Literatura':'Literature',src:'reading',world:'between',to:routes.between[lang][1],
-     text:pl?'Jak brzmią dziś szkolne lektury?':'What do the classics sound like today?'}
-  ];
-}

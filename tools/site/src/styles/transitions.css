@@ -1,0 +1,81 @@
+/* The Lite build does not request this stylesheet. Optical layers stay local to the controls. */
+[data-mode=cinematic] .vh-index{
+ background:linear-gradient(125deg,#fff4e411,#fff0 42%,#fff6ef08),radial-gradient(ellipse at 58% 100%,color-mix(in srgb,var(--film-dye,#61342c),transparent 50%),transparent 91%),#110f0dc9;
+ border-color:#fff2db61;box-shadow:0 25px 120px #0009,inset 1px 1px #fff4e331,inset -1px -1px #ffedd510;
+}
+[data-mode=cinematic] .vh-room-heading{background:linear-gradient(#151311fa 36%,#151311e6 72%,transparent);margin-inline:-.4rem;padding-inline:.4rem}
+[data-mode=cinematic] .vh-index::backdrop{background:#0404039c}
+[data-mode=cinematic] .vh-rail:before{background:linear-gradient(147deg,#fff3d916,transparent 30%,#fff3da07 75%,#ffefdb12),#18171373;border-color:#f6dfae40;box-shadow:0 18px 49px #0005,inset 0 1px #fff5dd21}
+[data-mode=cinematic] .vh-cuts a[aria-current]{box-shadow:0 0 0 2px #0a0908,0 0 0 3px var(--tone),0 5px 18px #0009,0 0 23px color-mix(in srgb,var(--tone),transparent 68%)}
+[data-mode=cinematic] .vh-ticket{box-shadow:0 .6rem 1.3rem #0005,0 .18rem .26rem #0005}
+[data-mode=cinematic] .vh-ticket:before{border-color:#fff0d33d;box-shadow:inset 1px 1px 1px #fff5e53d,inset -1px -.4px #fff3e51a}
+[data-mode=cinematic] .vh-ticket:is(:focus-visible,:hover,[aria-current]):before{border-color:var(--tone)}
+[data-mode=cinematic] :is(.vh-ticket,.vh-cuts a):after{content:'';pointer-events:none;position:absolute;inset:0;z-index:1;border-radius:inherit;background:linear-gradient(138deg,#ffefda0c 2%,transparent 28%,transparent 74%,#fff1e707 91%)}
+[data-render=adaptive] .vh-index,[data-render=adaptive] .vh-rail:before,[data-render=adaptive] .reel .modes{-webkit-backdrop-filter:blur(21px) saturate(1.35);backdrop-filter:blur(21px) saturate(1.35)}
+[data-render=adaptive] .vh-index::backdrop{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+@media(min-width:58.01rem) and (min-height:49rem){
+ [data-mode=cinematic] .vh-room-heading{background:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ [data-motion=full][data-render=adaptive] .vh-index[open]::backdrop{animation:vh-dim .36s ease-out both}
+ [data-motion=full][data-render=adaptive] .vh-index[open] .vh-case{animation:vh-card .5s var(--curve) backwards;animation-delay:calc(var(--count,0)*34ms)}
+ .vh-case:nth-child(2){--count:1}.vh-case:nth-child(3){--count:2}.vh-case:nth-child(4){--count:3}
+ .vh-case:nth-child(5){--count:4}.vh-case:nth-child(6){--count:5}.vh-case:nth-child(7){--count:6}.vh-case:nth-child(8){--count:7}
+ [data-motion=full][data-render=adaptive] .vh-cuts a{transition:transform .33s var(--curve),box-shadow .37s}
+ [data-motion=full][data-render=adaptive] .vh-cuts a[aria-current]{transform:perspective(550px) translateY(-2px) scale(1.013)}
+ [data-motion=full][data-render=adaptive] .vh-ticket{isolation:auto;transition:transform .47s var(--curve),box-shadow .47s}
+ [data-motion=full][data-render=adaptive] .vh-ticket :is(.vh-mini-vinyl,.vh-object,.vh-inscription,.vh-shot img,.vh-jacket,.vh-enter){transition:transform .65s var(--curve),translate .65s var(--curve)}
+ [data-motion=full][data-render=adaptive] .vh-ticket:active .vh-object{translate:0 -.3rem}
+ [data-motion=full][data-render=adaptive] .vh-ticket:active .vh-mini-vinyl{transform:translateX(11%)}
+ [data-motion=full][data-render=adaptive] .vh-ticket:focus-visible .vh-object{translate:0 -4px 28px}
+ [data-motion=full][data-render=adaptive] .vh-ticket:focus-visible .vh-mini-vinyl{transform:translateX(10%) rotate(17deg)}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+ [data-motion=full][data-render=adaptive] .vh-cuts a:hover{transform:perspective(580px) translateY(-4px) rotateX(var(--lean,0deg)) rotateY(var(--sway,0deg))}
+ [data-motion=full][data-render=adaptive] .vh-case:hover{z-index:2}
+ [data-motion=full][data-render=adaptive] .vh-ticket:hover{transform:translate3d(0,-5px,9px) rotateX(var(--lean,0deg)) rotateY(var(--sway,0deg));box-shadow:0 1.4rem 2.1rem #0008,0 .22rem .24rem #0005;transition-duration:.21s}
+ [data-motion=full][data-render=adaptive] .vh-ticket:hover .vh-object{translate:0 -2% 47px;transform:rotate(-1deg)}
+ [data-motion=full][data-render=adaptive] .vh-ticket:hover .vh-mini-vinyl{transform:translateX(13%) rotate(35deg)}
+ [data-motion=full][data-render=adaptive] .vh-ticket:hover .vh-jacket{transform:translateX(-5%)}
+ [data-motion=full][data-render=adaptive] .vh-ticket:hover .vh-leaf .vh-jacket{transform:perspective(440px) rotateY(-21deg) rotateX(4deg);transform-origin:0% 50%}
+ [data-motion=full][data-render=adaptive] .vh-ticket:hover .vh-shot img{transform:scale(1.075)}
+ [data-motion=full][data-render=adaptive] .vh-ticket:hover .vh-inscription{transform:translateZ(14px)}
+ [data-motion=full][data-render=adaptive] .vh-ticket:hover .vh-enter{transform:translateZ(13px)}
+ [data-motion=full][data-render=adaptive] :is(.vh-ticket,.vh-cuts a):hover:after{background:radial-gradient(ellipse at var(--gleam,50%) var(--beam,36%),#fff6dc2b,transparent 67%),linear-gradient(121deg,transparent calc(var(--gleam,50%) - 30%),#faf3dd0e var(--gleam,50%),transparent calc(var(--gleam,50%) + 28%))}
+}
+@keyframes vh-dim{from{opacity:0}}
+@keyframes vh-card{from{opacity:0;transform:translateY(18px) scale(.977)}to{opacity:1;transform:none}}
+
+/* Each plate opens once. Its original slow camera movement continues beneath the mask. */
+[data-reveal=niepodlegla]{--wipe:vh-cloth;--trace:vh-flag;--mark:linear-gradient(160deg,transparent 35%,#fff8eb3d 48%,#fff2d97d 50%,#9d1e24bb 50.15%,transparent 66%)}
+[data-reveal=rap-ort-prawda-sumienia]{--wipe:vh-aperture;--trace:vh-aperture-light;--mark:linear-gradient(0deg,transparent 42%,#cf884633 48%,#ffd790ab 49.8%,#ffe7b033 50%,transparent 54%)}
+[data-reveal=sztab]{--wipe:vh-iris;--trace:vh-compass;--mark:repeating-radial-gradient(circle at 62% 44%,transparent 0 5.9%,#f7d29463 6%,transparent 6.1% 8%),conic-gradient(from 10deg at 62% 44%,transparent 310deg,#f5e7af5c 359.8deg,transparent 360deg)}
+[data-reveal=sztab-ii]{--wipe:vh-signal;--trace:vh-wave;--mark:repeating-linear-gradient(0deg,transparent 0 13px,#cfedff27 14px,transparent 15px),linear-gradient(transparent 37%,#b2d0e36b 50%,transparent 63%)}
+[data-reveal=unbroken]{--wipe:vh-seam;--trace:vh-strike;--mark:linear-gradient(118deg,transparent 41%,#b2dcf844 49.8%,#ccdffadd 50%,transparent 50.13% 52%,#ddeef955 52.1%,transparent 52.23%)}
+[data-reveal=quod-manet]{--wipe:vh-echo;--trace:vh-bloom;--mark:radial-gradient(ellipse 19% 81% at 66% 68%,#ffcb7d5e 0%,#c54e3338 59%,#f0975f68 60%,transparent 62%,#ffa37938 68%,transparent 70%)}
+[data-reveal=miedzy-wierszami]{--wipe:vh-leaf;--trace:vh-leaf-shine;--mark:linear-gradient(78deg,transparent 25%,#0d191591 44%,#ffedb476 49.9%,#fdf3c849 50%,transparent 61%)}
+[data-reveal=assylum]{--wipe:vh-shutter;--trace:vh-bars;--mark:repeating-linear-gradient(90deg,#05071187 0%,#08081685 3.9%,#dee2fc24 4%,transparent 4.4% 15%)}
+.vh-refraction{display:none;position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+@media(prefers-reduced-motion:no-preference){
+ [data-motion=full][data-render=adaptive] .reel .scene>.panel-plate[data-reveal]{animation:var(--wipe) .8s cubic-bezier(.35,.08,.15,1) backwards,slow-pan 28s ease-in-out infinite alternate}
+ [data-motion=full][data-render=adaptive] .screen .backdrop[data-reveal]{animation:var(--wipe) .8s cubic-bezier(.35,.08,.15,1) backwards}
+ [data-motion=full][data-render=adaptive] .vh-refraction{display:block;animation:vh-glint .93s ease-out both}
+ .vh-refraction:after{content:'';position:absolute;inset:0;transform-origin:62% 44%;background:var(--mark);animation:var(--trace) .9s cubic-bezier(.34,.09,.17,1) both}
+}
+@keyframes vh-glint{0%,100%{opacity:0}27%{opacity:.8}65%{opacity:.33}}
+@keyframes vh-cloth{from{clip-path:polygon(0 122%,25% 133%,55% 116%,76% 105%,100% 101%,100% 100%,0 100%)}to{clip-path:polygon(0 -1%,25% -2%,55% -9%,76% -25%,100% -38%,100% 100%,0 100%)}}
+@keyframes vh-flag{from{transform:translateY(64%) rotate(10deg)}to{transform:translateY(-64%) rotate(-9deg)}}
+@keyframes vh-aperture{from{clip-path:inset(50% 0)}18%{clip-path:inset(47% 0)}to{clip-path:inset(0)}}
+@keyframes vh-aperture-light{from{transform:scale(.3,.05)}to{transform:scale(1.7,4)}}
+@keyframes vh-iris{from{clip-path:circle(0% at 62% 44%)}to{clip-path:circle(96% at 62% 44%)}}
+@keyframes vh-compass{from{transform:rotate(-65deg) scale(.4)}to{transform:rotate(45deg) scale(1.47)}}
+@keyframes vh-signal{from{clip-path:polygon(0 0,100% 0,100% 0,0 0,0 34%,100% 34%,100% 34%,0 34%,0 68%,100% 68%,100% 68%,0 68%)}to{clip-path:polygon(0 0,100% 0,100% 34%,0 34%,0 34%,100% 34%,100% 68%,0 68%,0 68%,100% 68%,100% 100%,0 100%)}}
+@keyframes vh-wave{from{transform:translateY(-65%)}to{transform:translateY(75%)}}
+@keyframes vh-seam{from{clip-path:polygon(68% 0,68% 0,34% 100%,34% 100%)}to{clip-path:polygon(0 0,142% 0,100% 100%,-42% 100%)}}
+@keyframes vh-strike{from{transform:translateX(-15%)}to{transform:translateX(60%)}}
+@keyframes vh-echo{from{clip-path:ellipse(1% 16% at 66% 68%)}to{clip-path:ellipse(100% 150% at 66% 68%)}}
+@keyframes vh-bloom{from{transform:scale(.44,.73)}to{transform:scale(2,1.23)}}
+@keyframes vh-leaf{from{clip-path:polygon(101% 0,100% 0,100% 100%,128% 100%)}to{clip-path:polygon(-34% 0,100% 0,100% 100%,0 100%)}}
+@keyframes vh-leaf-shine{from{transform:translateX(60%) skew(-8deg)}to{transform:translateX(-70%) skew(10deg)}}
+@keyframes vh-shutter{from{clip-path:inset(0 37% 0 63%)}32%{clip-path:inset(0 32% 0 58%)}to{clip-path:inset(0)}}
+@keyframes vh-bars{from{transform:scaleX(.5)}to{transform:scaleX(1.8)}}

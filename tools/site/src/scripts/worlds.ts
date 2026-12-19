@@ -17,6 +17,7 @@ function mark(key:string){
 }
 function recentre(){
   const a=cuts[active];
+  if(!a||strip.clientWidth===0)return;
   const centre=a.getBoundingClientRect().left-strip.getBoundingClientRect().left+(a.offsetWidth-strip.clientWidth)/2;
   strip.scrollLeft+=centre;
 }
@@ -36,7 +37,7 @@ function show(index:number,source:'tour'|'visit'|'manual',dir=1){
     else cuts[i].setAttribute('aria-current','true');
   });
   root.dataset.land=key;
-  pick('[data-no]').textContent=String(active+1).padStart(2,'0');
+  root.dataset.index=String(active);
   const still=pick<HTMLImageElement>('.still-frame');
   still.src='/vh/frame-'+key+'.webp';
   window.dispatchEvent(new Event('vh:land'));
