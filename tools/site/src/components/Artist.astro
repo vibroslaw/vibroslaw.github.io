@@ -1,0 +1,105 @@
+---
+import Icon from './Icon.astro';
+import Mode from './Mode.astro';
+import {routes,email,type Lang} from '../data/site';
+import {report,staff,memory,atlas,press} from '../data/gallery';
+import {artist,channel} from '../data/streams';
+import {contents,quod,people} from '../data/music';
+interface Props {lang:Lang}
+const {lang}=Astro.props;
+const pl=lang==='pl';
+const path=(k:keyof typeof routes)=>routes[k][lang][1];
+const t=(a:string,b:string)=>pl?a:b;
+const opener=contents(report.album)[3];
+const person=people.find(p=>p.key==='witold-pilecki')!;
+const radio=contents(staff.album)[12];
+const catalogue=[
+ {name:'Rap-Ort',img:report.album.thumb,tag:t('Świadectwo','Testimony'),title:'Operacja Witold',to:opener.path[lang]},
+ {name:'SZTAB',img:staff.album.thumb,tag:t('Portret','Portrait'),title:radio.title,to:radio.path[lang]},
+ {name:'Niepodległa',img:memory.album.thumb,tag:t('Pokolenia','Generations'),title:'Polsko, trwaj',to:contents(memory.album)[16].path[lang]},
+ {name:'UNBROKEN',img:atlas.album.thumb,tag:t('Cztery języki','Four languages'),title:'September 1939',to:contents(atlas.album)[1].path[lang]},
+ {name:'Quod Manet',img:'/vh/t-quod-manet.webp',tag:t('Pamięć osobista','Personal memory'),title:t('O albumie','About the album'),to:quod[lang]}
+];
+const short=t(
+ 'Piotr Lichwała, tworzący jako Vibrosław, jest polskim autorem mieszkającym w Wielkiej Brytanii. W ramach Veritas Humanum łączy muzykę, film i pracę ze źródłami historycznymi. Jest twórcą „Rap-Ort. Prawda Sumienia” i cyklu albumów SZTAB.',
+ 'Piotr Lichwała, who works under the name Vibrosław, is a Polish artist based in the UK. His project Veritas Humanum brings music and film into conversation with historical sources. His work includes Rap-Ort: Truth of Conscience and the SZTAB album series.'
+);
+const full=short+' '+t(
+ 'W Rap-Orcie zestawia losy Witolda Pileckiego i Józefa Cyrankiewicza. Film prezentowano w Brzeszczach, w Małopolskiej Uczelni Państwowej w Oświęcimiu oraz w Polish Club Ashfield w Sydney. W SZTAB-ie autor opowiada o konkretnych osobach, miejscach i decyzjach z czasu wojny. W albumie „Niepodległa. Pamięć ma imiona” przygląda się temu, co o przeszłości przekazują sobie kolejne pokolenia. W produkcji muzyki i obrazu korzysta także z narzędzi AI.',
+ 'In Rap-Ort he follows the lives of Witold Pilecki and Józef Cyrankiewicz. The film has been screened in Brzeszcze, at Małopolska State University in Oświęcim and at the Polish Club Ashfield in Sydney. SZTAB tells stories of wartime decisions through the people and places involved. In Niepodległa. Pamięć ma imiona he explores how families and communities pass memories from one generation to another. He also uses AI tools in music and visual production.'
+);
+const letter='mailto:'+email+'?subject='+t('Zapytanie%20instytucjonalne%20/%20medialne','Institutional%20/%20Media%20Enquiry')+'%20-%20Veritas%20Humanum';
+---
+<section class="atelier" data-land="atelier" aria-labelledby="page-title">
+ <div class="desk-light" aria-hidden="true"><div class="scene music-scene">
+  <picture><source media="(max-width: 700px)" srcset="/vh/letter-s.webp"/><img src="/vh/letter.webp" fetchpriority="high" width="1600" height="900" alt=""/></picture><div class="light"></div>
+ </div></div>
+ <div class="deck wrap"><a class="back-catalogue" href={path('home')}><Icon name="previous" size={17}/>{t('Strona główna','Home')}</a><Mode {lang}/></div>
+ <div class="wrap atelier-main">
+   <div class="artist-line">
+    <p class="overline cue"><i></i>Vibrosław <b>◆</b> {t('O autorze','About the artist')}</p>
+    <h1 id="page-title">Piotr <span>Lichwała</span></h1>
+    <p class="intro-copy">{t('Urodziłem się w Krakowie, mieszkam w Wielkiej Brytanii. Piszę piosenki o ludziach, których nazwiska czasem znamy lepiej niż ich historie.','I was born in Kraków and live in the UK. I write songs about people whose names we sometimes know better than their stories.')}</p>
+    <img src="/vh/signature.webp" class="autograph" width="560" height="158" alt=""/>
+    <div class="entry-cta">
+     <a href={opener.path[lang]} class="main-link"><Icon name="play" size={18}/>{t('Posłuchaj „Operacji Witold”','Listen to “Operacja Witold”')}</a>
+     <a href="#bio" class="ghost-link">{t('Bio dla mediów','Press bio')}<Icon name="chevron" size={16}/></a>
+    </div>
+   </div>
+ </div>
+ <nav class="wrap strand" aria-label={t('Na stronie autora','Artist page')}>
+  <a href="#process">{t('Warsztat','My process')}</a><a href="#works">{t('Muzyka','Music')}</a><a href="#route">{t('Pokazy','Screenings')}</a><a href={path('contact')}>{t('Kontakt','Contact')}<Icon name="right" size={16}/></a>
+ </nav>
+</section>
+<section class="wrap movement notebook" id="process">
+ <div>
+  <p class="overline">{t('Z warsztatu autora','From my notebook')}</p>
+  <h2>{t('Jedno imię w tytule. Trzy nazwiska w źródle.','One name in the title. Three in the account.')}</h2>
+  <p class="body-copy">{t('„Operacja Witold” zaczyna się od wyboru perspektywy. Już sam tytuł kieruje uwagę na Pileckiego. Kiedy wracam do opisu ucieczki z Auschwitz, obok niego widzę Jana Redzeja i Edwarda Ciesielskiego. Którego z nich usłyszysz, gdy włączysz utwór po raz drugi?','With “Operacja Witold” the choice of perspective begins in the title. It draws attention to Pilecki. When I return to the account of the escape from Auschwitz, I find Jan Redzej and Edward Ciesielski alongside him. Whose story will you hear the second time you listen?')}</p>
+  <p class="body-copy">{t('Piszę teksty, wybieram źródła i układam sceny. W pracy nad muzyką i obrazem korzystam też z narzędzi AI. W materiałach do lekcji oddzielam fakty, które można sprawdzić, od mojej interpretacji.','I write the words, choose the sources and put the scenes together. I also use AI tools when producing music and images. In the lessons I separate what the sources tell us from my interpretation.')}</p>
+ </div>
+ <div class="route-guide">
+  <img class="process-photo" src="/vh/tile-witness.webp" width="480" height="240" alt="" loading="lazy"/>
+  {[
+   [t('Poznaj człowieka','Meet the person'),person.name,person.path[lang]],
+   [t('Otwórz rozdział 04','Read chapter 04'),opener.title,path('listening')+'#rap-ort-04'],
+   [t('Sprawdź źródła','Examine the sources'),t('Ucieczka z Auschwitz','Escape from Auschwitz'),opener.path[lang]+'#lesson']
+  ].map(([label,title,href],i)=><a href={href}><em>0{i+1}</em><span><small>{label}</small>{title}</span><Icon name="right"/></a>)}
+ </div>
+</section>
+<section id="works" class="anthology">
+ <div class="wrap movement">
+  <p class="overline">{t('Do posłuchania','Selected works')}</p>
+  <h2>{t('Od czego zacząć?','Where to begin?')}</h2>
+  <div class="artist-discography">{catalogue.map(a=><a href={a.to}>
+   <img src={a.img} alt="" width="104" height="104" loading="lazy"/>
+   <div><small>{a.tag}</small><h3>{a.name}</h3><span>{a.title}</span></div><Icon name="right" size={18}/>
+  </a>)}</div>
+  <div class="plain-links">
+   <a href={path('music')}>{t('Wszystkie wydania','All releases')}<Icon name="right" size={16}/></a>
+   <a href={path('between')}>{t('Między Wierszami · literatura','Between the Lines · literature')}<Icon name="right" size={16}/></a>
+   <a href={artist} rel="noopener noreferrer" target="_blank">{t('Obserwuj na Spotify','Follow on Spotify')}<Icon name="arrow" size={16}/></a>
+   <a href={channel} rel="noopener noreferrer" target="_blank">{t('Subskrybuj na YouTube','Subscribe on YouTube')}<Icon name="arrow" size={16}/></a>
+  </div>
+ </div>
+</section>
+<section class="wrap movement" id="route">
+ <p class="overline">{t('Rap-Ort w drodze','Rap-Ort on tour')}</p><h2>{t('Od Brzeszcz do Sydney','From Brzeszcze to Sydney')}</h2>
+ <div class="venues">
+  <div><small>{t('Premiera','Premiere')}</small><h3>Brzeszcze</h3><p>{t('Pierwszy publiczny pokaz „Prawdy Sumienia” w Ośrodku Kultury.','The first public screening of Truth of Conscience at the cultural centre.')}</p></div>
+  <div><small>{t('Święto uczelni','University celebration')}</small><h3>Oświęcim</h3><p>{t('Projekcja w Małopolskiej Uczelni Państwowej im. rtm. Witolda Pileckiego.','A screening at Małopolska State University, named after Witold Pilecki.')}</p></div>
+  <div><small>{t('Pokaz międzynarodowy','International screening')}</small><h3>Sydney</h3><p>{t('Polish Club Ashfield. Film w języku polskim z angielskimi napisami.','Polish Club Ashfield. A Polish-language screening with English subtitles.')}</p></div>
+ </div>
+ <div class="plain-links">
+  <a href={path('film')}>{t('Historia filmu','The film’s story')}<Icon name="right" size={16}/></a>
+  <a href={path('institutions')+'#venue'}>{t('Zorganizuj pokaz','Host a screening')}<Icon name="right" size={16}/></a>
+  {press.map(([name,url])=><a href={url} rel="noopener noreferrer" target="_blank">{name}<Icon name="arrow" size={15}/></a>)}
+ </div>
+</section>
+<section id="bio" class="folio-paper">
+ <div class="wrap movement notebook"><div><p class="overline">{t('Dla instytucji i redakcji','For hosts and editors')}</p><h2>{t('Biogram autora','Artist biography')}</h2>
+  <div class="plain-links"><a href={path('press')}>{t('Materiały prasowe','Press resources')}<Icon name="right" size={16}/></a><a href={letter}>{t('Napisz do mnie','Email me')}<Icon name="mail" size={16}/></a></div></div>
+ <div>{[short,full].map((bio,i)=><details open={i===0} class="copy-bio"><summary>{i===0?t('Wersja krótka','Short biography'):t('Wersja rozszerzona','Full biography')}<Icon name="chevron" size={17}/></summary><p>{bio}</p>
+  <button type="button" data-bio hidden><Icon name="copy" size={16}/>{t('Kopiuj biogram','Copy biography')}</button>
+  <span role="status"></span></details>)}</div></div>
+</section>

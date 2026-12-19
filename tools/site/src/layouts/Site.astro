@@ -6,7 +6,7 @@ import '../styles/theme.css';
 import '../styles/site.css';
 
 interface Props {
-  lang: Lang; page: 'contact' | 'missing' | 'music' | 'home' | 'institutions' | 'event'; title: string;
+  lang: Lang; page: 'contact' | 'missing' | 'music' | 'home' | 'institutions' | 'event' | 'author' | 'raport' | 'sztab'; title: string;
   description?: string; short?: string; pair?: Record<Lang,string>; cover?: string; entity?: Record<string,unknown>; world?: string; breadcrumb?:Record<string,unknown>; studio?:boolean;
 }
 const {lang, page, title, description, short, pair, cover, entity, breadcrumb, world='veritas'} = Astro.props;
@@ -25,7 +25,7 @@ const locale = lang === 'pl' ? 'pl_PL' : 'en_GB';
   <meta name="theme-color" content="#100f0c"/>
   {page==='event'&&<><meta name="robots" content="noindex,follow"/><meta name="referrer" content="no-referrer"/></>}
   <title>{title}</title>
-  <link rel="icon" href="/vh/crest.webp" type="image/webp"/>
+  <link rel="icon" href="/vh/crest-vh.webp" type="image/webp"/>
   {Astro.props.studio&&<>
     <link rel="preload" as="image" media="(max-width: 600px)" href="/vh/studio-s.webp" fetchpriority="high"/>
     <link rel="preload" as="image" media="(width > 600px)" href="/vh/studio.webp" fetchpriority="high"/>
@@ -53,7 +53,7 @@ const locale = lang === 'pl' ? 'pl_PL' : 'en_GB';
     <meta name="twitter:card"  content={cover?.startsWith("/vh/c-")?"summary":"summary_large_image"}/>
     <meta name="twitter:image" content={image}/>
     <script type="application/ld+json" is:inline set:html={JSON.stringify({
-      '@context': 'https://schema.org', '@type': page !== 'contact' ? 'WebPage' : 'ContactPage',
+      '@context': 'https://schema.org', '@type': page==='author'?'ProfilePage':page==='contact'?'ContactPage':'WebPage',
       '@id': canonical+'#page', url:canonical, name:title, inLanguage:lang, description, image, breadcrumb,
       isPartOf: { '@type': 'WebSite', url: abs('/'), name: 'Veritas Humanum' },
       ...(page!=='contact' ? {mainEntity:entity} : {

@@ -21,7 +21,7 @@ export function initSearch(){
   const more=dialog.querySelector<HTMLButtonElement>('#more')!;
   const fallback=dialog.querySelector<HTMLAnchorElement>('#alternative')!;
   const openers=[find,...document.querySelectorAll<HTMLButtonElement>('[data-search]')];
-  const pages=Array.from(block.querySelectorAll('a')).filter(a=>!['/rap-ort/','/rap-ort/pl/','/sluchowiska/','/audio-stories/','/edukacja/','/education/'].includes(a.getAttribute('href')!)).map((a):Entry=>{
+  let pages=Array.from(block.querySelectorAll('a')).map((a):Entry=>{
     const title=a.textContent!.trim(),url=a.getAttribute('href')!;
     return {title:{pl:title,en:title},kind:'page',aliases:[],path:{pl:url,en:url},info:{pl:'Veritas Humanum',en:'Veritas Humanum'}};
   });
@@ -89,6 +89,10 @@ export function initSearch(){
         if(!extra.ok||!Array.isArray(text)||!text.every(v=>safePath(v.path[lang])&&/^[a-z0-9-]+$/.test(v.anchor)&&typeof v.text==='string'))throw Error();
         verses=text;
       }
+      // Keep the static links as a fallback. Once the catalogue is ready,
+      // show each result once using its richer title, artwork and aliases.
+      const catalogPaths=new Set(data.rows.map((r:Entry)=>r.path[lang]));
+      pages=pages.filter(p=>!catalogPaths.has(p.path[lang]));
       rows=data.rows;
     }catch{failed=true;}
     finally{pending=false;}
@@ -129,7 +133,13 @@ export function initSearch(){
     const b=dialog.getBoundingClientRect();
     if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close();
   });
-  dialog.addEventListener('close',()=>{forget();initiator.focus({preventScroll:true});});
+  dialog.addEventListener('close',()=>{
+    forget();
+    // Native dialogs restore focus before the asynchronous close event.
+    // Only intervene if focus was lost. A new keyboard target must keep it.
+    const next=document.activeElement;
+    if(!next||next===document.body||dialog.contains(next))initiator.focus({preventScroll:true});
+  });
   window.addEventListener('pageshow',async()=>{
     const saved=history.state?.vh;
     if(!saved||!dialog.showModal||typeof saved.query!=='string')return;

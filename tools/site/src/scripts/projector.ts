@@ -43,7 +43,7 @@ function prepare(){
   if(land!==id||canvas!==next){
     reset();age=0;land=id;
     light=stage?getComputedStyle(stage).getPropertyValue('--film-glow').trim()||'#ffda92':'#ffda92';
-    art=document.querySelector<HTMLElement>('.take:not([hidden]) .exhibit-art,.spotlight:not([hidden]) .jacket,.record .sleeve');
+    art=document.querySelector<HTMLElement>('.take:not([hidden]) .exhibit-art,.spotlight:not([hidden]) .jacket,.record:not([hidden]) .sleeve:not([hidden])');
     aimX=focusX=aimY=focusY=.5;
   }
   cheap=html.dataset.render==='economy';
@@ -62,6 +62,7 @@ function camera(t:number,dt:number){
   const x=focusX-.5,y=focusY-.5;
   scene.style.setProperty('--camera-x',(-12*x).toFixed(2)+'px');
   scene.style.setProperty('--camera-y',(-9*y).toFixed(2)+'px');
+  scene.style.setProperty('--light-x',(42+focusX*33).toFixed(1)+'%');
   if(!art)return;
   art.style.setProperty('--film-rx',(-7*y+sin(t*.37)*.48).toFixed(2)+'deg');
   art.style.setProperty('--film-ry',(10*x+sin(t*.29)*1.3).toFixed(2)+'deg');

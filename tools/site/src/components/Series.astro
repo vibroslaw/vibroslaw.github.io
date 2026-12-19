@@ -1,0 +1,165 @@
+---
+import {routes,type Lang} from '../data/site';
+import {report,staff,staff2} from '../data/gallery';
+import {chapters,duration} from '../data/chapters';
+import {contents,people,tracks,pad,time,type Track} from '../data/music';
+import {fold} from '../scripts/match';
+import Icon from './Icon.astro';
+import Desk from './Desk.astro';
+import Sleeve from './Sleeve.astro';
+interface Props {lang:Lang;section:'raport'|'sztab'}
+const {lang,section}=Astro.props;
+const pl=lang==='pl', rap=section==='raport';
+const t=(a:string,b:string)=>pl?a:b;
+const path=(key:keyof typeof routes)=>routes[key][lang][1];
+const guide=path('listening');
+const first=rap?report:staff;
+const featured=rap?[report]:[staff,staff2];
+const a=contents(staff.album),b=contents(staff2.album),r=contents(report.album);
+const special=tracks.find(track=>track.id==='trk-zo-001')!;
+const exhibits=rap?[r[3],r[6],r[8]]:[a[12],a[3],b[2]];
+const commentary=rap?
+ [t('Witold Pilecki','Witold Pilecki'),t('Józef Cyrankiewicz','Józef Cyrankiewicz'),t('Kwiecień 1943','April 1943')]:
+ [t('Elżbieta Zawacka','Elżbieta Zawacka'),t('Jan Karski','Jan Karski'),t('Wrzesień 1939','September 1939')];
+const titles=rap?['Prawda sumienia']:['Raport z pamięci','Zanim wojna była datą'];
+const lead=rap?[
+ t('Witold Pilecki i Józef Cyrankiewicz. Dwie drogi przez Auschwitz i dwa powojenne losy. Jaką cenę płaci człowiek za mówienie prawdy?', 'Witold Pilecki and Józef Cyrankiewicz. Two paths through Auschwitz and two very different lives after the war. What does it cost to speak the truth?')]:[
+ t('Zacznij od kurierki „Zo”, Jana Karskiego albo Witolda Pileckiego. Każdy z tych portretów otwiera inną historię wojny.', 'Begin with the courier “Zo”, Jan Karski or Witold Pilecki. Each portrait opens a different wartime story.'),
+ t('Od ostatniej nocy pokoju przez Wieluń i Westerplatte po oblężoną Warszawę. Posłuchaj, jak zmieniał się wrzesień 1939 roku.', 'From the last night of peace to Wieluń, Westerplatte and Warsaw under siege. Hear the changing face of September 1939.')
+];
+const profileIds=['witold-pilecki','jozef-cyrankiewicz'];
+const biographies=profileIds.map((key,i)=>({person:people.find(p=>p.key===key)!,song:r[i?6:3],question:i
+ ?t('Co można ustalić z opisu kartoteki? Jakie pytania pozostają otwarte?', 'What can the description of a record tell us? Which questions remain open?')
+ :t('Jakie źródło pozwala odtworzyć rolę Pileckiego w obozowym ruchu oporu?', 'Which source helps us trace Pilecki’s role in the camp resistance?')}));
+const door=(n:string)=>'/sztab/'+n+'/'+(pl?'pl/':'');
+const theme=(s:Track)=>fold([s.title,...s.aliases,...s.profiles.flatMap(p=>[p.name,...p.aliases]),s.album.key==='sztab-ii'?'wrzesień 1939 september 1939':''].join(' '));
+const total=rap?r:[...a,...b];
+const filters=rap?[['all',t('Wszystkie','All')],['lesson',t('Z lekcją','With a lesson')]]:[
+ ['all',t('Wszystkie','All')],['sztab','SZTAB I'],['sztab-ii','SZTAB II'],['lesson',t('Z lekcją','With a lesson')]];
+const after=pl?'/rap-ort/prawda-sumienia/exclusive/pl/':'/rap-ort/prawda-sumienia/exclusive/';
+const journey=pl?'/rap-ort/prawda-sumienia/pl/sciezka-raportu/':'/rap-ort/prawda-sumienia/report-journey/';
+const peopleRoute=path('education');
+---
+<section class="record-hero series" data-land={first.album.key} aria-labelledby="page-title">
+ <Desk {lang} photo={first.photo}/>
+ <div class="wrap record">
+  {featured.map((v,i)=><Sleeve album={v.album} hidden={i>0}/>)}
+  <div class="record-info">
+   <p class="overline cue"><i></i>{rap?t('Album i film','Album and film'):t('Cykl muzyczny','Album series')} <b>◆</b> Vibrosław</p>
+   <h1 id="page-title">{rap?'Rap-Ort':'SZTAB'}</h1>
+   {!rap&&<div class="volumes" role="group" aria-label={t('Wybór albumu','Select an album')} hidden>
+     {featured.map((v,i)=><button type="button" data-volume={v.album.key} data-art={v.photo} aria-pressed={i===0?'true':'false'} aria-controls={'volume-'+i}>{i?'SZTAB II':'SZTAB I'} <span>{v.album.date.slice(0,4)}</span></button>)}
+   </div>}
+   <div aria-live="polite" aria-atomic="true">
+    {featured.map((v,i)=><div class="edition-copy" id={'volume-'+i} hidden={i>0}>
+     <p class="subtitle" lang="pl">{titles[i]}</p>
+     <p class="intro-copy">{lead[i]}</p>
+     <div class="entry-cta">
+      <a class="main-link" href={rap?r[3].path[lang]:v.album.path[lang]}><Icon name="play" size={17}/>{rap?t('Posłuchaj „Operacji Witold”','Listen to “Operacja Witold”'):t('Posłuchaj albumu','Listen to the album')}</a>
+      <a class="ghost-link" href={rap?guide:'#index'} data-jump={rap?undefined:v.album.key}>{rap?t('Przewodnik','Listening guide'):t('Lista utworów','Track list')}<Icon name={rap?'book':'chevron'} size={17}/></a>
+     </div>
+     <p class="edition-meta"><a href={v.album.path[lang]}>{rap?t('Cały album','Full album'):(i?'SZTAB II':'SZTAB I')}<Icon name="right" size={15}/></a>
+      <span>{v.album.count} {pl?'utworów':'tracks'}</span><span>{time(rap?duration:contents(v.album).reduce((n,s)=>n+s.durationMs,0))}</span>
+     </p>
+    </div>)}
+   </div>
+  </div>
+ </div>
+ <nav class="wrap strand" aria-label={t('Na tej stronie','On this page')}>
+  <a href="#portraits">{rap?t('Dwie biografie','Two lives'):t('Ludzie i miejsca','People and places')}</a>
+  <a href="#index" data-jump="all">{rap?t('15 rozdziałów','15 chapters'):t('41 nagrań','41 recordings')}</a>
+  <a href="#screening">{rap?t('Film i pokazy','Film and screenings'):t('Film o „Zo”','The film about “Zo”')}</a>
+  <a href={rap?journey:peopleRoute}>{rap?t('Droga Rap-Ort','Report journey'):t('Lekcje i karty','Lessons and cards')}<Icon name="right" size={16}/></a>
+ </nav>
+</section>
+<section id="portraits" class="wrap movement portraits">
+ <p class="overline">{rap?t('Dwie biografie','Two lives'):t('Ludzie i miejsca','People and places')}</p>
+ <h2>{rap?t('Co mówią dokumenty?','What do the records tell us?'):t('Od kogo zaczniesz?','Whose story comes first?')}</h2>
+ {rap?<div class="twins">
+  {biographies.map(({person,song,question})=><article>
+   <h3>{person.name}</h3><p>{person[lang]}</p>
+   <p class="archive-prompt">{question}</p>
+   <div class="plain-links"><a href={person.path[lang]}>{t('Biogram i źródła','Life and sources')}<Icon name="right" size={16}/></a>
+   <a href={song.path[lang]+'#lesson'}>{t('Lekcja i quiz','Lesson and quiz')}<Icon name="book" size={17}/></a></div>
+  </article>)}
+ </div>:<p class="body-copy">{t('Wybierz osobę z pierwszego albumu albo miejsce z drugiego. W indeksie znajdziesz obie płyty i lekcje przypisane do nagrań.','Choose a person from the first album or a place from the second. The index gathers both albums and the lessons linked to individual tracks.')}</p>}
+ <div class="listen-ribbon">
+ {exhibits.map((s,i)=><a href={s.path[lang]}>
+    <img src={s.album.thumb} width="104" height="104" loading="lazy" alt=""/>
+    <span><small>{commentary[i]}</small><strong lang="pl">{s.title}</strong></span><Icon name="play" size={17}/>
+ </a>)}
+ </div>
+ {!rap&&<div class="volumes-list">
+  {featured.map((v,i)=><div>
+   <p class="overline">{i?'SZTAB II':'SZTAB I'} · {v.album.date.slice(0,4)}</p>
+   <h3 lang="pl">{titles[i]}</h3>
+   <p>{i?t('Czternaście utworów o wrześniu 1939 roku, od pierwszych nalotów po losy ludności cywilnej.','Fourteen tracks about September 1939, from the first air raids to the fate of civilians.'):t('Dwadzieścia siedem nagrań o ludziach, którzy przenosili wiadomości, bronili miejsc i ratowali innych.','Twenty-seven recordings about people who carried messages, defended places and saved lives.')}</p>
+   <div class="plain-links"><a href={v.album.path[lang]}>{t('Otwórz album','Open album')}<Icon name="disc" size={17}/></a>
+   <a href={'#index'} data-jump={v.album.key}>{t('Pokaż utwory','Show tracks')}<Icon name="chevron" size={16}/></a></div>
+  </div>)}
+ </div>}
+</section>
+<section class="anthology" id="index">
+ <div class="wrap movement">
+  <div class="index-head"><div>
+   <p class="overline">{rap?t('Przewodnik po albumie','Listening guide'):t('Indeks obu albumów','Both albums')}</p>
+   <h2>{rap?t('Piętnaście rozdziałów','Fifteen chapters'):t('Znajdź swoją historię','Find your story')}</h2>
+   </div>
+   <label class="local-search" hidden><Icon name="search" size={19}/><input type="search" aria-label={t('Przeszukaj utwory na tej stronie','Search tracks on this page')} autocomplete="off" placeholder={rap?t('Tytuł lub nazwisko','Title or name'):t('Osoba, miejsce lub tytuł','Name, place or title')}/></label>
+  </div>
+  {rap&&<p class="body-copy">{t('Tytuł prowadzi do nagrania. Obok znajdziesz autorski komentarz do tego samego utworu. Wersja albumowa ma własną numerację, odrębną od materiałów po projekcji.','Select a title for the recording, or read its companion chapter. The album has its own numbering, separate from the materials for audiences after a screening.')}</p>}
+  <div class="list-actions" hidden>
+    <div role="group" aria-label={t('Filtruj nagrania','Filter recordings')}>{filters.map(([k,label],i)=><button type="button" data-filter={k} aria-pressed={i===0?'true':'false'}>{label}</button>)}</div>
+    <span role="status" class="result-count"></span>
+  </div>
+  <div class="index-list">
+   {total.map((s,index)=><div class="piece" data-key={s.album.key} data-words={theme(s)} data-lesson-link={s.profiles.length?'yes':'no'}>
+    <a href={s.path[lang]} class="piece-title">
+     <span class="pos">{!rap&&<em>{s.album.key==='sztab'?'I':'II'} · </em>}{pad(s.position)}</span>
+     <span><strong lang="pl">{s.title}</strong>{s.advisory&&<small class="explicit">Explicit</small>}
+      <small>{rap?chapters[index].heading[lang]:(s.profiles[0]?.name||'')}</small></span>
+     <span class="length">{time(s.durationMs)}</span><Icon name="right" size={16}/>
+    </a>
+    <div class="piece-links">
+     {s.profiles.length>0&&<a href={s.path[lang]+'#lesson'}>{t('Lekcja','Lesson')}<Icon name="book" size={15}/></a>}
+     {rap&&<a href={guide+'#'+chapters[index].anchor}>{t('Rozdział','Chapter')} {pad(s.position)}<Icon name="right" size={15}/></a>}
+     {!rap&&s.profiles.length>0&&<a href={s.profiles[0].path[lang]}>{t('Biogram','Profile')}<Icon name="people" size={16}/></a>}
+    </div>
+   </div>)}
+  </div>
+  <div class="no-pieces" hidden><p>{t('Brak dopasowań w tym wyborze.','No matches in this selection.')}</p>
+  <button type="button">{t('Pokaż wszystkie nagrania','Show all tracks')}</button></div>
+  <div class="plain-links"><a href={rap?guide+'#references':peopleRoute}>{rap?t('Źródła do przewodnika','Sources for the guide'):t('Indeks postaci i lekcji','People and lessons')}<Icon name="book" size={17}/></a>
+   <a href={pl?'/szukaj/':'/search/'}>{t('Pełny katalog A–Z','Full catalogue A–Z')}<Icon name="right" size={17}/></a></div>
+ </div>
+</section>
+<section id="screening" class="wrap movement notebook film-note">
+ <div><p class="overline">{rap?t('Rap-Ort · film','Rap-Ort · film'):'SZTAB · ORIGINS'}</p>
+  <h2>{rap?t('Prawda Sumienia','Truth of Conscience'):t('Elżbieta Zawacka „Zo”','Elżbieta Zawacka “Zo”')}</h2>
+  <p class="body-copy">{rap?t('Film trwa około 65–70 minut. Powstał w języku polskim i jest dostępny z angielskimi napisami. Pokaz w szkole, na uczelni lub w kinie może zakończyć rozmowa z autorem.','The film runs for approximately 65–70 minutes. It is in Polish with English subtitles. A school, university or cinema screening can include a conversation with the artist.'):t('Porównaj wersję albumową „Ciszy, która walczy” z nagraniem przygotowanym do krótkiej formy o „Zo”. Co zmienia obraz w odbiorze tej samej historii?','Compare the album recording with the version made for the short film about “Zo”. How does seeing the story change what you hear?')}</p>
+  <div class="entry-cta">{rap?<><a class="main-link" href={path('film')}><Icon name="film" size={18}/>{t('O filmie','About the film')}</a><a class="ghost-link" href={path('institutions')+'#venue'}>{t('Zorganizuj pokaz','Host a screening')}</a></>:
+    <><a class="main-link" target="_blank" rel="noopener noreferrer" href="https://youtu.be/JgV9KEZTbeM?si=-Efqm_glRpvYdVTW"><Icon name="play" size={17}/>{t('Obejrzyj „Zo”','Watch “Zo”')}<Icon name="arrow" size={16}/></a><a class="ghost-link" href={door('origins')}>ORIGINS</a></>}</div>
+ </div>
+ <div class="route-guide">
+   <img class="process-photo" src={rap?'/vh/theatre.webp':'/vh/portraits.webp'} alt="" width="640" height="310" loading="lazy"/>
+   {(rap?[
+   [t('Materiały do zajęć','Classroom resources'),t('Przygotuj lekcję','Plan a lesson'),path('institutions')+'#school'],
+   [t('Od dokumentu do filmu','From archive to screen'),t('Droga Rap-Ort','The report’s journey'),journey],
+   [t('Po projekcji · 16 części','After the screening · 16 parts'),t('Sala Raportu','The Report Room'),after]
+   ]:[
+   [t('Album · utwór 13','Album · track 13'),a[12].title,a[12].path[lang]],
+   [t('Wersja do filmu','Film version'),'SZTAB Series Version',special.path[lang]],
+   [t('Lekcja i quiz','Lesson and quiz'),t('Co niesie kurierka?','What does a courier carry?'),a[12].path[lang]+'#lesson']
+   ]).map(([sub,title,link],i)=><a href={link}><em>0{i+1}</em><span><small>{sub}</small>{title}</span><Icon name="right"/></a>)}
+ </div>
+</section>
+{!rap&&<aside class="wrap more-series">
+ <h2 class="overline">{t('Jeszcze dwie drogi przez SZTAB','Two more ways into SZTAB')}</h2>
+ <div class="plain-links"><a href={door('forgotten')}>Forgotten · {t('Historie ludzi','People and their stories')}<Icon name="right" size={16}/></a>
+ <a href={door('battles')}>Battles · {t('Miejsca walk','Battlegrounds')}<Icon name="right" size={16}/></a></div>
+</aside>}
+<aside class="cross-world">
+ <div class="wrap"><div><p class="overline">{t('Ten sam bohater, inna płyta','One person, another album')}</p>
+ <h2>{rap?t('Witold Pilecki w SZTAB-ie','Witold Pilecki in SZTAB'):t('Witold Pilecki w Rap-Orcie','Witold Pilecki in Rap-Ort')}</h2></div>
+ <a class="ghost-link" href={(rap?a[15]:r[3]).path[lang]}>{(rap?a[15]:r[3]).title}<Icon name="right" size={17}/></a></div>
+</aside>

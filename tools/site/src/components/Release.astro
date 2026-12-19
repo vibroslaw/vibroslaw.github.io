@@ -2,6 +2,7 @@
 import {mail,routes,type Lang} from '../data/site';
 import {actLabel,catalogue,contents,pad,time,finalEn,tracks,type Album,type Track} from '../data/music';
 import {guide,closing} from '../data/gallery';
+import Sleeve from './Sleeve.astro';
 import Reader from './Reader.astro';
 import Icon from './Icon.astro';
 import Desk from './Desk.astro';
@@ -27,10 +28,7 @@ const story=!song&&a.path?guide(a.key):undefined;
 <section class="record-hero" data-land={a.path?a.key:undefined} aria-labelledby="name">
   <Desk {lang} photo={story?.photo}/>
   <div class="wrap record">
-    <div class="sleeve" aria-hidden="true">
-      <div class="disc"><div></div></div>
-      <div class="cover"><picture><source media="(max-width: 600px)" srcset={a.cover.replace('/vh/c-','/vh/lite-')}/><img alt="" fetchpriority="high" width="640" height="640" src={a.cover}/></picture></div>
-    </div>
+    <Sleeve album={a}/>
     <div class="record-info">
       <p class="overline cue"><i></i>{format}{song?.act&&<><b>◆</b>{actLabel(song.act,lang)}</>}</p>
       <h1 id="name" class:list={{long:title.length>21,verylong:title.length>35}}>{title}</h1>

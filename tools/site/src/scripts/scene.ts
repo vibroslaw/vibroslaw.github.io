@@ -47,7 +47,7 @@ export function initScene() {
   }
   function paint(){
     const land=key();
-    if(!land||land==='portal')return;
+    if(!land||land==='portal'||land==='atelier')return;
     // Only named project images. No query string is ever used as a file path.
     if(!/^(niepodlegla|rap-ort-prawda-sumienia|sztab|sztab-ii|unbroken|quod-manet|miedzy-wierszami|assylum)$/.test(land))return;
     const size=low||innerWidth<=600?'frame':'film';

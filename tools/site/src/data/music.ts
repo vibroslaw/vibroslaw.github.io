@@ -98,7 +98,9 @@ export const index:Entry[]=[
    path:{pl:routes.listening.pl[1],en:routes.listening.en[1]},aliases:['słuchowisko','słuchowiska','rozdziały','przewodnik po albumie','audio story','listening guide','chapters'],
    info:{pl:'Przewodnik · 15 rozdziałów',en:'Listening guide · 15 chapters'},cover:'rap-ort-prawda-sumienia'},
   {kind:'album',title:pair('Quod Manet'),aliases:[],path:quod,info:pair('VIBROSŁAW · 22.12.2026'),cover:'quod-manet'},
-  {title:pair('Rap-Ort'),path:{pl:routes.raport.pl[1],en:routes.raport.en[1]},aliases:['rap ort','raport'],kind:'series',info:pair('Veritas Humanum')},
+  {kind:'page',title:pair('Piotr Lichwała · Vibrosław'),aliases:['autor','o autorze','artist','author','bio','profil autorski'],path:{pl:routes.author.pl[1],en:routes.author.en[1]},info:{pl:'O autorze',en:'About the artist'}},
+  {kind:'series',title:pair('SZTAB'),aliases:['sztab seria','ludzie i miejsca','people and places'],path:{pl:routes.sztab.pl[1],en:routes.sztab.en[1]},info:{pl:'Dwa albumy · 41 utworów',en:'Two albums · 41 tracks'},cover:'sztab'},
+  {title:pair('Rap-Ort'),path:{pl:routes.raport.pl[1],en:routes.raport.en[1]},aliases:['rap ort','raport'],kind:'series',info:{pl:'Album, film i 15 rozdziałów',en:'Album, film and 15 chapters'},cover:'rap-ort-prawda-sumienia'},
   ...tracks.map((t):Entry=>({
     kind:'track',title:pair(t.title),path:t.path,aliases:t.aliases,
     info:t.album.kind==='single'?{pl:'Singiel · '+t.album.date.slice(0,4),en:'Single · '+t.album.date.slice(0,4)}:pair(t.album.title+' · '+pad(t.position)),

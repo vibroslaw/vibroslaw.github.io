@@ -26,6 +26,8 @@ Blocked, digest = GATE["Blocked"], GATE["digest"]
 DOMAIN = "https://piotrlichwala.com"
 LANDINGS = {base + suffix: lang for base in ("/", "/music/", "/for-institutions/")
             for lang, suffix in (("en", ""), ("pl", "pl/"))}
+PORTALS = {base + suffix: lang for base in ("/authorial-profile/", "/rap-ort/", "/sztab/")
+           for lang, suffix in (("en", ""), ("pl", "pl/"))}
 DOCUMENTS = {"/rap-ort/uczestnictwo/", "/rap-ort/participation/",
              "/rap-ort/raport-swiadka/generator/", "/rap-ort/witness-report/generator/"}
 CONTACTS = {"/contact/": "en", "/contact/pl/": "pl"}
@@ -53,7 +55,7 @@ def ownership(rows, old):
         owners[url] = row["renderer"]
     pages = {route(name) for name in old if name.endswith(".html")}
     require(set(owners) == pages, "Route inventory mismatch")
-    require({k for k, v in owners.items() if v == "astro"} == set(CONTACTS) | set(LANDINGS) | DOCUMENTS, "Unexpected migration")
+    require({k for k, v in owners.items() if v == "astro"} == set(CONTACTS) | set(LANDINGS) | DOCUMENTS | set(PORTALS), "Unexpected migration")
     return {path(k) for k, v in owners.items() if v == "astro"}
 
 
@@ -192,6 +194,22 @@ def audit(root, rows, expected, source=ROOT):
                     and {"edition-picker", "proof", "pdf", "jpg"}.issubset(page.ids), "Event choices: " + url)
         if url in CONTACTS:
             contact_check(url, page, Document(source / path(url)))
+        if url in PORTALS:
+            original = Document(source / path(url))
+            lang = PORTALS[url]
+            twin = url.removesuffix("pl/") if lang == "pl" else url
+            require(page.canonical == original.canonical == [DOMAIN + url] and
+                    dict(page.alt) == {"en": DOMAIN + twin, "pl": DOMAIN + twin + "pl/", "x-default": DOMAIN + twin},
+                    "Portal address mismatch: " + url)
+            require(page.meta["og:image"] == original.meta["og:image"], "Lost social artwork: " + url)
+            require({"main", "page-title", "find", "quiet", "scrollTopButton"} <= set(page.ids)
+                    and len(page.ids) == len(set(page.ids)) and sum(t == "h1" for t, _ in page.tags) == 1,
+                    "Portal navigation or structure: " + url)
+            require(not any(t in {"iframe","video","audio"} for t, _ in page.tags), "Unexpected portal embed")
+            require(("/szukaj/" if lang == "pl" else "/search/") in page.links, "Missing catalogue entry")
+            if twin == "/rap-ort/":
+                require(sum(a.startswith("/sluchowiska/#rap-ort-" if lang == "pl" else "/audio-stories/#rap-ort-")
+                            for a in set(page.links)) == 15, "Missing listening chapter")
     # Both archives have an intentionally empty public view. New entries need editorial review.
     for event in ("oswiecim20260525", "syd2026"):
         manifest = root / "public/assets/events/rap-ort" / event / "archive/ARCHIVE_MANIFEST.json"

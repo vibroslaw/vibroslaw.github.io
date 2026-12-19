@@ -1,0 +1,180 @@
+/* Chapter openings. The record, its light and the camera are shared with the catalogue. */
+.portal{--seam:#e6cfa72e;--wash:#ebd2a809;--goldink:#22170b}
+.portal .record{padding-block:clamp(2.1rem,3.4vw,4rem) clamp(3rem,5.1vw,5.5rem)}
+.portal .record-info h1{font-size:clamp(5rem,8.7vw,9rem);margin:1.3rem 0 .27em;line-height:.93;letter-spacing:-.045em}
+.portal[data-portal=sztab] .record-info h1{margin-bottom:0;font:400 clamp(4rem,7.7vw,8rem)/.99 var(--brand);letter-spacing:.045em}
+.portal .subtitle{color:var(--accent);font:400 clamp(1.6rem,2.4vw,2.65rem)/1.14 var(--display);text-wrap:balance}
+.portal .intro-copy,.portal .body-copy,.twins p,.volumes-list p:not(.overline),.venues p{font-size:clamp(1rem,1.2vw,1.15rem);line-height:1.68;max-width:60ch;color:var(--muted);margin-top:1.2rem;text-wrap:pretty}
+.portal .intro-copy{color:#efe8db;max-width:47ch}
+.volumes,.list-actions>div,.entry-cta,.edition-meta,.strand,.plain-links,.list-actions,.cross-world>.wrap,.index-head,.piece-links{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem}
+.portal :is(.main-link,.ghost-link,.plain-links a,.strand a,.edition-meta a,.piece-links a,.volumes button,.copy-bio button,.copy-bio summary){display:inline-flex;align-items:center;gap:.62rem;min-height:2.75rem;line-height:1.32}
+.portal :is(.main-link,.ghost-link,.volumes,.local-search,.copy-bio button,.list-actions button){border-radius:4rem;border:1px solid #edd7ae57;background:#251e18c9;box-shadow:inset 0 1px 0 #ffffff09}
+.entry-cta{margin-top:1.9rem;gap:.85rem}
+.portal :is(.main-link,.ghost-link){justify-content:center;min-height:3.2rem;padding:.8rem 1.4rem;font-size:.99rem;font-weight:500}
+.portal .entry-cta .main-link,.portal button[aria-pressed=true]{color:var(--goldink);background:linear-gradient(112deg,#f4dcad,#deb574);border-color:#f8dca8}
+.portal .entry-cta .main-link:hover{background:#ffe4ac}
+.portal .ghost-link:hover,.list-actions button:hover{border-color:var(--gold)}
+.portal .volumes{gap:.18rem;padding:.2rem;width:fit-content;margin:.95rem 0 1.45rem}
+.portal .volumes button{padding:.42rem 1rem;border-radius:4rem;font-size:.94rem}
+.volumes button span{font-variant-numeric:tabular-nums;font-size:.84em;opacity:.86}
+.portal .edition-meta{font-size:.9rem;margin-top:.82rem;color:#d7cdbf;gap:.75rem;line-height:1.3}
+.edition-meta a,.strand a:last-child,.plain-links a,.piece-links a{color:var(--accent)}
+.portal :is(.plain-links a,.piece-links a,.strand a,.edition-meta a):hover{color:#fff6da;text-decoration:underline;text-underline-offset:.28em}
+.strand{border-top:1px solid #fff1ce38;gap:.3rem clamp(1.2rem,3vw,3rem);padding-block:.75rem;font-size:.96rem;color:#efebe5}
+.strand a:last-child{margin-left:auto}
+.atelier{position:relative;isolation:isolate;overflow:hidden;background:#0d0b09;border-bottom:1px solid var(--seam)}
+.desk-light,.desk-light:after{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.desk-light:after{content:'';z-index:1;background:linear-gradient(90deg,#0c0907ef 5%,#100b08bd 34%,#100a0430 70%,#130b0408),linear-gradient(0deg,#0a0807ed 1%,transparent 36%,transparent 80%,#130d065d)}
+.atelier .scene.music-scene{inset:0;width:100%;height:100%;aspect-ratio:auto;transform:none;background:#15110e}
+.atelier .music-scene picture,.atelier .music-scene picture img{width:100%;height:100%;display:block;object-fit:cover;object-position:center}
+.atelier-main{padding-block:clamp(2.85rem,5.3vw,6rem)}
+.artist-line{width:min(46rem,56%)}
+.artist-line h1{font-size:clamp(4.75rem,8.7vw,9.7rem);line-height:.84;letter-spacing:-.035em;margin:1.9rem 0}
+.artist-line h1 span{display:block}
+.artist-line .intro-copy{max-width:45ch}
+.autograph{width:12.6rem;height:auto;margin:1.2rem 0 -.65rem}
+.portal .movement{padding-block:clamp(3.4rem,6.45vw,7rem)}
+.portal .movement h2,.cross-world h2{margin-top:.78rem}
+.notebook,.twins,.volumes-list,.venues,.listen-ribbon,.artist-discography{display:grid;align-items:start}
+.notebook{grid-template-columns:1fr 1fr;gap:4vw 8%}
+.notebook>div,.route-guide a>span,.piece-title>span,.artist-discography a>div{min-width:0}
+.route-guide a,.artist-discography a,.listen-ribbon a{display:flex;align-items:center;gap:1.2rem}
+.route-guide a{border-bottom:1px solid var(--seam);padding:1rem .4rem;font:400 clamp(1.45rem,1.9vw,2rem)/1.14 var(--display)}
+.process-photo{width:100%;aspect-ratio:2.8;object-fit:cover;height:auto;border-radius:1.6rem 1.6rem .24rem .24rem}
+.route-guide a em,.piece-title .pos{font:500 .91rem/1.2 var(--body);color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.route-guide svg,.artist-discography a svg,.listen-ribbon svg{margin-left:auto;color:var(--accent)}
+.portal :is(.route-guide,.artist-discography,.listen-ribbon,.piece-title,.venues) small{display:block;font:400 .88rem/1.45 var(--body);color:var(--muted)}
+.route-guide small,.artist-discography small,.listen-ribbon small{margin-bottom:.22rem}
+.plain-links{margin-top:1.2rem;gap:.3rem 1.75rem}
+.portal .plain-links a{font-size:.99rem}
+.anthology{background:radial-gradient(ellipse 90% 35rem at 20% 0,#54381d30,transparent),#0b0a09;border-block:1px solid var(--seam)}
+.artist-discography{margin-top:2.5rem;grid-template-columns:1fr 1fr;column-gap:6%;align-items:stretch}
+.artist-discography a{padding:1rem 0;border-top:1px solid var(--seam)}
+.artist-discography a img{width:clamp(5rem,7.6vw,7rem);height:auto;border-radius:.3rem}
+.artist-discography h3{font-size:clamp(1.48rem,2vw,2.2rem)}
+.artist-discography span{color:var(--accent);display:block;font-size:.95rem;margin-top:.22rem}
+.venues,.listen-ribbon{grid-template-columns:repeat(3,1fr);margin-top:2.4rem;gap:1.3rem}
+.venues>div{position:relative;padding:1.75rem .6rem 0 0;border-top:1px solid var(--seam)}
+.venues>div:before{content:'';position:absolute;top:-4px;left:0;width:7px;height:7px;transform:rotate(45deg);background:var(--gold)}
+.portal .venues small{color:var(--gold);letter-spacing:.09em}
+.venues h3,.volumes-list h3{margin-top:.6rem}
+.venues p{margin-top:.6rem}
+.folio-paper{background:linear-gradient(115deg,#efe5cf,#daced8 190%);color:var(--on-paper);--accent:#643711;--seam:#6146284f;--focus:#853220}
+.folio-paper .plain-links a:hover,.copy-bio summary:hover{color:#311b03}
+.copy-bio{border-bottom:1px solid var(--seam);padding:.5rem 0}
+.portal .copy-bio summary{display:flex;font-weight:600;justify-content:space-between}
+.copy-bio[open] svg{transform:rotate(180deg)}
+.copy-bio[open] button svg{transform:none}
+.copy-bio p{margin-block:.6rem 1.2rem;font:400 clamp(1.38rem,1.78vw,1.82rem)/1.36 var(--display)}
+.portal .copy-bio button{background:#251a10;color:#fff4dc;padding:.48rem 1.1rem;margin:0 .72rem .7rem 0}
+.copy-bio [role=status]{font-size:.92rem}
+.twins,.volumes-list{grid-template-columns:1fr 1fr;gap:2rem 7%;margin-top:2.3rem}
+.twins article,.volumes-list>div{border-top:1px solid var(--seam);padding-top:1.9rem;position:relative}
+.twins .archive-prompt{padding-left:1rem;border-left:1px solid var(--accent);font:400 clamp(1.37rem,1.7vw,1.8rem)/1.25 var(--display);color:#f2e0c3}
+.listen-ribbon{align-items:stretch;gap:.9rem}
+.listen-ribbon a{background:linear-gradient(110deg,#efcf9110,#d6c8b304);border:1px solid var(--seam);border-radius:2.2rem;padding:.9rem 1.2rem .9rem .86rem;gap:.9rem}
+.listen-ribbon a:hover{border-color:#d4b17885;background:#cb964011}
+.listen-ribbon img{width:3.6rem;height:3.6rem;border-radius:100%}
+.listen-ribbon strong{display:block;font:400 clamp(1.28rem,1.7vw,1.7rem)/1.08 var(--display)}
+
+
+.index-head,.list-actions,.cross-world>.wrap{justify-content:space-between;gap:1.4rem}
+.local-search{display:flex;align-items:center;gap:.85rem;width:min(24rem,100%);padding:.3rem 1.15rem;color:var(--accent)}
+.local-search input{width:100%;min-width:0;background:none;border:0;color:var(--ivory);min-height:2.75rem;font-size:1rem}
+.local-search input::placeholder{color:#d4cbbe;opacity:1}
+.local-search:focus-within{outline:2px solid var(--focus);outline-offset:.15rem}
+.local-search input:focus{outline:0}
+.list-actions{margin:1.9rem 0 1.3rem;gap:1rem}
+.list-actions>div{gap:.46rem}
+.list-actions button{padding:.56rem 1rem;font-size:.93rem}
+.result-count,.piece-title .length{color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
+.index-list{margin-top:1.4rem;border-bottom:1px solid var(--seam)}
+.piece{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1.45rem;border-top:1px solid var(--seam)}
+.piece:hover,.piece:focus-within{background:linear-gradient(95deg,transparent,var(--wash) 7%,var(--wash) 80%,transparent)}
+.piece-title{display:grid;align-items:center;grid-template-columns:3.9rem minmax(0,1fr) auto auto;gap:1.1rem;padding:1.15rem .2rem}
+[data-portal=raport] .piece-title{grid-template-columns:2.3rem minmax(0,1fr) auto auto}
+.piece-title strong{font:400 clamp(1.42rem,1.88vw,2rem)/1.18 var(--display)}
+.piece-title .pos em{font-style:normal}
+.portal .piece-title small{margin-top:.2rem}
+.portal .piece-title small.explicit{display:inline-block;font-size:.67rem;vertical-align:middle;line-height:1;padding:.25rem;border-radius:.21rem;border:1px solid var(--seam)}
+.piece-title svg{color:var(--accent)}
+.piece-links{min-width:15rem;gap:.12rem .95rem;justify-content:flex-end}
+.portal .piece-links a{font-size:.9rem;gap:.45rem}
+.no-pieces{padding-block:2rem}
+.no-pieces button{text-decoration:underline;color:var(--gold)}
+.more-series{padding:0 0 3.5rem}
+.more-series .plain-links{margin-top:.65rem}
+.cross-world{background:linear-gradient(118deg,#32261e,#171410 80%);padding-block:3.2rem;border-block:1px solid var(--seam)}
+.cross-world h2{font-size:clamp(1.96rem,2.9vw,3rem)}
+@media(max-width:62rem){
+ .portal .record{gap:3%;grid-template-columns:1.12fr 1fr}
+ .portal :is(.main-link,.ghost-link){font-size:.93rem;padding-inline:1.05rem}
+ .notebook,.twins,.volumes-list,.artist-discography{column-gap:5%}
+ .artist-line{width:65%}
+ .listen-ribbon{grid-template-columns:1fr}
+ .listen-ribbon a{padding:.8rem 1.3rem .8rem .8rem}
+ .listen-ribbon strong{font-size:1.56rem}
+ .piece-links{min-width:0}
+ .piece{gap:.82rem}
+}
+@media(max-width:48rem){
+ .portal .record{gap:1.55rem;padding:1.7rem 0 2.1rem}
+ .portal .sleeve{width:min(85%,23.5rem,42svh)}
+ .portal .record-info h1{font-size:clamp(4.24rem,17vw,6rem);margin:.84rem 0 .27em}
+ .portal[data-portal=sztab] .record-info h1{font-size:clamp(3.1rem,13.5vw,5.3rem)}
+ .portal .intro-copy{margin-top:.95rem;line-height:1.5}
+ .edition-copy .intro-copy{margin-inline:auto}
+ .portal .entry-cta{gap:.6rem;margin-top:1.35rem}
+ .portal .record .entry-cta,.portal .edition-meta,.portal .strand{justify-content:center}
+ .portal .edition-meta{gap:.5rem;margin-top:.48rem;font-size:.86rem}
+ .portal .volumes{margin:.66rem auto 1rem}
+ .portal .volumes button{padding:.35rem .88rem;font-size:.9rem}
+ .strand{gap:0 1.15rem;padding:.4rem 0;font-size:.9rem}
+ .strand a:last-child{margin-left:0}
+ .artist-line{width:min(100%,28rem)}
+ .artist-line h1{font-size:clamp(4.55rem,15vw,6rem);margin:1.55rem 0}
+ .artist-line .intro-copy{max-width:35ch}
+ .atelier-main{padding:clamp(3rem,12vh,6rem) 0 2.4rem}
+ .atelier .music-scene picture{height:78%}
+ .atelier .music-scene picture img{object-position:69% 47%}
+ .desk-light:after{background:linear-gradient(0deg,#0e0b08 23%,#100b08d6 45%,#100b085d 74%,#0e0a06ad 99%),linear-gradient(90deg,#0e0a069e,transparent 89%)}
+ .autograph{width:10.8rem}
+ .notebook,.twins,.volumes-list,.venues,.artist-discography{grid-template-columns:1fr}
+ .notebook{row-gap:2.15rem}
+ .venues{gap:1.75rem}
+ .plain-links{gap:.1rem 1.15rem}
+ .portal .plain-links a{font-size:.95rem}
+ .artist-discography a,.route-guide a{gap:.9rem}
+ .portal .piece{display:block;padding:.38rem 0 .65rem}
+ .portal .piece-title{grid-template-columns:3.1rem minmax(0,1fr) auto auto;gap:.65rem;padding:.68rem 0}
+ .portal[data-portal=raport] .piece-title{grid-template-columns:1.5rem minmax(0,1fr) auto auto}
+ .piece-title .pos,.piece-title .length{font-size:.82rem;letter-spacing:0}
+ .piece-links{justify-content:start;gap:.28rem 1.2rem;padding-left:3.75rem}
+ [data-portal=raport] .piece-links{padding-left:2.15rem}
+ .piece-links:empty{display:none}
+ .index-head{display:block}
+ .local-search{width:100%;margin-top:1.45rem}
+ .list-actions{margin-top:1.1rem}
+ .list-actions button{font-size:.91rem;padding-inline:.8rem}
+ .cross-world{padding-block:2.4rem}
+}
+@media(max-width:28rem){
+ .portal :is(.series,.atelier) .entry-cta{display:grid;grid-template-columns:1fr}
+ .portal .entry-cta :is(.main-link,.ghost-link){min-height:2.85rem}
+ .portal .strand{display:grid;grid-template-columns:1fr 1fr;gap:0 .4rem}
+ .strand a{justify-content:center;text-align:center}
+ .portal .piece-title{grid-template-columns:2.75rem minmax(0,1fr) auto;gap:.5rem}
+ .portal[data-portal=raport] .piece-title{grid-template-columns:1.35rem minmax(0,1fr) auto}
+ .piece-title svg{display:none}
+ .piece-links{padding-left:3.25rem}
+ [data-portal=raport] .piece-links{padding-left:1.85rem}
+ .artist-discography img{max-width:4rem}
+ .listen-ribbon img{width:2.85rem;height:2.85rem}
+ .listen-ribbon strong{font-size:1.38rem}
+}
+@media print{
+ .portal :is(.desk-light,.volumes,.entry-cta,.strand,.list-actions,.local-search,.autograph,.copy-bio button){display:none}
+ .portal :is(.anthology,.folio-paper,.cross-world,.atelier){background:white}
+ .portal .movement{padding-block:1.4rem}
+ .portal .piece,.venues>div,.portal article{break-inside:avoid}
+}

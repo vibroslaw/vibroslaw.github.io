@@ -158,7 +158,7 @@
 }
 @media(max-width:26rem){
  .deck .modes button{padding:.3rem .55rem}
- .deck .modes button svg{display:none}
+ .deck .modes button[data-pick] svg{display:none}
  .back-catalogue{font-size:.83rem}
  .listen :is(.action,button){padding-inline:.75rem;font-size:.9rem}
  .listen button{gap:.35rem}
@@ -212,3 +212,5 @@
 .act-links a:hover{color:#fff}
 
 @media(max-width:600px){.record-hero .music-scene{--studio:url(/vh/studio-s.webp)}}
+
+.listen button{border-radius:3.5rem}

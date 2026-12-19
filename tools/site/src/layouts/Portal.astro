@@ -1,0 +1,36 @@
+---
+import Site from './Site.astro';
+import Artist from '../components/Artist.astro';
+import Series from '../components/Series.astro';
+import {labels,routes,links,type Lang} from '../data/site';
+import {report,staff,staff2} from '../data/gallery';
+import '../styles/music.css';
+import '../styles/portals.css';
+interface Props {lang:Lang;section:'author'|'raport'|'sztab'}
+const {lang,section}=Astro.props;
+const pl=lang==='pl',t=labels[lang];
+const pair={pl:routes[section].pl[1],en:routes[section].en[1]};
+const profile=section==='author';
+const [slug,name,description]={
+ author:['authorial-profile',pl?'Piotr Lichwała · Vibrosław – o autorze':'Piotr Lichwała · Vibrosław – about the artist',
+ pl?'Poznaj autora Veritas Humanum. Od archiwalnego dokumentu do piosenki, od albumu Rap-Ort do pokazów w Brzeszczach, Oświęcimiu i Sydney.':'Meet the artist behind Veritas Humanum. Follow a document into a song and Rap-Ort from the recording studio to screenings in Poland and Australia.'],
+ raport:['rap-ort',pl?'Rap-Ort – Prawda sumienia · album, świadectwa i film':'Rap-Ort – Truth of Conscience · album, testimony and film',
+ pl?'Witold Pilecki i Józef Cyrankiewicz w 15 utworach. Posłuchaj albumu Rap-Ort, otwórz przewodnik, poznaj źródła i dowiedz się o pokazach filmu.':'Witold Pilecki and Józef Cyrankiewicz in 15 tracks. Listen to Rap-Ort, explore the historical sources in the guide and find out about screenings.'],
+ sztab:['sztab',pl?'SZTAB – Raport z pamięci · oba albumy i bohaterowie':'SZTAB – Report from Memory · albums and people',
+ pl?'Odkryj 41 utworów z dwóch płyt SZTAB. Znajdź historię Elżbiety Zawackiej, Jana Karskiego lub Witolda Pileckiego i poznaj miejsca związane z wrześniem 1939 roku.':'Explore 41 tracks across two SZTAB albums. Find Elżbieta Zawacka, Jan Karski and Witold Pilecki, or follow the events of September 1939 through the music.']
+}[section];
+const person={'@type':'Person',name:'Piotr Lichwała',alternateName:'VIBROSŁAW',url:new URL(routes.author[lang][1],Astro.site).href,sameAs:links.slice(0,2).map(p=>p[1])};
+const items=section==='raport'?[report]:[staff,staff2];
+const entity=profile?person:{'@type':'ItemList',name,numberOfItems:items.length,itemListElement:items.map(({album},i)=>({'@type':'ListItem',position:i+1,item:{'@type':'MusicAlbum',name:album.title,numTracks:album.count,url:new URL(album.path[lang],Astro.site).href,byArtist:person}}))};
+---
+<Site {lang} page={section} world={profile?'veritas':section} title={name+' | Veritas Humanum'} {pair} {description} {entity}
+  cover={'/public/assets/og/'+slug+'-og'+(pl?'-pl':'')+(profile?'.webp':'.jpg')}>
+ <div class="portal" data-portal={section}>
+  {section==='author'?<Artist {lang}/>:<Series {lang} section={section}/>}
+  <div class="wrap preferences" hidden>
+   <label><input id="quiet" type="checkbox"/>{t.quiet}</label>
+   <p id="motion-note" hidden>{t.noMotion}</p>
+  </div>
+ </div>
+  <script>import '../scripts/portals';</script>
+</Site>

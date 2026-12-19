@@ -10,9 +10,9 @@ Use an unmodified checkout, Python 3.10+, Node 24 and npm 11. The reference buil
 python3 -B tools/test-release.py
 python3 -B tools/catalog/test.py
 python3 -B tools/test-site.py
-python3 -B tools/build-site.py --out ../veritas-12 --browser /absolute/path/to/chromium
-python3 -B tools/build-site.py --verify ../veritas-12
-python3 -m http.server 8000 --bind 127.0.0.1 --directory ../veritas-12
+python3 -B tools/build-site.py --out ../veritas-13-1 --browser /absolute/path/to/chromium
+python3 -B tools/build-site.py --verify ../veritas-13-1
+python3 -m http.server 8000 --bind 127.0.0.1 --directory ../veritas-13-1
 ```
 
 Start at /pl/ or /. Explore /music/pl/, /music/, /for-institutions/pl/ and /for-institutions/. Open /szukaj/, /search/, /utwory/polsko-trwaj/, /tracks/polsko-trwaj/, /contact/pl/ and /contact/. A local static server can serve /404.html directly. The browser suite also simulates a nested missing address with an HTTP 404 response. A generic Python server uses its built-in response at arbitrary missing addresses. Check the real server after a separately approved deployment.
@@ -130,3 +130,13 @@ The development build remains separate from the live domain. This branch changes
 - YouTube loads through youtube-nocookie after an explicit selection. The iframe sends the origin as its cross-site referrer. Spotify can offer a preview. Loading the frame does not establish that playback has started. External links, the retry button and the original service URLs stay available. Media controls have no view-count or subscription automation. Local file previews send YouTube directly to its site.
 - Check the actual HTTPS candidate on a physical iPhone and Android handset before launch. From the track and album, choose each service, press play once, verify the playhead advances, switch, pause, rotate the screen and close. Confirm the previous player is silent. Inspect a privacy-restricted profile and try the external fallback. Do not mark a provider as playing based on an iframe load event or catalog metadata alone.
 - The archived Sydney listing now uses the organizer's Eventbrite entry. The Inka source and QR use the verified IPN hostname without www. Keep the existing archival source references if an automated checker cannot confirm them. Review content before changing any source. The historical A4 worksheet uses responsive CSS on screens and the original print layout.
+
+
+## Stage 13.1 · Artist and historical albums
+
+- Review /authorial-profile/pl/, /rap-ort/pl/ and /sztab/pl/. Remove the last pl/ for English. These six routes retain their public addresses and use the same header, search, language links and preferences as the music catalogue.
+- The artist page uses the approved signature and writing desk. The compact and long biographies remain selectable without clipboard permission. Review both biographies before publication.
+- Rap-Ort links the fifteen album recordings to the corresponding chapters in the listening guide. The film journey and the material for audiences after a screening have their own routes.
+- The two SZTAB volumes have 27 and 14 songs. Their index starts with both volumes visible. A track list shortcut selects a single album. Selecting a different cover updates the text and the stage. The separate film version of Zo stays outside the 41 album tracks.
+- The gold mark in covers/vh-emblem.webp is the 192 px transparent export of the owner's crest. Keep the original outline and detail. The browser shares this one derivative between the header and footer.
+- Sleeve.astro keeps the cover over a partially visible disc. Cinematic adds motion at the viewer's request. Lite, reduced motion and the pause control keep the same core content and layout. No additional analytics or remote media requests are required by the six entrances.

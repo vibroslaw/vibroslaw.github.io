@@ -1,0 +1,9 @@
+---
+import type {Album} from '../data/music';
+interface Props { album: Album; hidden?: boolean }
+const {album:a}=Astro.props;
+---
+    <div class="sleeve" aria-hidden="true" hidden={Astro.props.hidden}>
+      <div class="disc"><div></div></div>
+      <div class="cover"><picture><source media="(max-width: 600px)" srcset={a.cover.replace('/vh/c-','/vh/lite-')}/><img alt="" fetchpriority={Astro.props.hidden?"low":"high"} loading={Astro.props.hidden?"lazy":undefined} width="640" height="640" src={a.cover}/></picture></div>
+    </div>

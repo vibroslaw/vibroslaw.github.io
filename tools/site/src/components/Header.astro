@@ -2,7 +2,7 @@
 import {routes, worlds, primary, labels, languages, type Lang} from '../data/site';
 import Brand from './Brand.astro';
 import Icon from './Icon.astro';
-interface Props { lang: Lang; page: 'contact' | 'missing' | 'music' | 'home' | 'institutions' | 'event'; pair?: Record<Lang,string> }
+interface Props { lang: Lang; page: 'contact' | 'missing' | 'music' | 'home' | 'institutions' | 'event' | 'author' | 'raport' | 'sztab'; pair?: Record<Lang,string> }
 const catalog=Astro.props.lang==='pl'?'/szukaj/':'/search/';
 const { lang, page, pair } = Astro.props;
 const t = labels[lang];
@@ -18,7 +18,7 @@ const featured=[
       <details class="worlds">
         <summary>{t.worlds}<Icon name="chevron" size={14}/></summary>
         <div class="popover">
-          {worlds.map(k => <a href={routes[k][lang][1]} data-world={k}>{routes[k][lang][0]}</a>)}
+          {worlds.map(k => <a href={routes[k][lang][1]} aria-current={page===k ? 'page' : undefined} data-world={k}>{routes[k][lang][0]}</a>)}
           {featured.map(a=><a href={a.link} data-world={a.world}>{a.label}</a>)}
         </div>
       </details>

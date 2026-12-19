@@ -547,9 +547,89 @@ try {
   }
 
 
+  // New bilingual entrances reuse the same hero as individual recordings.
+  for(const topic of ['authorial-profile','rap-ort','sztab']){
+    for(const lang of ['pl','en']){
+      const path='/'+topic+(lang==='pl'?'/pl/':'/');
+      const {page:p,c,requests,status}=await open(path,lang==='pl'?390:1366,{permissions:['clipboard-read','clipboard-write']});
+      assert.equal(status,200);
+      assert.equal(await p.getAttribute('html','lang'),lang);
+      assert.equal(await p.locator('h1').count(),1);
+      await p.waitForSelector('.mode');
+      await fit(p,path);
+      assert.equal(await p.locator('.mast .brand img').evaluate(e=>e.naturalWidth),192);
+      assert.equal(await p.locator('iframe,audio,video').count(),0);
+      assert(!requests.some(r=>/\/(?:projector\.js|cinematic\.css|(?:film|frame)-[^/]+\.webp)$/.test(r)));
+      await audit(p);
+      await p.click('#find');
+      await p.fill('#query',topic==='authorial-profile'?(lang==='pl'?'autor':'author'):topic);
+      await p.waitForSelector('#songs[data-total] a[href="'+path+'"]');
+      assert.equal(await p.locator('#songs a[href="'+path+'"]').count(),1);
+      await p.keyboard.press('Escape');
+      if(topic==='authorial-profile'){
+        await p.click('.copy-bio:not([open]) summary');
+        for(const button of await p.locator('[data-bio]').all()){
+          await button.click();
+          const text=await button.evaluate(e=>e.parentElement.querySelector('p').textContent.trim());
+          assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),text);
+        }
+      }else{
+        const staff=topic==='sztab';
+        const rows=p.locator('.index-list .piece:visible');
+        const total=staff?41:15;
+        assert.equal(await rows.count(),total);
+        if(staff){
+          await p.focus('[data-volume=sztab]');
+          await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+          assert.equal(await p.locator('[data-volume=sztab]:focus').count(),1);
+          await p.keyboard.press('ArrowRight');
+          await p.waitForSelector('#volume-1');
+          assert.equal(await p.locator('.sleeve:visible img').getAttribute('src'),'/vh/c-sztab-ii.webp');
+          await p.click('#volume-1 [data-jump]');
+          assert.equal(await rows.count(),14);
+          await p.click('[data-filter=sztab]');
+          assert.equal(await rows.count(),27);
+          await p.click('[data-filter=all]');
+        }else{
+          const links=await p.locator('.piece-links a[href*="#"]:not([href$="#lesson"])').evaluateAll(all=>all.map(a=>a.hash));
+          assert.equal(new Set(links).size,15);
+        }
+        const input=p.locator('.local-search input');
+        await input.fill(staff?'elzbieta zawacka':'cien 62933');
+        assert(await rows.count()>0);
+        await input.fill('zz_404_zzz');
+        await p.click('.no-pieces button');
+        assert.equal(await rows.count(),total);
+        await p.click('[data-filter=lesson]');
+        assert(await rows.count()>=1);
+        assert.equal(await rows.locator('a[href$="#lesson"]').count(),await rows.count());
+      }
+      await p.evaluate(()=>window.scrollTo(0,0));
+      await p.click('[data-pick=cinematic]');
+      await p.waitForSelector('.motes[data-quality]');
+      await p.waitForSelector('[data-freeze] svg:visible');
+      if(topic==='sztab'){
+        await p.waitForSelector('img.panel-plate[src$="-sztab-ii.webp"]');
+        await p.click('[data-volume=sztab]');
+        await p.waitForSelector('img.panel-plate[src$="-sztab.webp"]');
+      }
+      await p.click('[data-freeze]');
+      assert.equal(await p.getAttribute('html','data-motion'),'still');
+      await p.click('[data-pick=lite]');
+      assert.equal(await p.locator('.motes,.panel-plate').count(),0);
+      await c.close();
+      const plain=await open(path,320,{javaScriptEnabled:false});
+      await fit(plain.page,path);
+      if(topic!=='authorial-profile')assert.equal(await plain.page.locator('.piece:visible').count(),topic==='sztab'?41:15);
+      await plain.c.close();
+    }
+  }
+
+
   // A first Lite visit should not pay for external players or the animation loop.
   // Count unique response bodies. Use gzip for text only, as in the release comparison.
-  for(const [url,budget] of [['/pl/',345000],['/swiaty/',295000],['/edukacja/',300000],
+  for(const [url,budget] of [['/authorial-profile/pl/',250000],['/rap-ort/pl/',225000],
+    ['/sztab/pl/',250000],['/pl/',345000],['/swiaty/',295000],['/edukacja/',300000],
     ['/szukaj/',375000],['/utwory/polsko-trwaj/',275000]]){
     const {page,c,requests}=await open(url,390,{hasTouch:true,isMobile:true,deviceScaleFactor:2});
     await page.waitForLoadState('networkidle');

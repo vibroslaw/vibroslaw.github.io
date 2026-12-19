@@ -178,7 +178,7 @@
   .top-line .engraved{letter-spacing:.12em}
 }
 @media(max-width:25rem){
-  .base-line .modes svg,.top-line .modes svg{display:none}
+  .base-line .modes [data-pick] svg,.top-line .modes [data-pick] svg{display:none}
   .entry-links{column-gap:.9rem}
   .entry-links a{font-size:.84rem}
   #instant>svg{width:1.15rem}
@@ -219,3 +219,7 @@
 }
 #suggestions{scroll-padding:.5rem;scrollbar-color:var(--gold) #17130f}
 @media(pointer:coarse){#suggestions a,#suggestions button{min-height:2.75rem}}
+
+#instant,#instant button{border-radius:4rem}
+.screen-link{border-radius:2.6rem;padding-right:1.6rem}
+.gallery .panel{border-radius:1.6rem .5rem 1.6rem .5rem}

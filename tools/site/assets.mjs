@@ -22,12 +22,13 @@ await image('projection', asset('heroes/for-institutions-hero.webp'), 768, 80, 1
 await image('meeting', asset('events/rap-ort/shared/experience/sydney-event-lobby.webp'), 768, 79, 100000);
 await image('press', asset('heroes/press-recognition-hero.webp'), 768, 80, 100000);
 
-const ico = await readFile(join(source, 'favicon.ico'));
-const big = Array.from({length: ico.readUInt16LE(4)}, (_, n) => 6 + n * 16)
-  .find(i => ico[i] === 0 && ico[i + 1] === 0);
-if (!big) throw Error('No large crest');
-const start = ico.readUInt32LE(big + 12);
-await image('crest', ico.subarray(start, start + ico.readUInt32LE(big + 8)), 144, 96, 23000);
+// Responsive export of the approved crest. Its transparent edge is resolved
+// before it reaches the browser. Do not recolour or use the former icon.
+const emblem = 'covers/vh-emblem.webp';
+const details = await sharp(emblem).metadata();
+if (details.width !== 192 || details.height !== 192 || !details.hasAlpha)
+  throw Error('Missing transparent VH crest');
+await copyFile(emblem, out + 'crest-vh.webp');
 const pen = await readFile(asset('reports/author-signature-gold.svg'), 'utf8');
 const mark = pen.match(/data:image\/png;base64,([A-Za-z0-9+/=]+)"/);
 if (!mark) throw Error('Signature missing');

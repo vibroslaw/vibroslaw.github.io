@@ -6,7 +6,7 @@
 .mast-inner{width:min(96rem,100% - max(4.25vw,var(--side) * .75) * 2);margin:auto;min-height:5.5rem;gap:1.8rem;justify-content:space-between}
 .brand{flex:none;gap:.75rem;color:var(--ivory);font:400 1.16rem/1.13 var(--brand);letter-spacing:.105em;font-variant:small-caps;text-transform:uppercase}
 .brand span span{display:block;margin-top:.21em;font-size:.86em;letter-spacing:.13em}
-.brand img{filter:invert(1) grayscale(1) sepia(1) saturate(1.8) brightness(1.04);mix-blend-mode:screen;height:auto;width:3.38rem}
+.brand img{height:auto;width:3.56rem;aspect-ratio:1;object-fit:contain}
 .nav{gap:clamp(1.5rem,2.6vw,3rem);font-size:1rem}
 .nav>a,.worlds summary{position:relative;min-height:3rem}
 .nav a[aria-current]{color:var(--gold)}
