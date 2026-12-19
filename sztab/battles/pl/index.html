@@ -3,52 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>Battles — SZTAB</title>
-  <meta
-    name="description"
-    content="Battles to kategoria serii SZTAB poświęcona bitwom i starciom, w których historia zmieniała kierunek."
-  />
+  <title>BATTLES – bitwy | SZTAB · Veritas Humanum</title>
+  <meta name="description" content="Battles to kategoria serii SZTAB poświęcona bitwom i starciom, w których historia zmieniała kierunek.">
+  <link rel="alternate" hreflang="en" href="https://piotrlichwala.com/sztab/battles/">
+  <link rel="alternate" hreflang="pl" href="https://piotrlichwala.com/sztab/battles/pl/">
+  <link rel="alternate" hreflang="x-default" href="https://piotrlichwala.com/sztab/battles/">
+  <meta property="og:title" content="BATTLES – bitwy | SZTAB · Veritas Humanum">
+  <meta property="og:description" content="Battles to kategoria serii SZTAB poświęcona bitwom i starciom, w których historia zmieniała kierunek.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Veritas Humanum">
+  <meta property="og:url" content="https://piotrlichwala.com/sztab/battles/pl/">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:image" content="https://piotrlichwala.com/public/assets/og/sztab-og-pl.jpg">
+  <meta property="og:image:alt" content="BATTLES – bitwy | SZTAB · Veritas Humanum">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BATTLES – bitwy | SZTAB · Veritas Humanum">
+  <meta name="twitter:description" content="Battles to kategoria serii SZTAB poświęcona bitwom i starciom, w których historia zmieniała kierunek.">
+  <meta name="twitter:image" content="https://piotrlichwala.com/public/assets/og/sztab-og-pl.jpg">
+  <meta name="twitter:image:alt" content="BATTLES – bitwy | SZTAB · Veritas Humanum">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://piotrlichwala.com/sztab/battles/pl/", "inLanguage": "pl", "name": "BATTLES – bitwy | SZTAB · Veritas Humanum", "image": "https://piotrlichwala.com/public/assets/og/sztab-og-pl.jpg", "description": "Battles to kategoria serii SZTAB poświęcona bitwom i starciom, w których historia zmieniała kierunek.", "isPartOf": {"@type": "WebSite", "url": "https://piotrlichwala.com/", "name": "Veritas Humanum"}}</script>
   <meta name="theme-color" content="#090909" />
   <meta name="color-scheme" content="dark" />
-
-  <meta property="og:title" content="Battles — SZTAB" />
-  <meta
-    property="og:description"
-    content="Kategoria serii SZTAB poświęcona bitwom i starciom, w których historia zmieniała kierunek."
-  />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://piotrlichwala.com/sztab/battles/pl/" />
-
   <link rel="canonical" href="https://piotrlichwala.com/sztab/battles/pl/" />
-  <link rel="alternate" hreflang="en" href="https://piotrlichwala.com/sztab/battles/" />
-  <link rel="alternate" hreflang="pl" href="https://piotrlichwala.com/sztab/battles/pl/" />
-  <link rel="alternate" hreflang="x-default" href="https://piotrlichwala.com/sztab/battles/" />
-
-
-
   <link rel="stylesheet" href="/assets/css/main.css" />
   <link rel="stylesheet" href="/assets/css/navbar.css" />
   <link rel="stylesheet" href="/assets/css/cinematic.css" />
   <link rel="stylesheet" href="/assets/css/mobile-nav.css" />
   <link rel="stylesheet" href="/assets/css/sztab.css" />
-
   <style>
     .sztab-brand-desktop{
       display:inline;
     }
-
     .sztab-brand-mobile{
       display:none;
     }
-
     .hero-sztab-battles .hero-image{
       background-image:
         linear-gradient(180deg, rgba(8,8,8,.10) 0%, rgba(8,8,8,.34) 40%, rgba(8,8,8,.92) 100%),
         radial-gradient(circle at 72% 22%, rgba(212,169,92,.18), transparent 28%),
         url('/public/assets/music/playlists/resistance-window.webp');
     }
-
     .featured-media.featured-battles{
       background:
         linear-gradient(180deg, rgba(0,0,0,.12), rgba(0,0,0,.54)),
@@ -56,13 +51,11 @@
         url('/public/assets/music/playlists/memory-window.webp') center/cover no-repeat;
       filter:saturate(.70);
     }
-
     .episodes-grid{
       display:grid;
       grid-template-columns:repeat(3, minmax(0,1fr));
       gap:22px;
     }
-
     .episode-card{
       overflow:hidden;
       transition:
@@ -71,14 +64,12 @@
         background .35s var(--ease),
         box-shadow .35s var(--ease);
     }
-
     .episode-card:hover{
       transform:translateY(-5px);
       border-color:rgba(255,255,255,.14);
       background:linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.03));
       box-shadow:var(--shadow-strong);
     }
-
     .episode-image{
       height:230px;
       background-size:cover;
@@ -90,7 +81,6 @@
         transform .55s var(--ease),
         filter .35s var(--ease);
     }
-
     .episode-image::before{
       content:"";
       position:absolute;
@@ -99,16 +89,13 @@
         linear-gradient(180deg, rgba(0,0,0,.10), rgba(0,0,0,.56)),
         radial-gradient(circle at center, rgba(212,169,92,.12), transparent 46%);
     }
-
     .episode-card:hover .episode-image{
       transform:scale(1.03);
       filter:saturate(.80);
     }
-
     .episode-body{
       padding:24px 20px 22px;
     }
-
     .episode-title{
       margin:0 0 12px;
       font-family:"Cormorant Garamond",serif;
@@ -117,14 +104,12 @@
       font-weight:600;
       text-wrap:balance;
     }
-
     .episode-text{
       margin:0;
       color:var(--muted);
       line-height:1.8;
       font-size:.97rem;
     }
-
     .episode-link{
       margin-top:18px;
       display:inline-flex;
@@ -133,35 +118,28 @@
       color:var(--text);
       font-size:.95rem;
     }
-
     .episode-link::after{
       content:"→";
       transition:transform .3s var(--ease);
     }
-
     .episode-card:hover .episode-link::after{
       transform:translateX(4px);
     }
-
     @media (max-width:1100px){
       .episodes-grid{
         grid-template-columns:1fr;
       }
     }
-
     @media (max-width:760px){
       .sztab-brand-desktop{
         display:none;
       }
-
       .sztab-brand-mobile{
         display:inline;
       }
-
       .site-header .brand-sub{
         display:none;
       }
-
       .site-header .brand-name.sztab-brand{
         max-width:none;
         font-size:1rem;
@@ -170,14 +148,12 @@
         white-space:nowrap;
       }
     }
-
     @media (max-width:480px){
       .site-header .brand-name.sztab-brand{
         font-size:.90rem;
         letter-spacing:.10em !important;
       }
     }
-
     @media (hover:none) and (pointer:coarse){
       .episode-card:hover{
         transform:none;
@@ -185,12 +161,10 @@
         background:linear-gradient(180deg, rgba(255,255,255,.042), rgba(255,255,255,.024));
         box-shadow:var(--shadow);
       }
-
       .episode-card:hover .episode-image{
         transform:none;
         filter:saturate(.74);
       }
-
       .episode-card,
       .episode-image{
         transition:
@@ -201,33 +175,27 @@
           filter .18s ease,
           opacity .18s ease;
       }
-
       .episode-card:active{
         transform:translateY(-2px) scale(.995);
         border-color:rgba(255,255,255,.14);
         box-shadow:0 20px 42px rgba(0,0,0,.22);
       }
-
       .episode-card:active .episode-image{
         transform:scale(1.01);
         filter:saturate(.78) brightness(.98);
       }
     }
-
     body.reduced-motion .episode-card,
     body.reduced-motion .episode-image{
       transition:none !important;
     }
-
     body.reduced-motion .episode-card:hover{
       transform:none !important;
     }
-
     body.reduced-motion .episode-card:hover .episode-image{
       transform:none !important;
     }
   </style>
-
   <noscript>
     <style>
       .reveal{
@@ -235,7 +203,6 @@
         transform:none !important;
         filter:none !important;
       }
-
       .page-transition,
       .progress-bar{
         display:none !important;

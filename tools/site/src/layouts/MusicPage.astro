@@ -1,10 +1,11 @@
 ---
+import {musicMetadata} from '../data/metadata';
 import Site from './Site.astro';
 import Release from '../components/Release.astro';
 import Library from '../components/Library.astro';
 import History from '../components/History.astro';
 import {languages,labels,type Lang} from '../data/site';
-import {tracks,pages,discs,people,finalEn,pad} from '../data/music';
+import {tracks,pages,discs,people} from '../data/music';
 import '../styles/music.css';
 
 export function getStaticPaths() {
@@ -17,24 +18,11 @@ const song=tracks.find(t=>t.id===id);
 const album=song?.album??discs.find(a=>a.id===id);
 const person=people.find(p=>p.key===id);
 const title=song?.title??album?.title??person?.name??(pl?'Katalog utworów':'Music catalogue');
-const name=title+' — '+(album?'VIBROSŁAW':'Veritas Humanum');
-const description=song&&album?(song.descriptionPl?(pl?song.descriptionPl:finalEn):
-  (pl?'Posłuchaj „'+title+'”':'Listen to “'+title+'”')+' · '+song.artist+' · '+
-  (album.path?album.title+' · '+pad(song.position):album.date.slice(0,4))+' · Spotify.')
-  :album?album.title+' — VIBROSŁAW · '+(pl?'Lista utworów i odsłuch':'Track listing and listening links')+' · '+album.date
-  :person?person[lang]:pl?'Wyszukaj utwór po tytule, nazwisku lub pseudonimie. Poznaj albumy i historie bohaterów.':'Find a track by title, name or alias. Browse releases and the people behind the music.';
-const abs=(path:string)=>new URL(path,Astro.site).href;
-const artist={'@type':'Person',name:'VIBROSŁAW'};
-const entity=song&&album?{'@type':'MusicRecording',name:title,url:abs(path[lang]),byArtist:artist,
-  inAlbum:{'@type':'MusicAlbum',name:album.title,url:album.path?abs(album.path[lang]):album.source},
-  sameAs:song.listen.url,duration:'PT'+song.durationMs/1000+'S',datePublished:album.date,image:abs(album.cover)}
-  :album?{'@type':'MusicAlbum',name:title,byArtist:artist,numTracks:album.count,datePublished:album.date,sameAs:album.listen}
-  :person?{'@type':person.key==='rodzina-ulmow'?'Thing':'Person',name:person.name,description,subjectOf:person.source}
-  :{'@type':'ItemList',numberOfItems:tracks.length,itemListElement:tracks.map((t,i)=>({'@type':'ListItem',position:i+1,name:t.title,url:abs(t.path[lang])}))};
+const meta=musicMetadata(lang,Astro.site!,title,path[lang],song,album,person);
 const cover=album?.cover??(person?tracks.find(t=>t.profiles.includes(person))?.album.cover:'/vh/studio.webp');
 const t=labels[lang];
 ---
-<Site {lang} page="music" title={name} {description} {cover} pair={path} {entity} world={album?.world}>
+<Site {lang} page="music" {...meta} studio={!!song||id==='az'} {cover} pair={path} world={album?.world}>
   {album?<Release {lang} {album} {song}/>:person?<History {lang} {person}/>:<Library {lang}/>}
   <div class="wrap preferences" hidden>
     <label><input id="quiet" type="checkbox"/>{t.quiet}</label>

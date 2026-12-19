@@ -1,6 +1,6 @@
 .stream{color:var(--ivory);margin-top:1.65rem;text-align:left;width:min(100%,35rem);min-width:0}
 .stream-head,.stream-head button,.stream-services,.stream-services a,.stream-top,.stream-top a,.stream-top button,.stream-follow,.stream-follow a{display:flex;align-items:center;gap:.6rem}
-.stream-head{gap:1rem;margin-bottom:.38rem}
+.stream-head{min-height:2.75rem;gap:1rem;margin-bottom:.38rem}
 .stream-head span{font-size:.75rem;font-weight:500;letter-spacing:.145em;text-transform:uppercase;color:var(--gold)}
 .stream-head i{height:1px;background:#e6c18447;flex:1}
 .stream-head button,.stream-top button{font-size:.88rem;min-height:2.75rem;color:#e1dace}
@@ -19,6 +19,7 @@
 .stream-stage{padding:.4rem 0 .85rem;margin-top:.75rem;border-block:1px solid #bd976953}
 .stream-top{justify-content:space-between}
 .stream-top a{font-weight:500}
+.stream-slot{background:#100f0e;overflow:hidden;border-radius:6px}
 .stream-slot iframe{border:0;display:block;width:100%;background:#100f0e}
 [data-provider=youtube] iframe{aspect-ratio:16/9;height:auto;min-width:200px;min-height:200px}
 .in-chapter{margin:1.4rem 0 .6rem;width:100%}
@@ -39,3 +40,20 @@
 }
 @media(max-width:24rem){.stream-follow{justify-content:center}.stream-follow a{font-size:.87rem}.stream-services a{font-size:.88rem}}
 @media print{.stream{display:none!important}}
+
+.stream-help{display:flex;align-items:center;gap:.35rem 1rem;justify-content:space-between;flex-wrap:wrap;padding-top:.42rem}
+.stream-help .stream-status{margin:0;line-height:1.45;flex:1 1 13rem;min-width:0}
+.stream-help button{color:var(--gold);min-height:2.75rem;font-size:.86rem;text-decoration:underline;text-underline-offset:.22rem;white-space:nowrap}
+.stream-help button:hover{color:var(--ivory)}
+.stream-stage{scroll-margin-top:.5rem}
+.stream-stage[data-loading] .stream-slot{box-shadow:0 -2px 0 var(--gold)}
+.stream-top{flex-wrap:wrap;gap:0 .45rem}
+.stream-top button,.stream-top a{padding:.2rem .06rem}
+.stream-top button{flex-shrink:0}
+.stream-services svg{flex-shrink:0}
+@media(max-width:24rem){
+ .stream-top a,.stream-top button{font-size:.825rem}
+ .stream-follow a{padding-inline:.2rem}
+ .stream-head{flex-wrap:wrap;gap:.12rem .6rem}
+ .stream-services a{font-size:.87rem}
+}

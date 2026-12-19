@@ -44,6 +44,9 @@ for (const [from, name, variant, subsets] of [
       out + name + '-' + set + '.woff2');
   }
 }
+// Small, reviewed Extended-A slices. Keep the original sets for less common letters.
+for (const family of ['ibm-plex-sans','eb-garamond'])
+  await copyFile('fonts/'+family+'-a.woff2',out+family+'-a.woff2');
 await copyFile('src/styles/cinematic.css', out + 'cinematic.css');
 await copyFile('src/styles/print.css', out + 'print.css');
 
@@ -57,7 +60,7 @@ for(const id of new Set([...rows.map(s=>s.releaseId),'rel-quod-manet'])){
   await image('t-'+key,file,104,81,14000);
   await image('lite-'+key,file,400,79,90000);
   if(['sztab','sztab-ii','rap-ort-prawda-sumienia','niepodlegla','quod-manet','unbroken'].includes(key)){
-    await image('shelf-'+key,file,424,83,85000);
+    await image('shelf-'+key,file,320,80,56000);
   }
 }
 await image('studio-s',asset('heroes/music-hero.webp'),700,72,95000);
@@ -73,6 +76,12 @@ await scenic('portraits','sztab');
 await scenic('reading','between-the-lines');
 for(const name of ['memory','identity','resistance','personal-cinematic'])
   await image(name,asset('music/playlists/'+name+'-window.webp'),860,80,180000);
+
+// Tiles are displayed at card size. Large plates remain available in the full views.
+for (const name of ['identity','memory','resistance','letter','c-quod-manet','portraits','reading','witness']) {
+  const input=name==='c-quod-manet'?'covers/quod-manet.webp':out+name+'.webp';
+  await image('tile-'+name,input,560,78,75000);
+}
 
 // Print backgrounds load only once a participant selects an event.
 for(const [key,file] of Object.entries({

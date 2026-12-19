@@ -9,7 +9,8 @@ const {lang,track,album=false,compact=false}=Astro.props;
 const {spotify,youtube,video}=targets(track,album);
 const pl=lang==='pl';
 const title=album?track.album.title:track.title;
-const hint=pl?'Wybór wczyta odtwarzacz serwisu.':'Choosing a service loads its player.';
+const hint=pl?'Wybierz serwis, a następnie naciśnij przycisk odtwarzania.':'Choose a service, then press play.';
+const slotID='player-'+track.id+(album?'-album':compact?'-guide':'');
 ---
 <div class:list={['stream',{'in-chapter':compact}]} data-stream={track.id} data-title={title}>
   <div class="stream-head">
@@ -28,14 +29,17 @@ const hint=pl?'Wybór wczyta odtwarzacz serwisu.':'Choosing a service loads its 
     </a>
   </div>
   {!compact&&<div class="share-status" role="status"></div>}
-  <small class="stream-hint" hidden>{hint}</small>
-  <div class="stream-stage" hidden>
+  <small class="stream-hint">{hint}</small>
+  <div class="stream-stage" id={slotID} role="region" aria-label={(pl?'Odtwarzacz · ':'Player · ')+title} hidden>
     <div class="stream-top">
       <a data-open-offsite target="_blank" rel="noopener noreferrer"><span></span><Icon name="arrow" size={15}/></a>
       <button data-stop-stream type="button"><Icon name="close" size={15}/>{pl?'Zamknij':'Close'}</button>
     </div>
     <div class="stream-slot"></div>
-    <p class="stream-status" role="status"></p>
+    <div class="stream-help">
+      <p class="stream-status" role="status" aria-atomic="true"></p>
+      <button type="button" data-retry>{pl?'Wczytaj ponownie':'Reload player'}</button>
+    </div>
   </div>
   {!compact&&<div class="stream-follow">
     <a href={channel} rel="noopener noreferrer" target="_blank">{pl?'Subskrybuj na YouTube':'Subscribe on YouTube'}<Icon name="arrow" size={13}/></a>

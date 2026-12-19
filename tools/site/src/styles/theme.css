@@ -1,8 +1,10 @@
 /* Self-hosted Latin families. Keep the matching OFL files with this build. */
 @font-face{font-family:Plex;src:url(/vh/ibm-plex-sans-latin.woff2) format("woff2");font-weight:100 700;font-display:swap}
 @font-face{font-family:Plex;src:url(/vh/ibm-plex-sans-latin-ext.woff2) format("woff2");font-weight:100 700;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:Plex;src:url(/vh/ibm-plex-sans-a.woff2) format("woff2");font-weight:100 700;font-display:swap;unicode-range:U+0100-017F}
 @font-face{font-family:EB;src:url(/vh/eb-garamond-latin.woff2) format("woff2");font-display:swap}
 @font-face{font-family:EB;src:url(/vh/eb-garamond-latin-ext.woff2) format("woff2");font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:EB;src:url(/vh/eb-garamond-a.woff2) format("woff2");font-display:swap;unicode-range:U+0100-017F}
 @font-face{font-family:Cinzel;src:url(/vh/cinzel-latin.woff2) format("woff2");font-display:swap}
 :root{
   color-scheme:dark;

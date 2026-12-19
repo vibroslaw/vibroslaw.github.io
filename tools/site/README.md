@@ -10,9 +10,9 @@ Use an unmodified checkout, Python 3.10+, Node 24 and npm 11. The reference buil
 python3 -B tools/test-release.py
 python3 -B tools/catalog/test.py
 python3 -B tools/test-site.py
-python3 -B tools/build-site.py --out ../veritas-7 --browser /absolute/path/to/chromium
-python3 -B tools/build-site.py --verify ../veritas-7
-python3 -m http.server 8000 --bind 127.0.0.1 --directory ../veritas-7
+python3 -B tools/build-site.py --out ../veritas-11 --browser /absolute/path/to/chromium
+python3 -B tools/build-site.py --verify ../veritas-11
+python3 -m http.server 8000 --bind 127.0.0.1 --directory ../veritas-11
 ```
 
 Start at /pl/ or /. Explore /music/pl/, /music/, /for-institutions/pl/ and /for-institutions/. Open /szukaj/, /search/, /utwory/polsko-trwaj/, /tracks/polsko-trwaj/, /contact/pl/ and /contact/. A local static server can serve /404.html directly. The browser suite also simulates a nested missing address with an HTTP 404 response. A generic Python server uses its built-in response at arbitrary missing addresses. Check the real server after a separately approved deployment.
@@ -119,3 +119,14 @@ Before accepting new public material, review the empty-index test and publicatio
 - Use the frame strip, left and right buttons, horizontal swipe or arrow keys. Home and End work inside the strip. The 12-second tour is optional. Moving away, changing slides, opening a dialog or hiding the tab stops the tour. Fullscreen uses a dedicated page layout if native fullscreen is unavailable. Escape exits the artwork detail view or the full-screen layout. The browser may consume the first Escape in native full screen.
 - The gallery has direct links for the five track lists, the Quod Manet release, and the previously published literary project. Artwork detail zoom uses the clicked or tapped point. The listening controls belong to the linked recording pages. Do not merge music editions or map unreleased videos to the animation layer.
 - Release checks include the browser suite in both languages. Also verify gestures, OS motion settings, focus return, fullscreen exit, browser history, and protected video playback on physical devices before public rollout. The release inventory and integrity manifest must match the exact output of the isolated build.
+
+## Stage 11 · Site audit
+
+The development build remains separate from the live domain. This branch changes the reviewed legacy headers and the source sitemap as well as the Astro renderer. Use the release command at the top of this document with a fresh output directory. Deploying a raw repository checkout would miss the generated routes.
+
+- The sitemap contains 319 documents including eight self-canonical public archive and journey pages. Keep redirects, the 404, QR support pages, document generators and noindex material out of it. The release audit validates title and description uniqueness, the H1, alternates including self and x-default, the canonical URL, structured data and social image paths. The three English-only background pages point to themselves. Do not add an unrelated Polish alternate.
+- Run Python Playwright with installed engine binaries for the touch and keyboard smoke tests. From the repository root use "python3 -B tools/site/tests/devices.py ../release webkit", then firefox and chromium. An optional --executable selects an existing engine binary. Use a new browser profile. These tests serve the release on loopback and intercept external frame requests. The automated release additionally checks the Lite transfer budgets on a 390 px viewport, retry after a blocked frame and focus return.
+- Font licenses are copied with each release. The two Extended-A subsets in fonts are derived from the locked font packages. Rebuild them with fonts/subset.py only when updating typefaces. The original Latin and extended fonts remain available as fallbacks. The smaller WebP tiles are for cards. Opening the gallery still uses the reviewed art.
+- YouTube loads through youtube-nocookie after an explicit selection. The iframe sends the origin as its cross-site referrer. Spotify can offer a preview. Loading the frame does not establish that playback has started. External links, the retry button and the original service URLs stay available. Media controls have no view-count or subscription automation. Local file previews send YouTube directly to its site.
+- Check the actual HTTPS candidate on a physical iPhone and Android handset before launch. From the track and album, choose each service, press play once, verify the playhead advances, switch, pause, rotate the screen and close. Confirm the previous player is silent. Inspect a privacy-restricted profile and try the external fallback. Do not mark a provider as playing based on an iframe load event or catalog metadata alone.
+- The archived Sydney listing now uses the organizer's Eventbrite entry. The Inka source and QR use the verified IPN hostname without www. Keep the existing archival source references if an automated checker cannot confirm them. Review content before changing any source. The historical A4 worksheet uses responsive CSS on screens and the original print layout.

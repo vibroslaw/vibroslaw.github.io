@@ -1,6 +1,7 @@
 // Run against the exact candidate. Only local GETs outside the isolated, intercepted trial.
 import { chromium } from 'playwright-core';
 import { AxeBuilder } from '@axe-core/playwright';
+import { gzipSync } from 'node:zlib';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
@@ -543,6 +544,55 @@ try {
     await fit(plain.page,path+' no scripts');
     await plain.c.close();
     console.log(path,'cinema, lite, motion, deep links, covers and keyboard OK');
+  }
+
+
+  // A first Lite visit should not pay for external players or the animation loop.
+  // Count unique response bodies. Use gzip for text only, as in the release comparison.
+  for(const [url,budget] of [['/pl/',345000],['/swiaty/',295000],['/edukacja/',300000],
+    ['/szukaj/',375000],['/utwory/polsko-trwaj/',275000]]){
+    const {page,c,requests}=await open(url,390,{hasTouch:true,isMobile:true,deviceScaleFactor:2});
+    await page.waitForLoadState('networkidle');
+    assert.equal(await page.locator('iframe,video,audio').count(),0);
+    assert.equal(await page.locator('html').getAttribute('data-mode'),'lite');
+    let size=0;
+    for(const address of new Set(requests)){
+      assert(!/\/(?:film-[^/]+\.webp|projector\.js|cinematic\.css)$/.test(address),address);
+      const file=resolve(root,'.'+address+(address.endsWith('/')?'index.html':''));
+      assert(file.startsWith(root+sep));
+      const source=await readFile(file);
+      size+=/\.(?:css|html|json|js|svg)$/.test(file)?gzipSync(source,{level:6}).length:source.length;
+    }
+    assert(size<=budget,url+' is over the reviewed mobile Lite budget ('+size+' > '+budget+')');
+    console.log('Lite',url,size,budget);
+    await c.close();
+  }
+
+  {
+    const {page:p,c}=await open('/tracks/polsko-trwaj/',360,{hasTouch:true,isMobile:true});
+    const yt='https://www.youtube-nocookie.com/embed/S_bwv3_ed2U?playsinline=1';
+    let calls=0;
+    await p.route(yt,async r=>{
+      calls++;
+      if(calls===1)return r.abort('failed');
+      return r.fulfill({contentType:'text/html',body:'<title>Recovery fixture</title>'});
+    });
+    await p.tap('[data-service=youtube]');
+    await p.waitForFunction(()=>!document.querySelector('.stream-stage').hasAttribute('data-loading'));
+    assert(await p.locator('[data-retry]').isVisible());
+    assert.equal(await p.locator('[data-open-offsite]').getAttribute('href'),'https://www.youtube.com/watch?v=S_bwv3_ed2U');
+    await p.evaluate(()=>window.dispatchEvent(new Event('offline')));
+    assert.match(await p.innerText('.stream-status'),/offline/);
+    await p.evaluate(()=>window.dispatchEvent(new Event('online')));
+    await p.tap('[data-retry]');
+    await p.waitForFunction(()=>!document.querySelector('.stream-stage').hasAttribute('data-loading'));
+    assert.equal(calls,2);
+    assert.equal(await p.locator('iframe').count(),1);
+    await p.keyboard.press('Escape');
+    assert.equal(await p.locator('iframe').count(),0);
+    assert(await p.locator('[data-service=youtube]').evaluate(e=>e===document.activeElement));
+    await c.close();
+    console.log('Blocked service, offsite fallback, retry, keyboard focus OK');
   }
 
 

@@ -12,7 +12,7 @@ const label=pl?'Karta źródłowa':'Source card';
 <div class="e-prize" data-prize>
   <article data-card={l.card} data-revision={l.revision} class="e-card" aria-label={label+' · '+p.name}>
     <div class="e-front">
-      <img src={'/vh/'+l.photo+'.webp'} alt="" loading="lazy" width="480" height="240"/>
+      <img src={'/vh/tile-'+l.photo+'.webp'} decoding="async" fetchpriority="low"  alt="" loading="lazy" width="480" height="240"/>
       <div class="e-frame"></div>
       <div class="e-insignia"><span>Veritas Humanum</span><b>№ {pad(l.no)}</b></div>
       <div class="e-ribbon"><i></i>◆<i></i></div>

@@ -30,8 +30,8 @@ const groups=letters.map(l=>({l,id:'az-'+(l==='0–9'?'0':l.toLowerCase()),list:
 <div class="wrap body-music">
   <section id="albums" class="shelf">
     <h2>{pl?'Albumy':'Albums'}</h2>
-    <div>{discs.map(a=><a href={a.path[lang]}><img src={a.cover.replace('/vh/c-','/vh/shelf-')} loading="lazy" alt="" width="424" height="424"/>{a.title}</a>)}
-      <a href={quod[lang]}><img src="/vh/shelf-quod-manet.webp" loading="lazy" alt="" width="424" height="424"/>Quod Manet · 22.12.2026</a>
+    <div>{discs.map(a=><a href={a.path[lang]}><img src={a.cover.replace('/vh/c-','/vh/shelf-')} loading="lazy" alt="" width="320" height="320" decoding="async" fetchpriority="low"/>{a.title}</a>)}
+      <a href={quod[lang]}><img src="/vh/shelf-quod-manet.webp" loading="lazy" alt="" width="320" height="320" decoding="async" fetchpriority="low"/>Quod Manet · 22.12.2026</a>
     </div>
   </section>
   <section id="az">

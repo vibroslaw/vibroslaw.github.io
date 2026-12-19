@@ -71,5 +71,47 @@ class PilotTests(unittest.TestCase):
             self.assertRaisesRegex(blocked, "link was lost", site["contact_check"], url,page,expected)
 
 
+    def pair(self):
+        urls = ["/press-recognition/", "/press-recognition/pl/"]
+        return ({k: site["Document"](root / site["path"](k)) for k in urls},
+                [site["DOMAIN"] + k for k in urls])
+
+    def test_discovery(self):
+        pages, urls = self.pair()
+        site["discoverability"](pages, urls)
+
+    def test_missing_indexable(self):
+        pages, urls = self.pair()
+        self.assertRaises(blocked, site["discoverability"], pages, urls[:1])
+
+    def test_duplicate_snippets(self):
+        pages, urls = self.pair()
+        first, second = pages.values()
+        second.titles[0] = first.titles[0]
+        self.assertRaisesRegex(blocked, "reused title", site["discoverability"], pages, urls)
+
+    def test_translated_sharing_image(self):
+        pages, urls = self.pair()
+        first = next(iter(pages.values()))
+        first.meta["twitter:image"] = "https://invalid.example/"
+        self.assertRaisesRegex(blocked, "Sharing image", site["discoverability"], pages, urls)
+
+    def test_language_reciprocity(self):
+        pages, urls = self.pair()
+        second = list(pages.values())[1]
+        second.alt = [(k,urls[1] if k=="en" else u) for k,u in second.alt]
+        self.assertRaisesRegex(blocked, "return link", site["discoverability"], pages, urls)
+
+    def test_excluded_documents(self):
+        pages, urls = self.pair()
+        next(iter(pages.values())).meta["robots"]="noindex,follow"
+        self.assertRaisesRegex(blocked, "Excluded", site["discoverability"], pages, urls)
+
+    def test_missing_structured_data(self):
+        pages, urls = self.pair()
+        next(iter(pages.values())).jsonld=[]
+        self.assertRaisesRegex(blocked, "structured data", site["discoverability"], pages, urls)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -31,7 +31,8 @@ for(const root of document.querySelectorAll<HTMLElement>('[data-stream]')){
   const close=root.querySelector<HTMLButtonElement>('[data-stop-stream]')!;
   const slot=root.querySelector<HTMLElement>('.stream-slot')!;
   const hint=root.querySelector<HTMLElement>('.stream-hint')!;
-  hint.hidden=false;
+  const retry=root.querySelector<HTMLButtonElement>('[data-retry]')!;
+  const label=pl?'Problem z odtwarzaniem? Wczytaj ponownie lub otwórz nagranie w serwisie.':'Playback issue? Reload the player or open the recording on its site.';
   if(local&&root.querySelector('[data-service=youtube]'))hint.textContent=pl?'W pobranym podglądzie YouTube otwiera się w serwisie.':'In this downloaded preview YouTube opens on its own site.';
   for(const a of root.querySelectorAll<HTMLAnchorElement>('[data-service]')){
     const src=embed(a),yt=a.dataset.service==='youtube';
@@ -40,6 +41,7 @@ for(const root of document.querySelectorAll<HTMLElement>('[data-stream]')){
       continue;
     }
     a.setAttribute('aria-expanded','false');
+    a.setAttribute('aria-controls',stage.id);
     a.addEventListener('click',ev=>{
       if(ev.button!==0||ev.ctrlKey||ev.shiftKey||ev.metaKey||ev.altKey)return;
       ev.preventDefault();
@@ -53,6 +55,7 @@ for(const root of document.querySelectorAll<HTMLElement>('[data-stream]')){
       frame.referrerPolicy='strict-origin-when-cross-origin';
       frame.allow='encrypted-media; fullscreen; picture-in-picture; clipboard-write';
       frame.allowFullscreen=true;
+      frame.setAttribute('aria-label',frame.title);
       frame.src=src;
       if(!yt)frame.height=src.includes('/album/')?'352':'152';
       root.dataset.provider=a.dataset.service;
@@ -60,23 +63,48 @@ for(const root of document.querySelectorAll<HTMLElement>('[data-stream]')){
       a.setAttribute('aria-expanded','true');
       open.href=a.href;
       open.querySelector('span')!.textContent=(pl?'Otwórz w ':'Open in ')+name;
-      status.textContent=yt?(pl?'Naciśnij ▶ w odtwarzaczu YouTube.':'Press play in the YouTube player.'):
-        (pl?'Jeśli słyszysz tylko fragment, otwórz nagranie w Spotify.':'If you hear only a preview, open the recording in Spotify.');
-      const issue=()=>status.textContent=pl?'Problem z odtwarzaniem? Użyj odsyłacza nad odtwarzaczem.':'Playback issue? Use the link above the player.';
+      const help=yt?(pl?'Naciśnij ▶ w odtwarzaczu YouTube.':'Press play in the YouTube player.'):
+        (pl?'Słyszysz fragment? Otwórz nagranie w Spotify.':'Hearing a preview? Open the recording in Spotify.');
+      const idle=pl?'Trwa wczytywanie odtwarzacza…':'Loading the player…';
+      const offline=()=>{status.textContent=pl?'Brak połączenia. Po powrocie do sieci wczytaj odtwarzacz ponownie.':
+        'You are offline. Reconnect, then reload the player.'};
+      const online=()=>{status.textContent=label};
+      const issue=()=>{delete stage.dataset.loading;if(navigator.onLine)online();else offline()};
+      stage.dataset.loading='true';
+      status.textContent=idle;
       const timeout=window.setTimeout(issue,12000);
-      frame.onerror=issue;frame.onload=()=>clearTimeout(timeout);
+      frame.onerror=()=>{clearTimeout(timeout);issue()};
+      // A cross-origin load event is not a playback confirmation. Both exits stay visible.
+      frame.onload=()=>{
+        clearTimeout(timeout);
+        delete stage.dataset.loading;
+        if(!navigator.onLine)offline();
+        else if(status.textContent===idle)status.textContent=help;
+      };
+      window.addEventListener('offline',offline);window.addEventListener('online',online);
       slot.replaceChildren(frame);
+      if(!navigator.onLine)offline();
+      retry.onclick=()=>{
+        shut();
+        a.click();
+        retry.focus({preventScroll:true});
+      };
       closePlayer=(focus=false)=>{
         clearTimeout(timeout);
         frame.onload=null;frame.onerror=null;
+        window.removeEventListener('offline',offline);window.removeEventListener('online',online);
+        delete stage.dataset.loading;
+        retry.onclick=null;close.onclick=null;
         slot.replaceChildren();stage.hidden=true;hint.hidden=false;
+        status.textContent='';
         a.setAttribute('aria-expanded','false');
         delete root.dataset.provider;
         closePlayer=undefined;
-        if(focus)a.focus({preventScroll:true});
+        if(focus)a.focus();
       };
       close.onclick=()=>closePlayer?.(true);
-      if(stage.getBoundingClientRect().bottom>innerHeight-10)stage.scrollIntoView({block:'nearest'});
+      const box=stage.getBoundingClientRect();
+      if(box.bottom>innerHeight-10||box.top<0)stage.scrollIntoView({block:box.height>innerHeight?'start':'nearest'});
     });
   }
 }

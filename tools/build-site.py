@@ -80,6 +80,9 @@ class Document(HTMLParser):
     def __init__(self, file):
         super().__init__()
         self.tags = []
+        self.titles = []
+        self.jsonld = []
+        self.capture = None
         self.feed(file.read_text(encoding="utf-8"))
         self.close()
         self.ids = [a["id"] for _, a in self.tags if "id" in a]
@@ -94,6 +97,57 @@ class Document(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         self.tags.append((tag, dict(attrs)))
+        if tag == "title" or (tag == "script" and dict(attrs).get("type") == "application/ld+json"):
+            self.capture = self.titles if tag == "title" else self.jsonld
+            self.capture.append("")
+
+    def handle_data(self, data):
+        if self.capture is not None:
+            self.capture[-1] += data
+
+    def handle_endtag(self, tag):
+        if tag in ("title", "script"):
+            self.capture = None
+
+
+def discoverability(pages, sitemap):
+    """Index only reviewed self-canonical pages, with reciprocal language variants."""
+    titles, descriptions = set(), set()
+    listed = set(sitemap)
+    for url, doc in pages.items():
+        full = DOMAIN + url
+        excluded = "noindex" in doc.meta.get("robots", "").lower() or bool(doc.refresh)
+        if excluded:
+            require(full not in listed, "Excluded document in sitemap: " + url)
+            continue
+        require(full in listed and doc.canonical == [full], "Missing indexable document: " + url)
+        require(len(doc.titles) == 1 and doc.titles[0].strip() and doc.titles[0] not in titles, "Missing or reused title: " + url)
+        titles.add(doc.titles[0])
+        desc = doc.meta.get("description", "")
+        require(desc.strip() and desc not in descriptions, "Missing or reused description: " + url)
+        descriptions.add(desc)
+        require(sum(tag == "h1" for tag, _ in doc.tags) == 1, "Heading count: " + url)
+        for k in ("og:title", "og:image", "og:description", "og:locale", "twitter:title", "twitter:description", "twitter:card"):
+            require(bool(doc.meta.get(k)), "Missing " + k + " on " + url)
+        require(doc.meta.get("og:url") == full and doc.meta["og:title"] == doc.titles[0]
+                and doc.meta.get("twitter:image") == doc.meta["og:image"]
+                and doc.meta["og:image"].startswith(DOMAIN + "/"), "Sharing image or URL: " + url)
+        require(doc.lang in ("pl", "en") and doc.meta["og:locale"].startswith(doc.lang + "_"), "Incorrect locale: " + url)
+        require(bool(doc.jsonld), "Missing structured data: " + url)
+        for block in doc.jsonld:
+            info = json.loads(block)
+            require(isinstance(info, dict) and info.get("@context", "").startswith("https://schema.org")
+                    and (info.get("@type") or info.get("@graph")), "Invalid structured data: " + url)
+            require(info.get("url", full) == full, "Incorrect structured location: " + url)
+        pair = dict(doc.alt)
+        require(len(pair) == len(doc.alt) and set(pair) in ({"en", "pl", "x-default"}, {"en", "x-default"})
+                and pair["x-default"] == pair["en"] and pair.get(doc.lang) == full, "Incorrect alternate: " + url)
+        for lang in pair.keys() - {"x-default"}:
+            peer = pages.get(urlsplit(pair[lang]).path)
+            require(pair[lang] in listed and peer and peer.lang == lang and dict(peer.alt) == pair,
+                    "Alternate lacks a valid return link: " + url)
+    require(len(listed) == len(titles) == len(sitemap), "Non-unique sitemap entries")
+    print(f"Verified {len(listed)} page titles, descriptions, locale pairs, social images and structured data.")
 
 
 def contact_check(url, page, original):
@@ -198,6 +252,9 @@ def audit(root, rows, expected, source=ROOT):
             require(url in paths and "https://open.spotify.com/track/" + song["trackId"] in pages[url].links,
                     "Invalid recording target at " + url)
             doc = pages[url]
+            entity = json.loads(doc.jsonld[0])["mainEntity"]
+            require(entity["@type"] == "MusicRecording" and entity["url"] == DOMAIN + url
+                    and entity["name"] == song["title"], "Recording metadata mismatch: " + url)
             row = music_links.get(song["id"])
             approved = {"https://www.youtube.com/watch?v=" + row["id"]} if row else set()
             actual = {a for a in doc.links if "watch?v=" in a or "youtu.be/" in a}
@@ -225,6 +282,7 @@ def audit(root, rows, expected, source=ROOT):
     require(set(sitemap) == previous | {DOMAIN + u for u in new_pages}, "Incorrect sitemap delta")
     for item in sitemap:
         require(item.startswith(DOMAIN + "/") and pages[urlsplit(item).path].canonical == [item], "Non-canonical sitemap entry")
+    discoverability(pages, sitemap)
     print(f"Verified {len(rows)} existing + {len(new_pages)} new routes plus 404, {len(sitemap)} sitemap URLs, {checks} internal references, {len(expected)} files.")
 
 

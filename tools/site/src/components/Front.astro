@@ -52,7 +52,7 @@ const path=(k:keyof typeof routes)=>routes[k][lang][1];
   <div class="gallery">
    {gallery(lang).map(item=>
     <a class="panel" href={item.to} data-world={item.world}>
-      <img loading="lazy" src={'/vh/'+item.src+'.webp'} alt=""/>
+      <img loading="lazy" decoding="async" fetchpriority="low" src={'/vh/tile-'+item.src+'.webp'} alt=""/>
       <div class="panel-top"><span class="overline">{item.tag}</span><Icon name="arrow"/></div>
       <div><h3>{item.title}</h3><p>{item.text}</p></div>
     </a>)}
@@ -61,7 +61,7 @@ const path=(k:keyof typeof routes)=>routes[k][lang][1];
 <section id="manifesto" class="essay wrap">
   <div><p class="overline engraved">{pl?'Od autora':'From the artist'}</p>
     <h2>Piotr Lichwała</h2>
-    <img src="/vh/signature.webp" width="560" alt="" loading="lazy"/>
+    <img src="/vh/signature.webp" width="560" height="158" alt="" loading="lazy" decoding="async" fetchpriority="low"/>
   </div>
   <div>
     <p class="pull">{pl?'Za numerem 4859 stał człowiek. Nazywał się Witold Pilecki.':'Behind the number 4859 was a person. His name was Witold Pilecki.'}</p>

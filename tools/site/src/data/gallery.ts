@@ -44,7 +44,7 @@ export const newRelease='https://distrokid.com/hyperfollow/vibrosaw/quod-manet';
 export const film='https://youtu.be/xmJfA3YDbCg';
 export const spotify='https://open.spotify.com/artist/0df87MMIM1VOy2dR1DM2oF';
 export const press=[
-  ['Polish Club Ashfield','https://polishclub.au/rap-ort/'],
+  ['Polish Club Ashfield','https://www.eventbrite.com.au/e/rap-ort-prawa-sumienia-audiovisual-historical-screening-tickets-1988604072312'],
   ['Clare Mulley','https://claremulley.com/2026/03/22/zo-inspires-an-animated-short/'],
   ['BroadwayWorld','https://www.broadwayworld.com/sarasota/article/Photos-Michael-Raver-Stars-in-REMEMBER-THIS-THE-LESSON-OF-JAN-KARSKI-at-Sarasota-Jewish-Theatre-20260205']
 ];

@@ -7,13 +7,14 @@ import '../styles/site.css';
 
 interface Props {
   lang: Lang; page: 'contact' | 'missing' | 'music' | 'home' | 'institutions' | 'event'; title: string;
-  description?: string; short?: string; pair?: Record<Lang,string>; cover?: string; entity?: Record<string,unknown>; world?: string;
+  description?: string; short?: string; pair?: Record<Lang,string>; cover?: string; entity?: Record<string,unknown>; world?: string; breadcrumb?:Record<string,unknown>; studio?:boolean;
 }
-const {lang, page, title, description, short, pair, cover, entity, world='veritas'} = Astro.props;
+const {lang, page, title, description, short, pair, cover, entity, breadcrumb, world='veritas'} = Astro.props;
 const abs = (path: string) => new URL(path, Astro.site).href;
 const paths = pair ?? {pl:routes.contact.pl[1],en:routes.contact.en[1]};
 const canonical = abs(paths[lang]);
 const image = abs(cover ?? '/public/assets/og/contact-og.jpg');
+const altArt = cover?.startsWith('/vh/c-')?(lang==='pl'?'Okładka wydania · ':'Release artwork · ')+title:title;
 const locale = lang === 'pl' ? 'pl_PL' : 'en_GB';
 ---
 <!doctype html>
@@ -25,6 +26,12 @@ const locale = lang === 'pl' ? 'pl_PL' : 'en_GB';
   {page==='event'&&<><meta name="robots" content="noindex,follow"/><meta name="referrer" content="no-referrer"/></>}
   <title>{title}</title>
   <link rel="icon" href="/vh/crest.webp" type="image/webp"/>
+  {Astro.props.studio&&<>
+    <link rel="preload" as="image" media="(max-width: 600px)" href="/vh/studio-s.webp" fetchpriority="high"/>
+    <link rel="preload" as="image" media="(width > 600px)" href="/vh/studio.webp" fetchpriority="high"/>
+  </>}
+  <link rel="preload" media="(min-width: 900px)" href="/vh/ibm-plex-sans-latin.woff2"  as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="preload" media="(min-width: 900px)" href="/vh/eb-garamond-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
   <link rel="stylesheet" href="/vh/print.css" media="print"/>
   {page === 'missing' ? <meta name="robots" content="noindex,follow"/> : <>
     <meta name="description" content={description}/>
@@ -39,11 +46,15 @@ const locale = lang === 'pl' ? 'pl_PL' : 'en_GB';
     <meta property="og:locale:alternate" content={lang === 'pl' ? 'en_GB' : 'pl_PL'}/>
     <meta property="og:description" content={short ?? description}/>
     <meta property="og:image" content={image}/>
-    <meta name="twitter:card" content={cover?.startsWith("/vh/c-")?"summary":"summary_large_image"}/>
+    <meta property="og:image:alt" content={altArt}/>
+    <meta name="twitter:title" content={title}/>
+    <meta name="twitter:description" content={short ?? description}/>
+    <meta name="twitter:image:alt" content={altArt}/>
+    <meta name="twitter:card"  content={cover?.startsWith("/vh/c-")?"summary":"summary_large_image"}/>
     <meta name="twitter:image" content={image}/>
     <script type="application/ld+json" is:inline set:html={JSON.stringify({
       '@context': 'https://schema.org', '@type': page !== 'contact' ? 'WebPage' : 'ContactPage',
-      url: canonical, name: title, inLanguage: lang, description,
+      '@id': canonical+'#page', url:canonical, name:title, inLanguage:lang, description, image, breadcrumb,
       isPartOf: { '@type': 'WebSite', url: abs('/'), name: 'Veritas Humanum' },
       ...(page!=='contact' ? {mainEntity:entity} : {
         about: { '@type': 'Person', name: 'Piotr Lichwała', alternateName: 'VIBROSŁAW', url: abs(routes.author[lang][1]) }

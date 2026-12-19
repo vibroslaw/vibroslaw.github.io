@@ -60,7 +60,7 @@
 .panel p{margin-top:.65rem;color:#ded7cc;line-height:1.42}
 .panel:hover{border-color:var(--accent)}
 .essay,.browse,.enquiry,.venue{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,5vw,5rem);border-top:1px solid var(--line)}
-.essay img{margin:1.9rem 0;width:60%;max-width:16rem}
+.essay img{height:auto;margin:1.9rem 0;width:60%;max-width:16rem}
 .essay p:not(.overline),.format div>p:not(.overline),.venue p,.enquiry p:not(.overline){max-width:41em;line-height:1.75;color:#d2cbc2;font-size:clamp(1rem,1.22vw,1.15rem)}
 .essay p+p,.venue p,.enquiry h2+p{margin-top:1.25rem}
 .essay .pull:not(.overline){font:400 clamp(1.7rem,2.4vw,2.5rem)/1.18 var(--display);color:var(--ivory);text-wrap:balance}
@@ -151,7 +151,7 @@
   .top-line{padding-top:1.15rem}
   .essay,.browse,.venue,.enquiry,.format{grid-template-columns:minmax(0,1fr);gap:1.5rem}
   .format{gap:.9rem}
-  .essay img{margin-bottom:0;width:min(100%,9.5rem)}
+  .essay img{height:auto;margin-bottom:0;width:min(100%,9.5rem)}
   .spotlight{grid-template-columns:minmax(0,1fr);gap:1.6rem;padding:1.6rem 0}
   .jacket{grid-area:auto;width:min(55vw,15rem)}
   .spotlight :is(h1,h2),.auditorium h1{font-size:clamp(2.8rem,11.3vw,4.5rem)}
