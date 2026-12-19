@@ -24,6 +24,7 @@ export function instant(
     pane.style.maxHeight=Math.max(145,up?above:below)+'px';
   }
   async function suggest(){
+    delete pane.dataset.total;
     const q=fold(field.value);
     if(!q)return hide();
     const requested=++revision;
@@ -33,6 +34,7 @@ export function instant(
     if(revision!==requested||document.activeElement!==field)return;
     const {entries,verses,failed}=data();
     const hits=match(entries,q,lang,verses);
+    if(!failed)pane.dataset.total=String(hits.length);
     items.replaceChildren();
     notice.textContent=failed?(pl?'Indeks niedostępny.':'Index unavailable.'):
       !hits.length?(pl?'Brak wyników. Spróbuj krótszego tytułu.':'No results. Try a shorter title.'):
@@ -40,6 +42,7 @@ export function instant(
     expand.hidden=hits.length<=4;
     for(const {entry,anchor} of hits.slice(0,4)){
       const a=document.createElement('a'),meta=document.createElement('small');
+      a.dataset.resultKind=entry.kind;
       a.setAttribute('href',entry.path[lang]+(anchor?'#'+anchor:''));
       a.textContent=entry.title[lang];
       meta.textContent=entry.info[lang]+(entry.explicit?' · Explicit':'');

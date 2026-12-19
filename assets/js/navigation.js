@@ -343,6 +343,8 @@
     ["/press-kit/rap-ort/", "/press-kit/rap-ort/pl/"],
     ["/press-kit/rap-ort/pl/", "/press-kit/rap-ort/"],
     ["/rap-ort/conscience-report/", "/rap-ort/pl/"],
+    ["/rap-ort/prawda-sumienia/exclusive/pl/", "/rap-ort/prawda-sumienia/exclusive/"],
+    ["/rap-ort/prawda-sumienia/exclusive/", "/rap-ort/prawda-sumienia/exclusive/pl/"],
     ["/rap-ort/uczestnictwo/", "/rap-ort/participation/"],
     ["/rap-ort/participation/", "/rap-ort/uczestnictwo/"],
     ["/rap-ort/raport-swiadka/generator/", "/rap-ort/witness-report/generator/"],
@@ -410,8 +412,9 @@
 
   // Preserve public document context only. Never propagate entry codes or form values.
   const participationPage = ["/rap-ort/uczestnictwo/", "/rap-ort/participation/"].includes(currentPath);
-  const eventPage = participationPage || ["/rap-ort/raport-swiadka/generator/", "/rap-ort/witness-report/generator/"].includes(currentPath);
-  const eventId = new URLSearchParams(window.location.search).get("event");
+  const eventPage = participationPage || ["/rap-ort/prawda-sumienia/exclusive/", "/rap-ort/prawda-sumienia/exclusive/pl/", "/rap-ort/raport-swiadka/generator/", "/rap-ort/witness-report/generator/"].includes(currentPath);
+  const eventIds = new URLSearchParams(window.location.search).getAll("event");
+  const eventId = eventIds.length === 1 ? eventIds[0] : null;
   const eventQuery = eventPage && ["oswiecim20260525", "syd2026"].includes(eventId) ? "?event=" + eventId : "";
   const section = participationPage && ["#generator", "#memory-pack", "#archive-gallery"].includes(window.location.hash) ? window.location.hash : "";
   const languageTarget = (languagePairs.get(currentPath) || (isPolish ? "/" : "/pl/")) + eventQuery + section;

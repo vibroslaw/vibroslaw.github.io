@@ -1,3 +1,4 @@
+import { initMeasurement } from './measurement';
 import { initSearch } from './search';
 import { initScene } from './scene';
 
@@ -53,3 +54,4 @@ function initCopy() {
 initCopy();
 initScene();
 initSearch();
+initMeasurement();

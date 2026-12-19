@@ -6,7 +6,7 @@ import '../styles/theme.css';
 import '../styles/site.css';
 
 interface Props {
-  lang: Lang; page: 'contact' | 'missing' | 'music' | 'home' | 'institutions'; title: string;
+  lang: Lang; page: 'contact' | 'missing' | 'music' | 'home' | 'institutions' | 'event'; title: string;
   description?: string; short?: string; pair?: Record<Lang,string>; cover?: string; entity?: Record<string,unknown>; world?: string;
 }
 const {lang, page, title, description, short, pair, cover, entity, world='veritas'} = Astro.props;
@@ -22,6 +22,7 @@ const locale = lang === 'pl' ? 'pl_PL' : 'en_GB';
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
   <meta name="theme-color" content="#100f0c"/>
+  {page==='event'&&<><meta name="robots" content="noindex,follow"/><meta name="referrer" content="no-referrer"/></>}
   <title>{title}</title>
   <link rel="icon" href="/vh/crest.webp" type="image/webp"/>
   <link rel="stylesheet" href="/vh/print.css" media="print"/>

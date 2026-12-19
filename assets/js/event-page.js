@@ -14,7 +14,7 @@
     unlocked: 'Dostęp uczestnika został odblokowany.',
     locked: 'Wpisz kod wydarzenia albo użyj linku QR z wydarzenia.',
     invalid: 'Kod nie pasuje do tego wydarzenia.',
-    copied: 'Link został skopiowany. Możesz otworzyć go na laptopie lub przesłać dalej.',
+    copied: 'Skopiowano adres portalu bez kodu dostępu.',
     shareTitle: 'Portal uczestnika Rap-Ort',
     shareText: 'Link do portalu uczestnika Rap-Ort: Prawda Sumienia.',
     shareFallback: 'Udostępnianie nie jest dostępne w tej przeglądarce. Link został skopiowany.'
@@ -22,7 +22,7 @@
     unlocked: 'Participant access has been unlocked.',
     locked: 'Enter the event code or use the QR link from the event.',
     invalid: 'The code does not match this event.',
-    copied: 'The link has been copied. You can open it on a laptop or send it on.',
+    copied: 'Copied the portal address without the access code.',
     shareTitle: 'Rap-Ort participant portal',
     shareText: 'Link to the Rap-Ort: Prawda Sumienia participant portal.',
     shareFallback: 'Sharing is not available in this browser. The link has been copied.'
@@ -40,12 +40,14 @@
   }
 
   function unlock() {
-    localStorage.setItem(storedKey, 'true');
+    try { localStorage.setItem(storedKey, 'true'); } catch { /* Session only. */ }
     setState(true);
   }
 
   const paramAccess = params.get('access') || params.get('code') || '';
-  if (!expected || paramAccess === expected || localStorage.getItem(storedKey) === 'true') unlock();
+  let remembered = false;
+  try { remembered = localStorage.getItem(storedKey) === 'true'; } catch { /* Storage disabled. */ }
+  if (!expected || paramAccess === expected || remembered) unlock();
   else setState(false);
 
   form?.addEventListener('submit', (event) => {
@@ -56,8 +58,7 @@
   });
 
   async function copyLink() {
-    const url = new URL(window.location.href);
-    if (expected) url.searchParams.set('access', expected);
+    const url = new URL(window.location.pathname, window.location.origin);
     try {
       await navigator.clipboard.writeText(url.toString());
       if (status) status.textContent = copy.copied;
@@ -68,8 +69,7 @@
 
   root.querySelectorAll('[data-copy-event-link]').forEach((button) => button.addEventListener('click', copyLink));
   root.querySelectorAll('[data-share-event-link]').forEach((button) => button.addEventListener('click', async () => {
-    const url = new URL(window.location.href);
-    if (expected) url.searchParams.set('access', expected);
+    const url = new URL(window.location.pathname, window.location.origin);
     if (navigator.share) {
       try {
         await navigator.share({ title: copy.shareTitle, text: copy.shareText, url: url.toString() });
@@ -79,13 +79,4 @@
     await copyLink();
     if (status) status.textContent = copy.shareFallback;
   }));
-
-  root.querySelectorAll('[data-event-link]').forEach((link) => {
-    if (!expected) return;
-    const href = link.getAttribute('href');
-    if (!href || href.startsWith('http') || href.startsWith('mailto:')) return;
-    const url = new URL(href, window.location.origin);
-    url.searchParams.set('access', expected);
-    link.setAttribute('href', `${url.pathname}${url.search}${url.hash}`);
-  });
 })();

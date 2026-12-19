@@ -1,4 +1,4 @@
-# Veritas Humanum · home, music, institutions and contact
+# Veritas Humanum · events, participant documents and measurement trial
 
 This project builds a separate static candidate. It never updates Pages, DNS, the existing contact HTML or the live domain. The old release process in `tools/RELEASE.md` remains the fallback. The reviewed stage 3 catalogue supplies public listening metadata only.
 
@@ -10,9 +10,9 @@ Use an unmodified checkout, Python 3.10+, Node 24 and npm 11. The reference buil
 python3 -B tools/test-release.py
 python3 -B tools/catalog/test.py
 python3 -B tools/test-site.py
-python3 -B tools/build-site.py --out ../veritas-6 --browser /absolute/path/to/chromium
-python3 -B tools/build-site.py --verify ../veritas-6
-python3 -m http.server 8000 --bind 127.0.0.1 --directory ../veritas-6
+python3 -B tools/build-site.py --out ../veritas-7 --browser /absolute/path/to/chromium
+python3 -B tools/build-site.py --verify ../veritas-7
+python3 -m http.server 8000 --bind 127.0.0.1 --directory ../veritas-7
 ```
 
 Start at /pl/ or /. Explore /music/pl/, /music/, /for-institutions/pl/ and /for-institutions/. Open /szukaj/, /search/, /utwory/polsko-trwaj/, /tracks/polsko-trwaj/, /contact/pl/ and /contact/. A local static server can serve /404.html directly. The browser suite also simulates a nested missing address with an HTTP 404 response. A generic Python server uses its built-in response at arbitrary missing addresses. Check the real server after a separately approved deployment.
@@ -22,7 +22,7 @@ Omit the browser argument for a build without interactive tests. Use the full co
 ## Control points
 
 - `tools/release-files.tsv` pins every input. All files in this directory are source only. The old builder restores the reviewed fallback into a temporary directory.
-- `migration/legacy-routes.json` maps original routes to a renderer, document language, retained IDs, redirects and event parameters. Existing dependencies and unmodified destinations are retained byte for byte. Eight routes are rendered from Astro. The six home, music and institution entry points retain their old links and the two contact pages retain their metadata. The sitemap preserves prior entries and includes every new canonical music route.
+- `migration/legacy-routes.json` maps original routes to a renderer, document language, retained IDs, redirects and event parameters. Existing dependencies and unmodified destinations are retained byte for byte. Twelve routes are rendered from Astro. The six home, music and institution entry points retain their old links and the two contact pages retain their metadata. Four participant routes render a bilingual pair of document tools. The sitemap preserves prior entries and includes every new canonical music route.
 - `assets.mjs` consumes the named local photographs, icon and signature and generates sized WebP files, locally served Latin and Latin Extended fonts with licenses, separate stylesheets and a public search index. The full contact picture is requested on larger screens only after explicit Cinematic selection. Search results point to the bilingual recording pages. Their listening links open individual recordings on Spotify. No editorial data is imported.
 - `src/styles/theme.css` has shared spacing, typography and accent rules. Use .world-surface with a reviewed data-world key. Some presets are reserved for future releases. Only existing public routes appear in the menus.
 - A plain visit writes no preferences. After interaction, siteCinematicMode and siteReducedMotion share existing browser settings with legacy pages. The system motion preference wins. No tracker or external media player is included here.
@@ -51,3 +51,28 @@ The browser suite covers simulated layouts, keyboard, touch, search, navigation,
 - Quod Manet is an additional release page and search entry only. Its cover and announced date come from https://distrokid.com/hyperfollow/vibrosaw/quod-manet (checked 2026-12-18). Keep /quod-manet/ and /quod-manet/pl/ when reviewed recordings are added. At that point replace the manual entry and the two route wrappers with a single catalogue mapping, change the counts, and retest both languages. No automatic release or track import is scheduled.
 - The institutional offer has four formats, links to records of presentations and a local enquiry draft. Draft fields are never sent to a backend or saved by the site. Opening the mail app is separate from sending. Print uses the public brief and omits draft fields. Timing for the classroom example is a proposal. Confirm language, licensing, dates and availability for each event.
 - Fallback and production remain separate. This branch adds no publication workflow. Always test the exact merged output, including static copies of the old routes. A plain checkout serves the fallback until a reviewed build is deployed.
+
+## Stage 7 verification and release notes
+
+Use the generated directory as a unit. Publishing plain repository contents would bypass the replacement pages. No deploy, redirects at the HTTP server, subscription or data collection are enabled here.
+
+### Event links
+
+- Keep all 17 HTML aliases, including their meta refresh and fallback links. Test the same URLs with JavaScript disabled. The Sydney Witness Report and Record aliases have different destinations.
+- Keep /events/sydney-2026/ as the archive and /events/sydney-2026/after/ as the QR landing page. The QR sheet and projection screen share assets/sydney-qr.svg. It encodes https://piotrlichwala.com/events/sydney-2026/after/ with a four-module border. The original Oświęcim QR encodes https://piotrlichwala.com/rap-ort/oswiecim/raport-swiadka/. Keep this special edition separate from the common creator.
+- For each of /rap-ort/uczestnictwo/, /rap-ort/participation/, /rap-ort/raport-swiadka/generator/ and /rap-ort/witness-report/generator/, check both ?event=oswiecim20260525 and ?event=syd2026. Language changes preserve the event and common fragment. No code, unknown codes and duplicate parameters require an explicit choice. Changing the event clears the form. Enter synthetic values only.
+- Download each PDF and JPG, print one sheet at actual size with browser headers off. Verify Oświęcim on 25 May 2026 and Polish Club Ashfield on 21 June 2026. Compare an unsigned report JPG before and after changing the signature and serial number. The pixels must be identical. Free text and custom venues remain visible. Review them before sharing. These commemorative exports are raster images inside a PDF or JPG, with a local reference number only.
+- Neither archive currently has public entries. The builder stops if a manifest diverges from the empty state. Review publication permission, the rendered image, file metadata, accessible alternative and translation before adding a curated entry and updating that assertion. The legacy ZIPs contain readme files only and are absent from download actions. The legacy participant code is a navigation aid. A static site cannot protect confidential files with a client-side code. Never commit private files or secrets.
+- For the physical check, scan the paper and both projection screens using a real Android handset and iPhone. Check readability from the back of a room, two-page spill, blocked storage, reopen and back, screen-reader prompts, and locally saved PDFs on both devices.
+
+### Measurement
+
+The dormant adapter is in src/scripts/measurement.ts. The browser suite sets a flag only on its loopback test instance, intercepts POST requests and rejects external traffic. Production is disabled. Neither URL parameters nor stored settings can turn it on. No dashboard keys, public counters, automatic link interception by third parties or hosted scripts are used.
+
+The exact scope is the home, album hub, offer and three historical album pages in each language. The trial requires explicit permission per page at the footer and honours withdrawal, DNT and GPC. It measures the current page once after permission. The allowed event properties are pageview language, search_submit count band, search_select result type, outbound_listen service, mode_change mode and enquiry_start category. No lyrics event is active. An outbound click does not prove playback. Opening contact does not prove a message was sent. No page or interaction events are permitted on track, person, lesson, quiz, document, preview or participant routes. Real requests would expose transport information such as IP and browser headers to the collector.
+
+Before production, the owner should review service costs, the private account and dashboard permissions, retention, data locations and processors, applicable notices and consent requirements including children, and how to withdraw consent. Finalise the notice and reporting scope. Use a separately approved test property and network inspection before changing the live switch. Check the Events API schema at https://plausible.io/docs/events-api and ensure the domain and allowed origins are correct. Confirm the test appears in the private dashboard, check referrer suppression and disallowed paths, remove the test traffic and verify that the dashboard is not shared. Leave collection off until these checks pass.
+
+### Reversal
+
+Retain the complete previous verified output and its corresponding source commit before any upload. Validate that output using the previous revision's tools/build-site.py --verify in a separate checkout. After an authorised switch, test both home URLs, a track, the sitemap, both QR destinations, one generator per event, search, contact and a nested 404. If a critical check fails, switch back to the intact previous output and repeat these checks. Avoid overlaying files from two builds. If the owner later enables analytics, disable it and verify zero collector requests when rolling back.

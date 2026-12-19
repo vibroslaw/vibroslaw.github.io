@@ -34,6 +34,8 @@ export function initSearch(){
     results.scrollTop=0;
     const q=fold(input.value);
     const hits=match([...(rows??[]),...pages],q,lang,verses);
+    if(q&&!failed&&!pending&&rows)songs.dataset.total=String(hits.length);
+    else delete songs.dataset.total;
     block.hidden=!!q;
     songs.hidden=!hits.length;
     more.hidden=hits.length<=7||expanded;
@@ -44,6 +46,7 @@ export function initSearch(){
       !q?'':hits.length?hint+' · '+hits.length:dialog.dataset.empty!,120);
     for(const {entry:r,anchor} of hits.slice(0,expanded?hits.length:7)){
       const a=document.createElement('a');
+      a.dataset.resultKind=r.kind;
       a.setAttribute('href',r.path[lang]+(anchor?'#'+anchor:''));
       const cover=document.createElement('i');
       if(r.cover){

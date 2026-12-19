@@ -55,6 +55,9 @@ for(const id of new Set([...rows.map(s=>s.releaseId),'rel-quod-manet'])){
   const file='covers/'+key+'.webp';
   await copyFile(file,out+'c-'+key+'.webp');
   await image('t-'+key,file,104,81,14000);
+  if(['sztab','sztab-ii','rap-ort-prawda-sumienia','niepodlegla','quod-manet','unbroken'].includes(key)){
+    await image('shelf-'+key,file,424,83,85000);
+  }
 }
 await image('studio',asset('heroes/music-hero.webp'),1400,77,235000);
 
@@ -68,3 +71,13 @@ await scenic('portraits','sztab');
 await scenic('reading','between-the-lines');
 for(const name of ['memory','identity','resistance','personal-cinematic'])
   await image(name,asset('music/playlists/'+name+'-window.webp'),860,80,180000);
+
+// Print backgrounds load only once a participant selects an event.
+for(const [key,file] of Object.entries({
+ cinema:'participation-record-bg-01-archival-cinema-a4',
+ museum:'participation-record-bg-02-museum-line-a4',
+ ceremonial:'participation-record-bg-03-ceremonial-frame-a4',
+ paper:'witness-report-bg-01-archival-paper-a4'
+})){
+ await image('paper-'+key,asset('reports/'+file+'.jpg'),key==='paper'?1400:1900,key==='ceremonial'?77:83,220000);
+}

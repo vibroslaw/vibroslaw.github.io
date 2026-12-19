@@ -362,8 +362,8 @@
       shareText: "Anonymous Witness Report generated locally after the Rap-Ort screening. The attached copy contains no name or signature.",
       publicHeading: "Your trace after the screening",
       publicLead: "The design and event details have already been approved. Add only the personal information you choose; generation happens locally on this device.",
-      publicNote: "No name, report text or generated document is sent to a server. Anonymous sharing creates a clean copy without a name or signature.",
-      publicPrivacy: "Generated locally. Anonymous copies contain no name or signature.",
+      publicNote: "No name, report text or generated document is sent to a server. Check your own text for identifying details before sharing.",
+      publicPrivacy: "Generated locally. Unsigned copies omit the signature field. Your text remains unchanged.",
       privacyTitle: "Nothing leaves this device",
       certificateFormTitle: "Create Certificate",
       certificateFormCopy: "Enter the name that should appear on the approved certificate.",
@@ -428,8 +428,8 @@
       shareText: "Anonimowy Raport Świadka utworzony lokalnie po projekcji Rap-Ort. Załączona kopia nie zawiera imienia ani podpisu.",
       publicHeading: "Twój ślad po projekcji",
       publicLead: "Projekt i dane wydarzenia zostały zatwierdzone. Dodaj tylko wybrane dane osobiste; dokument powstaje lokalnie na tym urządzeniu.",
-      publicNote: "Imię, treść raportu i wygenerowany dokument nie są wysyłane na serwer. Udostępnianie anonimowe tworzy czystą kopię bez imienia i podpisu.",
-      publicPrivacy: "Dokument powstaje lokalnie. Anonimowe kopie nie zawierają imienia ani podpisu.",
+      publicNote: "Imię, treść raportu i wygenerowany dokument nie są wysyłane na serwer. Przed udostępnieniem sprawdź, czy treść nie ujawnia danych.",
+      publicPrivacy: "Dokument powstaje lokalnie. Kopia bez podpisu pomija pole z imieniem. Treść pozostaje bez zmian.",
       privacyTitle: "Nic nie opuszcza tego urządzenia",
       certificateFormTitle: "Utwórz Certyfikat",
       certificateFormCopy: "Wpisz imię i nazwisko, które ma znaleźć się na zatwierdzonym certyfikacie.",
@@ -1728,6 +1728,7 @@
       next.data.text = printableInput(next.data.text);
       next.data.name = printableInput(next.data.name);
       next.data.anonymous = Boolean(next.data.anonymous);
+      if (next.data.anonymous) next.data.name = "";
     }
     const issues = exportGuardIssues(next);
     if (issues.length) throw new Error(issues[0]);
@@ -2902,7 +2903,7 @@
       ctx.textAlign = "center";
       ctx.fillStyle = "rgba(46,35,24,.7)";
       ctx.font = `${Math.round(width * .011)}px DocTypewriter, monospace`;
-      drawTypewriterInk(ctx, anonymous ? "ANONYMOUS COPY - NO PERSONAL DATA" : C().reportCode.toUpperCase(), width / 2, height * .958);
+      drawTypewriterInk(ctx, anonymous ? "UNSIGNED COPY" : C().reportCode.toUpperCase(), width / 2, height * .958);
       return canvas;
     }
 
@@ -3014,7 +3015,7 @@
     ctx.textAlign = "center";
     ctx.fillStyle = "rgba(46,35,24,.7)";
     ctx.font = `${Math.round(width * .011)}px DocTypewriter, monospace`;
-    drawTypewriterInk(ctx, anonymous ? "ANONYMOUS COPY - NO PERSONAL DATA" : C().reportCode.toUpperCase(), width / 2, height * .958);
+    drawTypewriterInk(ctx, anonymous ? "UNSIGNED COPY" : C().reportCode.toUpperCase(), width / 2, height * .958);
     return canvas;
   }
 
@@ -3353,7 +3354,7 @@
        page.drawText(witnessLabel, { x: pdfTextX(signatureRect, signatureFragment, typewriter, witnessLabel, 6.8), y: witnessY - 34, size: 6.8, font: typewriter, color: palette.ink });
        }
        if (fragmentVisible("report", "stamp")) pdfSeal25D(page, stamp, stampRect.x, stampRect.y, stampRect.width, stampRect.height, .74, rgb(.24, .16, .08));
-       pdfCentered(page, data.anonymous ? "ANONYMOUS COPY - NO PERSONAL DATA" : C().reportCode.toUpperCase(), typewriter, 7.2, 47, palette.brown);
+       pdfCentered(page, data.anonymous ? "UNSIGNED COPY" : C().reportCode.toUpperCase(), typewriter, 7.2, 47, palette.brown);
     }
 
     pdf.setTitle(type === "certificate" ? C().certificateTitle : C().reportTitle);
@@ -3537,6 +3538,12 @@
       $('[name="reportText"]')?.focus();
       return;
     }
+    if (["report-share", "report-anonymous-pdf"].includes(action) && reportName &&
+        reportText.toLowerCase().replace(/\s+/g, " ").includes(reportName.toLowerCase().replace(/\s+/g, " "))) {
+      setStatus(config.language === "pl" ? "Usuń podpis z treści raportu." : "Remove the signature from the report text.");
+      $('[name="reportText"]')?.focus();
+      return;
+    }
     if (action.startsWith("report") && reportOverflow) {
       setStatus(C().reportOverflow);
       $('[name="reportText"]')?.focus();
@@ -3560,7 +3567,7 @@
         payload = {
           action,
           type: "report",
-          data: { text: reportText, name: action === "report-share" ? "" : reportName, anonymous, documentNumber },
+          data: { text: reportText, name: anonymous ? "" : reportName, anonymous, documentNumber },
           base: safeFileName(`${documentNumber}-${C().reportTitle}-${anonymous ? "anonymous" : reportName || "witness"}`),
         };
       }
@@ -3602,25 +3609,6 @@
     document.addEventListener("fullscreenchange", () => {
       $$('[data-proof-fullscreen]').forEach((button) => { button.textContent = document.fullscreenElement ? C().closeProof : C().fullProof; });
     });
-  }
-
-  function restorePublicDraft() {
-    const issue = new URLSearchParams(location.search).get("issue") || "default";
-    const key = `vhDocumentDraft:${issue.slice(0, 64)}`;
-    try {
-      const draft = JSON.parse(sessionStorage.getItem(key) || "{}");
-      ["certificateName", "reportText", "reportName"].forEach((name) => {
-        const field = $(`[name="${name}"]`);
-        if (field && typeof draft[name] === "string") field.value = draft[name];
-      });
-    } catch {
-      sessionStorage.removeItem(key);
-    }
-    return () => {
-      const draft = {};
-      ["certificateName", "reportText", "reportName"].forEach((name) => { draft[name] = $(`[name="${name}"]`)?.value || ""; });
-      sessionStorage.setItem(key, JSON.stringify(draft));
-    };
   }
 
   $$('[data-document-tab]').forEach((button) => button.addEventListener("click", () => switchType(button.dataset.documentTab)));
@@ -3679,9 +3667,14 @@
     });
   } else {
     applyPublicLanguage();
-    const saveDraft = restorePublicDraft();
+    const personal = $$('[name="certificateName"], [name="reportText"], [name="reportName"]');
+    personal.forEach(field => { field.autocomplete = "off"; });
+    window.addEventListener("pagehide", () => {
+      personal.forEach(field => { field.value = ""; });
+      closeExportProof();
+      updatePreview();
+    });
     $$('[name="certificateName"], [name="reportText"], [name="reportName"]').forEach((field) => field.addEventListener("input", () => {
-      saveDraft();
       updatePreview();
     }));
     $$('[data-export]').forEach((button) => button.addEventListener("click", () => handleExport(button.dataset.export)));

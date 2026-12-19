@@ -2,7 +2,7 @@
 import {routes, worlds, primary, labels, languages, type Lang} from '../data/site';
 import Brand from './Brand.astro';
 import Icon from './Icon.astro';
-interface Props { lang: Lang; page: 'contact' | 'missing' | 'music' | 'home' | 'institutions'; pair?: Record<Lang,string> }
+interface Props { lang: Lang; page: 'contact' | 'missing' | 'music' | 'home' | 'institutions' | 'event'; pair?: Record<Lang,string> }
 const catalog=Astro.props.lang==='pl'?'/szukaj/':'/search/';
 const { lang, page, pair } = Astro.props;
 const t = labels[lang];

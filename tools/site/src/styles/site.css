@@ -274,3 +274,10 @@ dialog::backdrop{background:#080705e6}
  #songs a span{font-size:.8rem}
  .status-bar{gap:.4rem;flex-wrap:wrap}
 }
+
+.usage{border-top:1px solid #655341;padding-block:1rem;color:#e4daca;line-height:1.6}
+.usage summary{width:fit-content;cursor:pointer;padding:.5rem 0}
+.usage p{max-width:74ch}
+.usage button{padding:.75rem 1.25rem;min-height:44px;font:inherit;background:transparent;color:inherit;border:1px solid #9d8562;margin:.5rem .6rem .5rem 0;cursor:pointer}
+.usage button:disabled{opacity:.7;cursor:default}
+@media print{.usage{display:none}}

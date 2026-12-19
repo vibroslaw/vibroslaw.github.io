@@ -24,6 +24,8 @@ Blocked, digest = GATE["Blocked"], GATE["digest"]
 DOMAIN = "https://piotrlichwala.com"
 LANDINGS = {base + suffix: lang for base in ("/", "/music/", "/for-institutions/")
             for lang, suffix in (("en", ""), ("pl", "pl/"))}
+DOCUMENTS = {"/rap-ort/uczestnictwo/", "/rap-ort/participation/",
+             "/rap-ort/raport-swiadka/generator/", "/rap-ort/witness-report/generator/"}
 CONTACTS = {"/contact/": "en", "/contact/pl/": "pl"}
 
 
@@ -49,7 +51,7 @@ def ownership(rows, old):
         owners[url] = row["renderer"]
     pages = {route(name) for name in old if name.endswith(".html")}
     require(set(owners) == pages, "Route inventory mismatch")
-    require({k for k, v in owners.items() if v == "astro"} == set(CONTACTS) | set(LANDINGS), "Unexpected migration")
+    require({k for k, v in owners.items() if v == "astro"} == set(CONTACTS) | set(LANDINGS) | DOCUMENTS, "Unexpected migration")
     return {path(k) for k, v in owners.items() if v == "astro"}
 
 
@@ -122,8 +124,21 @@ def audit(root, rows, expected, source=ROOT):
         require(len(page.canonical) <= 1, "Multiple canonical URLs: " + url)
         if not page.refresh:
             canonical.update(page.canonical)
+        if url in DOCUMENTS:
+            require(page.canonical == [DOMAIN + url] and page.meta.get("referrer") == "no-referrer"
+                    and "noindex" in page.meta.get("robots", "").split(","), "Participant isolation: " + url)
+            require(row["event"] == ["oswiecim20260525", "syd2026"]
+                    and {"edition-picker", "proof", "pdf", "jpg"}.issubset(page.ids), "Event choices: " + url)
         if url in CONTACTS:
             contact_check(url, page, Document(source / path(url)))
+    # Both archives have an intentionally empty public view. New entries need editorial review.
+    for event in ("oswiecim20260525", "syd2026"):
+        manifest = root / "public/assets/events/rap-ort" / event / "archive/ARCHIVE_MANIFEST.json"
+        gallery = json.loads(manifest.read_text(encoding="utf-8"))
+        require(gallery.get("event") == event and gallery.get("items") == [], "Archive view needs review: " + event)
+    for url in ("/events/sydney-2026/", "/events/sydney-2026/screen/", "/events/sydney-2026/after/", "/events/sydney-2026/qr-pack/"):
+        require("/assets/sydney-qr.svg" in pages[url].refs and
+                not any("api.qrserver.com" in ref for ref in pages[url].refs), "Sydney QR dependency: " + url)
     new_pages = {route(name) for name in expected if MUSIC.fullmatch(name)}
     for url, lang in LANDINGS.items():
         old, current = Document(source / path(url)), pages[url]

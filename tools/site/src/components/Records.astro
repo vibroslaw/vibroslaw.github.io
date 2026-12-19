@@ -54,7 +54,7 @@ const singles=tracks.filter(t=>!t.album.path).length;
     <nav class="editions" aria-label={pl?'Wybierz album':'Choose album'}>
       {releases.map((item,i)=>
         <a href={item.link} data-choose={single?undefined:item.key} aria-current={i===first?'true':undefined}>
-          <img src={item.cover} loading="lazy" width="92" height="92" alt=""/><span>{item.title}</span>
+          <img src={item.cover.replace('/vh/c-','/vh/t-')} loading="lazy" width="92" height="92" alt=""/><span>{item.title}</span>
         </a>)}
     </nav>
   </div>

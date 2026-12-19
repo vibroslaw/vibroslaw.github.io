@@ -1,4 +1,4 @@
-// Run against the exact candidate. Permit only local GET requests in the test browser.
+// Run against the exact candidate. Only local GETs outside the isolated, intercepted trial.
 import { chromium } from 'playwright-core';
 import { AxeBuilder } from '@axe-core/playwright';
 import { createServer } from 'node:http';
@@ -325,6 +325,86 @@ try {
     }
     await lite.c.close();
     console.log(home,'direct search, gallery, album retention, motion, draft, print, no JS and a11y OK');
+  }
+  for(const slug of ['uczestnictwo','participation','raport-swiadka/generator','witness-report/generator']) {
+    const url = '/rap-ort/'+slug+'/';
+    const {page:p,c,requests} = await open(url+'?event=unknown', 390);
+    assert.equal(await p.inputValue('#edition-picker'),'');
+    assert(!await p.isVisible('#writing'));
+    assert(!await p.locator('#usage').count());
+    await p.goto(base+url+'?event=syd2026&event=oswiecim20260525');
+    assert.equal(await p.inputValue('#edition-picker'),'');
+    for(const id of ['oswiecim20260525','syd2026']){
+      await p.goto(base+url+'?event='+id+'&test=discard#generator');
+      await p.waitForSelector('#proof:visible');
+      await p.evaluate(()=>document.fonts.ready);
+      assert.equal(await p.inputValue('#edition-picker'),id);
+      assert((await p.innerText('#event-note')).includes(id==='syd2026'?'Ashfield':'Oświęcim'));
+      assert((await p.locator('.langs a:not([aria-current])').getAttribute('href')).endsWith('?event='+id+'#generator'));
+      assert((await p.locator('[data-peer]').getAttribute('href')).endsWith('?event='+id));
+      for(const width of [320,390,768,1366]){
+        await p.setViewportSize({width,height:840});
+        await fit(p,url);
+      }
+      if(id==='syd2026'){
+        await audit(p);
+        await p.setViewportSize({width:320,height:760});
+        await p.evaluate(()=>{document.documentElement.style.fontSize='200%'});
+        await fit(p,url+' at 200%');
+        await p.evaluate(()=>{document.documentElement.style.fontSize=''});
+      }
+      const name = p.locator('[name=participantName]');
+      await name.fill('Synthetic Example');
+      if(slug.includes('generator')){
+        await p.fill('[name=reflection]', 'Synthetic Example');
+        await p.click('#jpg');
+        assert((await p.innerText('#doc-status')).length);
+        await p.fill('[name=reflection]', 'Example reflection.');
+      }
+      await p.focus('#reset-doc');
+      await p.keyboard.press('Enter');
+      assert.equal(await name.inputValue(),'');
+      assert.equal(await p.evaluate(()=>sessionStorage.length+localStorage.length),0);
+    }
+    assert(!requests.some(v=>v.includes('pdf-lib')));
+    await c.close();
+  }
+  // Local fixture, separate from the GET-only default test contexts. No real collector.
+  {
+    const c = await browser.newContext({viewport:{width:1366,height:860}});
+    await c.addInitScript(()=>{window.vhLocalTrial=true});
+    const p = await c.newPage();
+    p.setDefaultTimeout(5000);
+    p.on('pageerror',e=>errors.push(e.message));
+    const seen = [];
+    await c.route('**/*', async r=>{
+      const req=r.request();
+      if(req.url()===base+'/__vh_check__' && req.method()==='POST'){
+        assert(!req.headers()['referer']&&!req.headers()['cookie']);
+        assert(!req.postData().includes('PRIVATE'));
+        seen.push(JSON.parse(req.postData()));
+        return r.fulfill({status:202,body:'accepted'});
+      }
+      if(req.url().startsWith(base+'/')&&req.method()==='GET')return r.continue();
+      errors.push(req.url());return r.abort();
+    });
+    for(const url of ['/utwory/polsko-trwaj/','/rap-ort/uczestnictwo/?event=syd2026','/contact/']){
+      await p.goto(base+url);
+      assert.equal(await p.locator('#usage').count(),0);
+    }
+    await p.goto(base+'/pl/?PRIVATE=1#PRIVATE');
+    await p.click('#usage summary');await p.click('#usage-off');
+    assert.equal(seen.length,0);
+    await p.click('#usage-on');
+    await p.click('#find');await p.fill('#query','PRIVATE-never-an-existing-title');
+    await p.waitForSelector('#songs[data-total="0"]',{state:'attached'});
+    await p.press('#query','Enter');await p.press('#query','Enter');await p.press('#query','Escape');
+    await p.click('#usage-off');await p.click('[data-pick="cinematic"]');
+    await p.waitForTimeout(180);
+    assert.deepEqual(seen.map(e=>[e.name,e.props]),[['pageview',{lang:'pl'}],['search_submit',{results:'0'}]]);
+    assert(seen.every(e=>e.domain==='piotrlichwala.com'&&e.url==='https://piotrlichwala.com/pl/'));
+    await c.close();
+    console.log('Documents, invalid and duplicate screening codes, isolated analytics, opt-out OK');
   }
   const missing = await open('/a/b/z/', 360);
   assert.equal(missing.status,404);
