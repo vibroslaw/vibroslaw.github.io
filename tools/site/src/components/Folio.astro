@@ -1,0 +1,78 @@
+---
+import {plates,primary,plateUrl} from '../data/archive';
+import {pad,tracks} from '../data/music';
+import type {Lang} from '../data/site';
+import Icon from './Icon.astro';
+import '../styles/folio.css';
+interface Props {lang:Lang}
+const {lang}=Astro.props;
+const pl=lang==='pl';
+---
+<section id="archive" class="vh-folio" aria-labelledby="vh-list-title">
+ <div class="wrap">
+  <header>
+    <div>
+      <p class="overline">{pl?'Fotografie i dokumenty':'Photographs and documents'} · {plates.length}</p>
+      <h2 id="vh-list-title">{pl?'Archiwum historyczne':'Historical archive'}</h2>
+      <p>{pl?'Wybierz kadr, żeby zobaczyć go w całości i posłuchać powiązanego nagrania.':'Choose a frame to see the full image and listen to the related recording.'}</p>
+    </div>
+    <label hidden data-archive-filter><Icon name="search" size={19}/><input type="search" aria-label={pl?'Szukaj w archiwum':'Search the archive'} placeholder={pl?'Osoba, miejsce, utwór…':'Person, place, track…'}/></label>
+  </header>
+  <div class="vh-reel-list">
+   {plates.map(item=>{
+    const t=item[lang],track=primary(item);
+    const songs=item.tracks.map(id=>{const s=tracks.find(v=>v.id===id)!;return [s.title,s.path[lang]+'#archive']});
+    return <a class="vh-print" data-references={JSON.stringify(songs)} data-find-photo={[t.title,t.alt,t.date,item.person,item.key].join(' ')} href={track.path[lang]+'#archive'}>
+      <span class="vh-proof">
+        <img data-print-url={plateUrl(item.key,true)} hidden alt="" width={item.width} height={item.height} decoding="async"/>
+        <noscript><img src={plateUrl(item.key,true)} alt="" loading="lazy"/></noscript>
+      </span>
+      <span class="vh-id"><i>{pad(item.number)}</i>{t.date}</span>
+      <strong>{t.title}</strong><span class="vh-piece">{track.title}</span>
+    </a>
+   })}
+  </div>
+  <p class="vh-no-prints" hidden role="status">{pl?'Brak wyników. Wpisz inne nazwisko lub tytuł.':'No matches. Try another name or track title.'}</p>
+ </div>
+</section>
+<script>
+ const shelf=document.querySelector<HTMLElement>('.vh-folio')!;
+ const cards=Array.from(shelf.querySelectorAll<HTMLAnchorElement>('[data-find-photo]'));
+ const fold=(s:string)=>s.toLowerCase().replaceAll('ł','l').normalize('NFD').replace(/\p{M}/gu,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const label=shelf.querySelector<HTMLLabelElement>('[data-archive-filter]')!;
+ const box=label.querySelector('input')!;
+ const none=shelf.querySelector<HTMLElement>('.vh-no-prints')!;
+ label.hidden=false;
+ const entries=cards.map(a=>{
+  const songs=JSON.parse(a.dataset.references!) as [string,string][];
+  const label=a.querySelector<HTMLElement>('.vh-piece')!;
+  const shared=fold(a.dataset.findPhoto!);
+  return {a,label,options:songs.map(([title,href])=>({title,href,index:shared+' '+fold(title)}))};
+ });
+ const find=()=>{
+  const words=fold(box.value).split(' ');
+  for(const {a,label,options} of entries){
+   const match=options.find(row=>words.every(w=>row.index.includes(w)));
+   a.hidden=!match;
+   if(match){
+    a.setAttribute('href',match.href);
+    label.textContent=match.title;
+   }
+  }
+  none.hidden=cards.some(a=>!a.hidden);
+ };
+ box.oninput=find;
+ box.onkeydown=e=>{
+  if(e.key==='Enter')cards.find(a=>!a.hidden)?.click();
+ };
+ window.addEventListener('pageshow',find);
+ const reveal=(el:Element)=>{
+  const img=el.querySelector<HTMLImageElement>('[data-print-url]')!;
+  img.onload=()=>img.hidden=false;
+  img.src=img.dataset.printUrl!;
+ };
+ if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){io.unobserve(e.target);reveal(e.target)}},{rootMargin:'130px 0px'});
+  cards.forEach(a=>io.observe(a));
+ }else cards.forEach(reveal);
+</script>

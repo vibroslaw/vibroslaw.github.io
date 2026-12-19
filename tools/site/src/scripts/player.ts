@@ -29,6 +29,29 @@ for(const root of document.querySelectorAll<HTMLElement>('[data-stream]')){
   const stage=root.querySelector<HTMLElement>('.stream-stage')!;
   const open=root.querySelector<HTMLAnchorElement>('[data-open-offsite]')!;
   const close=root.querySelector<HTMLButtonElement>('[data-stop-stream]')!;
+  const pin=root.querySelector<HTMLButtonElement>('[data-pin]');
+  function attach(fixed:boolean){
+    if(!pin)return;
+    root.toggleAttribute('data-pinned',fixed);
+    pin.setAttribute('aria-pressed',String(fixed));
+    pin.querySelector('span')!.textContent=fixed?(pl?'Odepnij':'Unpin'):(pl?'Przypnij':'Pin');
+    document.documentElement.toggleAttribute('data-pinned-player',fixed);
+    if(!fixed)document.documentElement.style.removeProperty('--vh-inset');
+  }
+  const resize=()=>{
+    if(root.hasAttribute('data-pinned'))document.documentElement.style.setProperty('--vh-inset',Math.round(stage.getBoundingClientRect().height+20)+'px');
+  };
+  if(pin){
+    pin.hidden=false;
+    pin.onclick=()=>{
+      const fixed=!root.hasAttribute('data-pinned');
+      attach(fixed);
+      if(fixed)resize();
+      else stage.scrollIntoView({block:'nearest',behavior:'instant'});
+    };
+    if(typeof ResizeObserver!=='undefined')new ResizeObserver(resize).observe(stage);
+    else window.addEventListener('resize',resize);
+  }
   const slot=root.querySelector<HTMLElement>('.stream-slot')!;
   const hint=root.querySelector<HTMLElement>('.stream-hint')!;
   const retry=root.querySelector<HTMLButtonElement>('[data-retry]')!;
@@ -85,11 +108,15 @@ for(const root of document.querySelectorAll<HTMLElement>('[data-stream]')){
       slot.replaceChildren(frame);
       if(!navigator.onLine)offline();
       retry.onclick=()=>{
+        const pinned=root.hasAttribute('data-pinned');
         shut();
         a.click();
+        if(pinned){attach(true);resize()}
         retry.focus({preventScroll:true});
       };
       closePlayer=(focus=false)=>{
+        const wasPinned=root.hasAttribute('data-pinned');
+        attach(false);
         clearTimeout(timeout);
         frame.onload=null;frame.onerror=null;
         window.removeEventListener('offline',offline);window.removeEventListener('online',online);
@@ -100,7 +127,7 @@ for(const root of document.querySelectorAll<HTMLElement>('[data-stream]')){
         a.setAttribute('aria-expanded','false');
         delete root.dataset.provider;
         closePlayer=undefined;
-        if(focus)a.focus();
+        if(focus)a.focus({preventScroll:wasPinned});
       };
       close.onclick=()=>closePlayer?.(true);
       const box=stage.getBoundingClientRect();

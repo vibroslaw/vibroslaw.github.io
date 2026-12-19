@@ -7,6 +7,10 @@ import Reader from './Reader.astro';
 import Icon from './Icon.astro';
 import Desk from './Desk.astro';
 import TrackList from './TrackList.astro';
+import {forTrack} from '../data/archive';
+import Archive from './Archive.astro';
+import Pathway from './Pathway.astro';
+import '../styles/track.css';
 import Player from './Player.astro';
 import Lesson from './Lesson.astro';
 interface Props {lang:Lang;song?:Track;album:Album}
@@ -23,10 +27,13 @@ const format=a.kind==='single'?(pl?'Singiel':'Single'):(song?(pl?'Utwór ':'Trac
 const length=time(song?song.durationMs:list.reduce((n,t)=>n+t.durationMs,0));
 const world=a.world==='raport'?routes.raport:a.world==='sztab'?routes.sztab:undefined;
 const selected=song?.media;
+const item=song&&forTrack(song.id);
+const panel=song&&a.world==='raport'?pad(song.position):undefined;
+const frame=!song?undefined:panel?'/vh/story-'+panel+'-s.webp':a.path?'/vh/frame-'+a.key+'.webp':a.cover.replace('/vh/c-','/vh/lite-');
 const story=!song&&a.path?guide(a.key):undefined;
 ---
-<section class="record-hero" data-land={a.path?a.key:undefined} aria-labelledby="name">
-  <Desk {lang} photo={story?.photo}/>
+<section class="record-hero" data-play={song?.id} data-panel={panel} data-land={a.path?a.key:undefined} aria-labelledby="name">
+  <Desk {lang} {frame} photo={story?.photo}/>
   <div class="wrap record">
     <Sleeve album={a}/>
     <div class="record-info">
@@ -38,6 +45,7 @@ const story=!song&&a.path?guide(a.key):undefined;
       <Player {lang} track={song??list[0]} album={!song}/>
     </div>
   </div>
+  {song&&<Pathway {lang} {song} {item}/>}
   <nav class="wrap chapters" aria-label={pl?'Na tej stronie':'On this page'}>
     {a.world==='raport'&&<a href={routes.listening[lang][1]+(song?'#rap-ort-'+pad(song.position):'')}><Icon name="book" size={16}/>{pl?'Przewodnik po albumie':'Listening guide'}</a>}
     {a.path&&<a class="cinema-door" href={routes.cinema[lang][1]+'#'+a.key}><Icon name="orbit" size={18}/>{pl?'Światy albumów':'Album worlds'}</a>}
@@ -51,6 +59,7 @@ const story=!song&&a.path?guide(a.key):undefined;
     <a class="other-services" href={a.source} target="_blank" rel="noopener noreferrer">{pl?'Inne serwisy':'Other platforms'}<Icon name="arrow" size={14}/></a>
   </nav>
 </section>
+{item&&<Archive {lang} {item}/>}
 {selected?.lyrics&&song&&<Reader {lang} edition={selected.lyrics} id={song.id} {title} cover={a.cover}/>}
 <div class="wrap body-music">
   {story&&<section class="editorial" id="listen-guide">

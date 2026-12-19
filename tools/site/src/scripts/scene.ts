@@ -53,7 +53,9 @@ export function initScene() {
     // Only named project images. No query string is ever used as a file path.
     if(!/^(niepodlegla|rap-ort-prawda-sumienia|sztab|sztab-ii|unbroken|quod-manet|miedzy-wierszami|assylum)$/.test(land))return;
     const size=low||innerWidth<=600?'frame':'film';
-    const src='/vh/'+size+'-'+land+'.webp';
+    const panel=stage?.dataset.panel;
+    const src=land==='rap-ort-prawda-sumienia'&&panel&&/^(0[1-9]|1[0-5])$/.test(panel)?
+      '/vh/story-'+panel+(size==='frame'?'-s':'')+'.webp':'/vh/'+size+'-'+land+'.webp';
     if(src===requested)return;
     if(pending)pending.onload=null;
     requested=src;

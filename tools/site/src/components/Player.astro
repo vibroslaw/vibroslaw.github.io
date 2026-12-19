@@ -10,10 +10,12 @@ const {spotify,youtube,video}=targets(track,album);
 const pl=lang==='pl';
 const title=album?track.album.title:track.title;
 const hint=pl?'Wybierz serwis, a następnie naciśnij przycisk odtwarzania.':'Choose a service, then press play.';
+const solo=!album&&!compact;
 const slotID='player-'+track.id+(album?'-album':compact?'-guide':'');
 ---
-<div class:list={['stream',{'in-chapter':compact}]} data-stream={track.id} data-title={title}>
+<div class:list={['stream',{'in-chapter':compact,'vh-console':solo}]} data-stream={track.id} data-title={title}>
   <div class="stream-head">
+    {solo&&<Icon name="disc" size={18}/>}
     <span>{album?(pl?'Słuchaj albumu':'Listen to the album'):(pl?'Słuchaj utworu':'Listen to the track')}</span>
     <i aria-hidden="true"></i>
     {!compact&&<button hidden data-share type="button" aria-label={pl?'Kopiuj link do strony':'Copy link to page'}><Icon name="link" size={16}/>{pl?'Kopiuj link':'Copy link'}</button>}
@@ -33,8 +35,10 @@ const slotID='player-'+track.id+(album?'-album':compact?'-guide':'');
   <div class="stream-stage" id={slotID} role="region" aria-label={(pl?'Odtwarzacz · ':'Player · ')+title} hidden>
     <div class="stream-top">
       <a data-open-offsite target="_blank" rel="noopener noreferrer"><span></span><Icon name="arrow" size={15}/></a>
+      {solo&&<button data-pin type="button" aria-pressed="false" hidden><Icon name="pin" size={15}/><span>{pl?'Przypnij':'Pin'}</span></button>}
       <button data-stop-stream type="button"><Icon name="close" size={15}/>{pl?'Zamknij':'Close'}</button>
     </div>
+    {solo&&<p class="vh-track-tag">{title}</p>}
     <div class="stream-slot"></div>
     <div class="stream-help">
       <p class="stream-status" role="status" aria-atomic="true"></p>

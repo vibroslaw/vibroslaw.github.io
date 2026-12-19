@@ -122,3 +122,27 @@ const ts=(await import('typescript')).default;
 const motion=await readFile('src/scripts/projector.ts','utf8');
 const result=ts.transpileModule(motion,{compilerOptions:{target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.ESNext,removeComments:true}});
 await writeFile(out+'projector.js',result.outputText);
+
+// Documentary images stay separate from the decorative music scenery.
+// Preserve the entire frame and the aspect ratio, including the pass and its handwriting.
+const plates=JSON.parse(await readFile('src/data/archive.json','utf8'));
+const seen=new Set();
+for (const p of plates){
+  if(!/^[a-z0-9-]+$/.test(p.key)||seen.has(p.key))throw Error('Invalid archive key');
+  seen.add(p.key);
+  const file='covers/archive/'+p.key+'.webp',meta=await sharp(file).metadata();
+  if(meta.width!==p.width||meta.height!==p.height||meta.format!=='webp')throw Error('Check archive master '+file);
+  await copyFile(file,out+'archive-'+p.key+'.webp');
+  await sharp(file).resize(272,280,{fit:'inside',withoutEnlargement:true})
+    .webp({quality:78,effort:4}).toFile(out+'proof-'+p.key+'.webp');
+}
+// The existing artwork uses a separate prologue. Album track 1 corresponds to plate 02.
+const films=['lacrimosa-poloniae','the-man-before-auschwitz','the-other-road','the-volunteer',
+  'army-beneath-the-stripes','behind-the-same-wire','number-62933','report-from-hell','the-escape','after-the-wire',
+  'the-new-poland','the-trial-of-conscience','the-pragmatist','after-the-report','everyone-has-a-report'];
+for(const [index,slug] of films.entries()){
+  const input=asset(reportRoom+'track-'+String(index+2).padStart(2,'0')+'-'+slug+'.webp');
+  const name='story-'+String(index+1).padStart(2,'0');
+  await image(name,input,992,74,232000);
+  await image(name+'-s',input,520,69,79000);
+}

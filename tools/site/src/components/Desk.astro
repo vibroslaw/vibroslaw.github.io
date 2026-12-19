@@ -3,10 +3,10 @@ import {catalogue} from '../data/music';
 import {type Lang} from '../data/site';
 import Icon from './Icon.astro';
 import Mode from './Mode.astro';
-interface Props {lang:Lang;home?:boolean;photo?:string}
-const {lang,home,photo}=Astro.props;
+interface Props {lang:Lang;home?:boolean;photo?:string;frame?:string}
+const {lang,home,photo,frame}=Astro.props;
 ---
-<div class="soundstage" aria-hidden="true"><div class="scene music-scene" data-art={photo}>{photo&&<img src={'/vh/'+photo+'.webp'} alt=""/>}<div class="light"></div></div></div>
+<div class="soundstage" aria-hidden="true"><div class="scene music-scene" data-art={photo}>{frame&&<img class="vh-frame" alt="" src={frame} fetchpriority="low" decoding="async"/>}{photo&&<img src={'/vh/'+photo+'.webp'} alt=""/>}<div class="light"></div></div></div>
 <div class="wrap deck">
   {home?<span class="overline">Vibrosław</span>:
     <a class="back-catalogue" href={catalogue[lang]}><Icon name="previous" size={17}/>{lang==='pl'?'Katalog utworów':'Music catalogue'}</a>}

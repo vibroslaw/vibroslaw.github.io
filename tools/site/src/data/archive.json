@@ -1,0 +1,615 @@
+[
+  {
+    "key": "paderewski",
+    "number": 1,
+    "person": "ignacy-jan-paderewski",
+    "tracks": [
+      "trk-np-017"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Przepustka_Ignacego_Paderewskiego_konferencja_paryska.jpg",
+    "credit": "Archiwum Akt Nowych",
+    "anonymous": true,
+    "width": 2200,
+    "height": 709,
+    "pl": {
+      "title": "Ignacy Jan Paderewski",
+      "date": "IV 1919",
+      "alt": "Przepustka na konferencję pokojową w Paryżu. Portret na lewej stronie, podpis i pieczęć na prawej.",
+      "question": "Które ślady na papierze pozwalają rozpoznać właściciela przepustki?",
+      "note": "Zakryj fotografię i odszukaj nazwisko w tekście. Przepustka dotyczy Paryża w 1919 roku. W lekcji wrócisz do innego miejsca i czasu, do Krakowa w 1910 roku."
+    },
+    "en": {
+      "title": "Ignacy Jan Paderewski",
+      "date": "IV 1919",
+      "alt": "A pass for the Paris Peace Conference. A portrait on the left, a signature and a stamp on the right.",
+      "question": "Which marks on the paper help you identify the holder?",
+      "note": "Cover the photograph and find the name in the text. The pass belongs to Paris in 1919. The lesson takes you back to Kraków in 1910."
+    }
+  },
+  {
+    "key": "pilecki",
+    "number": 2,
+    "person": "witold-pilecki",
+    "tracks": [
+      "trk-ro-004",
+      "trk-sz-016",
+      "trk-sz-017",
+      "trk-ro-002",
+      "trk-ro-005",
+      "trk-ro-008",
+      "trk-ro-009",
+      "trk-ro-010",
+      "trk-ro-012"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Witold_Pilecki_ppor.jpg",
+    "credit": "Archiwum IPN",
+    "anonymous": true,
+    "width": 564,
+    "height": 788,
+    "pl": {
+      "title": "Witold Pilecki",
+      "date": "przed 1939",
+      "alt": "Przedwojenny portret Witolda Pileckiego w mundurze, z pasem przewieszonym przez ramię.",
+      "question": "Co wiedziałbyś o tym człowieku, gdyby pod zdjęciem zabrakło nazwiska?",
+      "note": "Zatrzymaj wzrok na kołnierzu munduru. Zdjęcie powstało przed wojną. Historię misji w Auschwitz poznajemy z późniejszych relacji i dokumentów."
+    },
+    "en": {
+      "title": "Witold Pilecki",
+      "date": "before 1939",
+      "alt": "A pre-war portrait of Witold Pilecki in uniform with a strap over one shoulder.",
+      "question": "What could you tell about this man if his name were missing?",
+      "note": "Look closely at the collar. The photograph predates the war. Later accounts and documents tell the story of the mission in Auschwitz."
+    }
+  },
+  {
+    "key": "westerplatte",
+    "number": 3,
+    "person": "",
+    "tracks": [
+      "trk-s2-003"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Eberhardt_et_Sucharski.jpg",
+    "credit": "Wikimedia Commons",
+    "anonymous": true,
+    "width": 1026,
+    "height": 1440,
+    "pl": {
+      "title": "Westerplatte",
+      "date": "07 IX 1939",
+      "alt": "Friedrich Eberhardt i Henryk Sucharski podczas kapitulacji Westerplatte. Jeden z oficerów podnosi dłoń do czapki.",
+      "question": "Jak opisać gest oficerów, gdy nie słyszymy ich rozmowy?",
+      "note": "Spróbuj podpisać zdjęcie dwukrotnie. Za pierwszym razem opisz tylko ruch dłoni. Potem dodaj datę i nazwiska z metryki. Kiedy opis nabiera innego znaczenia?"
+    },
+    "en": {
+      "title": "Westerplatte",
+      "date": "07 IX 1939",
+      "alt": "Friedrich Eberhardt and Henryk Sucharski at the surrender of Westerplatte. One officer raises his hand to his cap.",
+      "question": "How would you describe the gesture without hearing the conversation?",
+      "note": "Write two captions. First describe only the hand movement. Then add the date and names from the record. When does the meaning change?"
+    }
+  },
+  {
+    "key": "emil",
+    "number": 4,
+    "person": "emil-slatynski",
+    "tracks": [
+      "trk-np-010"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:S%C5%82aty%C5%84ski_Emil_rtm._kawaler_VM.jpg",
+    "credit": "Wojskowe Biuro Historyczne · Virtuti Militari · I.482.42-3314",
+    "anonymous": true,
+    "width": 524,
+    "height": 698,
+    "pl": {
+      "title": "Emil Słatyński",
+      "date": "przed 22 III 1934",
+      "alt": "Portret Emila Słatyńskiego w mundurze z odznaczeniami, na ciemnym tle.",
+      "question": "Jak wyglądałby początek listu do człowieka z tego portretu?",
+      "note": "Odczytaj datowanie zdjęcia, a potem wróć do tytułu „List z końca świata”. Które wydarzenia z życiorysu dopiero miały nadejść?"
+    },
+    "en": {
+      "title": "Emil Słatyński",
+      "date": "before 22 III 1934",
+      "alt": "Emil Słatyński in uniform with decorations, against a dark background.",
+      "question": "How would you begin a letter to the man in this portrait?",
+      "note": "Check the date of the portrait, then return to the title, “A Letter from the End of the World”. Which events in his life still lay ahead?"
+    }
+  },
+  {
+    "key": "raginis",
+    "number": 5,
+    "person": "wladyslaw-raginis",
+    "tracks": [
+      "trk-sz-003",
+      "trk-sz-002"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:W%C5%82adys%C5%82aw_Raginis.jpg",
+    "credit": "Centralne Archiwum Wojskowe",
+    "anonymous": true,
+    "width": 365,
+    "height": 446,
+    "pl": {
+      "title": "Władysław Raginis",
+      "date": "przed 1939",
+      "alt": "Władysław Raginis w mundurze. Twarz w półprofilu, jasny haft na kołnierzu.",
+      "question": "Co zmienia się w opowieści, kiedy obok nazwy Wizna pojawia się twarz?",
+      "note": "Zestaw dwa sąsiednie nagrania o Wiźnie i Raginisie. Wskaż jedną rzecz, której sam portret dowódcy nie powie o obronie."
+    },
+    "en": {
+      "title": "Władysław Raginis",
+      "date": "before 1939",
+      "alt": "Władysław Raginis in uniform, seen in three-quarter profile, with light embroidery on his collar.",
+      "question": "How does a face change a story that began with the place name Wizna?",
+      "note": "Compare the neighbouring tracks about Wizna and Raginis. Name one thing the commander’s portrait cannot tell you about the defence."
+    }
+  },
+  {
+    "key": "karski",
+    "number": 6,
+    "person": "jan-karski",
+    "tracks": [
+      "trk-sz-004"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Karski.Powell_Colin.jpg",
+    "credit": "United States Holocaust Memorial Museum",
+    "anonymous": false,
+    "width": 444,
+    "height": 424,
+    "pl": {
+      "title": "Jan Karski",
+      "date": "Waszyngton",
+      "alt": "Jan Karski i Colin Powell zwróceni do siebie podczas otwarcia muzeum w Waszyngtonie.",
+      "question": "Jak odróżnić czas misji kuriera od czasu, kiedy świat jej słuchał?",
+      "note": "Na fotografii Karski jest już starszym człowiekiem. Cofnij się do czasu opisanego w biografii. Jak podpisać zdjęcie, by nikt nie pomylił tych dwóch chwil?"
+    },
+    "en": {
+      "title": "Jan Karski",
+      "date": "Washington, DC",
+      "alt": "Jan Karski and Colin Powell face each other at the opening of the museum in Washington.",
+      "question": "How do you distinguish the time of the courier’s mission from the time when the world listened?",
+      "note": "Karski is an older man in this image. Go back to the period described in his biography. How would you keep those two moments distinct in a caption?"
+    }
+  },
+  {
+    "key": "anders",
+    "number": 7,
+    "person": "wladyslaw-anders",
+    "tracks": [
+      "trk-sz-005"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:W%C5%82adys%C5%82aw_Anders.jpg",
+    "credit": "Centralne Archiwum Wojskowe",
+    "anonymous": true,
+    "width": 374,
+    "height": 520,
+    "pl": {
+      "title": "Władysław Anders",
+      "date": "przed 1944",
+      "alt": "Władysław Anders w rogatywce. W prawym górnym rogu fotografii widać odręczne pismo.",
+      "question": "Co zauważysz, gdy przeniesiesz wzrok z twarzy na tło?",
+      "note": "Zwróć uwagę na pismo w rogu. Które znaki da się odczytać? Zostaw lukę tam, gdzie litery są niewyraźne."
+    },
+    "en": {
+      "title": "Władysław Anders",
+      "date": "before 1944",
+      "alt": "Władysław Anders wearing a military cap. Handwriting is visible in the upper right corner.",
+      "question": "What do you see when you look beyond the face?",
+      "note": "Look at the writing in the corner. Which characters can you read? Leave a gap wherever the letters are unclear."
+    }
+  },
+  {
+    "key": "inka",
+    "number": 8,
+    "person": "danuta-siedzikowna",
+    "tracks": [
+      "trk-sz-007"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Danuta_Siedzik%C3%B3wna_oddzia%C5%82.jpg",
+    "credit": "IPN",
+    "anonymous": true,
+    "width": 1400,
+    "height": 948,
+    "pl": {
+      "title": "Danuta Siedzikówna „Inka”",
+      "date": "02 V 1945",
+      "alt": "Danuta Siedzikówna w oddziale. Grupa osób siedzi i leży wśród gałęzi.",
+      "question": "Co można ustalić o grupie, zanim poznamy imiona poszczególnych osób?",
+      "note": "Policz osoby i zwróć uwagę na kierunek ich spojrzeń. Sam podpis grupowy nie wystarcza do rozpoznania każdej twarzy."
+    },
+    "en": {
+      "title": "Danuta Siedzikówna “Inka”",
+      "date": "02 V 1945",
+      "alt": "Danuta Siedzikówna with her unit. A group sits and lies among branches.",
+      "question": "What can we establish about the group before we learn their names?",
+      "note": "Count the people and follow their lines of sight. A group caption alone cannot identify every face."
+    }
+  },
+  {
+    "key": "lupaszka",
+    "number": 9,
+    "person": "zygmunt-szendzielarz",
+    "tracks": [
+      "trk-sz-009",
+      "trk-sz-010"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Zygmunt_Szendzielarz.jpg",
+    "credit": "Centralne Archiwum Wojskowe",
+    "anonymous": true,
+    "width": 398,
+    "height": 519,
+    "pl": {
+      "title": "Zygmunt Szendzielarz",
+      "date": "przed 1939",
+      "alt": "Przedwojenny portret Zygmunta Szendzielarza. Widoczne są naramienniki i pas munduru.",
+      "question": "Jak tytuł utworu wpływa na twoje pierwsze spojrzenie na ten portret?",
+      "note": "Zapisz neutralny podpis. Wróć do niego po lekturze obu źródeł z lekcji i zaznacz słowa, które wyrażają ocenę."
+    },
+    "en": {
+      "title": "Zygmunt Szendzielarz",
+      "date": "before 1939",
+      "alt": "A pre-war portrait of Zygmunt Szendzielarz showing shoulder straps and a cross belt.",
+      "question": "How does the title affect your first reading of this portrait?",
+      "note": "Write a neutral caption. Read both lesson sources, then mark any words in your caption that express a judgement."
+    }
+  },
+  {
+    "key": "skarbek",
+    "number": 10,
+    "person": "krystyna-skarbek",
+    "tracks": [
+      "trk-sz-011",
+      "trk-sz-012",
+      "trk-un-006"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Krystyna_Skarbek_alias_Jacqueline_Armand_1945.png",
+    "credit": "Culture.pl · Wikimedia Commons",
+    "anonymous": true,
+    "width": 310,
+    "height": 450,
+    "pl": {
+      "title": "Krystyna Skarbek",
+      "date": "przed 11 V 1945",
+      "alt": "Zdjęcie Krystyny Skarbek z dokumentu tożsamości. Przy prawej krawędzi widać fragment oznaczenia.",
+      "question": "Czy ten sam portret może mieć kilka prawdziwych podpisów?",
+      "note": "Zestaw nazwiska Skarbek i Granville z tytułami nagrań. Sięgnij do biografii, żeby wyjaśnić, dlaczego pojawiają się oba."
+    },
+    "en": {
+      "title": "Krystyna Skarbek",
+      "date": "before 11 V 1945",
+      "alt": "Krystyna Skarbek in an identity photograph. Part of a marking is visible along the right edge.",
+      "question": "Can one portrait have several accurate captions?",
+      "note": "Compare the names Skarbek and Granville in the track titles. Use the biography to explain why both appear."
+    }
+  },
+  {
+    "key": "kolbe",
+    "number": 11,
+    "person": "maksymilian-kolbe",
+    "tracks": [
+      "trk-sz-014"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Fr.Maximilian_Kolbe_1939.jpg",
+    "credit": "Wikimedia Commons",
+    "anonymous": true,
+    "width": 525,
+    "height": 680,
+    "pl": {
+      "title": "Maksymilian Kolbe",
+      "date": "1939 / 1940",
+      "alt": "Maksymilian Kolbe w okrągłych okularach i habicie, na jasnym tle.",
+      "question": "Jak dokładnie można datować to zdjęcie?",
+      "note": "Nazwa pliku wskazuje rok 1939, a rubryka daty w opisie podaje 1940. Zachowaj tę rozbieżność, gdy sporządzasz własną notatkę."
+    },
+    "en": {
+      "title": "Maksymilian Kolbe",
+      "date": "1939 / 1940",
+      "alt": "Maksymilian Kolbe in round glasses and a religious habit, against a light background.",
+      "question": "How accurately can we date this photograph?",
+      "note": "The filename says 1939, while the date field lists 1940. Keep that discrepancy in your own notes."
+    }
+  },
+  {
+    "key": "maczek",
+    "number": 12,
+    "person": "stanislaw-maczek",
+    "tracks": [
+      "trk-sz-015"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Stanislaw_Maczek.jpg",
+    "credit": "Centralne Archiwum Wojskowe",
+    "anonymous": true,
+    "width": 712,
+    "height": 615,
+    "pl": {
+      "title": "Stanisław Maczek",
+      "date": "1944",
+      "alt": "Stanisław Maczek w berecie i okularach ochronnych. Za nim widać drzewo.",
+      "question": "Co zmienia perspektywa aparatu ustawionego poniżej twarzy?",
+      "note": "Odrysuj w powietrzu linię spojrzenia fotografa. Spróbuj wyobrazić sobie to samo ujęcie z wysokości oczu generała."
+    },
+    "en": {
+      "title": "Stanisław Maczek",
+      "date": "1944",
+      "alt": "Stanisław Maczek in a beret and goggles. A tree is visible behind him.",
+      "question": "How does a camera below eye level affect the portrait?",
+      "note": "Trace the angle of the camera with your hand. Imagine the same view taken at the general’s eye level."
+    }
+  },
+  {
+    "key": "ulmowie",
+    "number": 13,
+    "person": "rodzina-ulmow",
+    "tracks": [
+      "trk-sz-019",
+      "trk-sz-020"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Ulma_Family.jpg",
+    "credit": "Józef Ulma · Wikimedia Commons",
+    "anonymous": false,
+    "width": 798,
+    "height": 1198,
+    "pl": {
+      "title": "Rodzina Ulmów",
+      "date": "1943",
+      "alt": "Rodzina Ulmów we wnętrzu domu. Postacie w różnym wieku otaczają stół.",
+      "question": "Jak opisać zwyczajną chwilę, kiedy zna się dalsze losy rodziny?",
+      "note": "Znajdź drobny szczegół codzienności. Zacznij od niego i dopiero w drugim zdaniu przywołaj wydarzenia opisane w źródłach."
+    },
+    "en": {
+      "title": "The Ulma family",
+      "date": "1943",
+      "alt": "The Ulma family indoors. People of different ages gather around a table.",
+      "question": "How do you describe an ordinary moment when you know what followed?",
+      "note": "Find one small detail of daily life. Start there, and introduce events from the historical sources in your second sentence."
+    }
+  },
+  {
+    "key": "leski",
+    "number": 14,
+    "person": "kazimierz-leski",
+    "tracks": [
+      "trk-sz-021"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Leski_Kazimierz.jpg",
+    "credit": "Wikimedia Commons",
+    "anonymous": true,
+    "width": 250,
+    "height": 371,
+    "pl": {
+      "title": "Kazimierz Leski",
+      "date": "Bez daty",
+      "alt": "Portret Kazimierza Leskiego w marynarce i krawacie. Twarz lekko odwrócona w bok.",
+      "question": "Co zrobić, kiedy w metryce brakuje daty?",
+      "note": "Oddziel datę dodania pliku do sieci od daty wykonania portretu. Zostaw miejsce na informację, której jeszcze nie udało się potwierdzić."
+    },
+    "en": {
+      "title": "Kazimierz Leski",
+      "date": "Undated",
+      "alt": "A portrait of Kazimierz Leski wearing a jacket and tie, his face turned slightly to one side.",
+      "question": "What do you do when a date is missing from a record?",
+      "note": "Distinguish the upload date from the date the portrait was taken. Leave space for the information you cannot yet confirm."
+    }
+  },
+  {
+    "key": "franczak",
+    "number": 15,
+    "person": "jozef-franczak",
+    "tracks": [
+      "trk-sz-022"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:J%C3%B3zef_Franczak_Lalek.jpg",
+    "credit": "Archiwum IPN",
+    "anonymous": true,
+    "width": 416,
+    "height": 519,
+    "pl": {
+      "title": "Józef Franczak",
+      "date": "przed 1939",
+      "alt": "Przedwojenny portret Józefa Franczaka w mundurze i czapce z orłem.",
+      "question": "Która część życiorysu znajduje się poza kadrem?",
+      "note": "Porównaj datowanie portretu z okresem, do którego odnosi się tytuł utworu. Ile czasu dzieli te dwa obrazy tej samej osoby?"
+    },
+    "en": {
+      "title": "Józef Franczak",
+      "date": "before 1939",
+      "alt": "A pre-war portrait of Józef Franczak in uniform, with an eagle on his cap.",
+      "question": "Which part of this life lies outside the frame?",
+      "note": "Compare the date of the portrait to the period evoked by the track title. How far apart are these two images of the same person?"
+    }
+  },
+  {
+    "key": "cyrankiewicz",
+    "number": 16,
+    "person": "jozef-cyrankiewicz",
+    "tracks": [
+      "trk-ro-007",
+      "trk-ro-013",
+      "trk-ro-003",
+      "trk-ro-011"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Cyrankiewicz.jpg",
+    "credit": "Encyklopedia PWN · 1964",
+    "anonymous": true,
+    "width": 350,
+    "height": 538,
+    "pl": {
+      "title": "Józef Cyrankiewicz",
+      "date": "ok. 1949",
+      "alt": "Powojenny portret Józefa Cyrankiewicza w garniturze i krawacie.",
+      "question": "Jak data portretu zmienia sposób, w jaki słyszysz opowieść o numerze 62933?",
+      "note": "Portret powstał po wojnie. W informacji o numerze obozowym odwołaj się do dokumentacji muzeum, którą znajdziesz w lekcji."
+    },
+    "en": {
+      "title": "Józef Cyrankiewicz",
+      "date": "c. 1949",
+      "alt": "A post-war portrait of Józef Cyrankiewicz in a suit and tie.",
+      "question": "How does the date change the way you hear the story of number 62933?",
+      "note": "This portrait was taken after the war. For the prisoner number, turn to the museum records linked in the lesson."
+    }
+  },
+  {
+    "key": "wielun",
+    "number": 17,
+    "person": "",
+    "tracks": [
+      "trk-s2-002"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Wielun_zniszczenia3.jpg",
+    "credit": "Wikimedia Commons",
+    "anonymous": true,
+    "width": 1440,
+    "height": 924,
+    "pl": {
+      "title": "Wieluń",
+      "date": "1939",
+      "alt": "Widok z góry na zniszczoną zabudowę Wielunia. Na zdjęciu widać naniesione napisy.",
+      "question": "Które ślady należą do miasta, a które do samej fotografii?",
+      "note": "Prześledź bieg jednej ulicy. Odczytaj widoczne oznaczenia. Ktoś musiał zdecydować, co podpisać, a co pozostawić bez opisu."
+    },
+    "en": {
+      "title": "Wieluń",
+      "date": "1939",
+      "alt": "A view from above of damaged buildings in Wieluń. Lettering has been added to the image.",
+      "question": "Which marks belong to the town, and which to the photograph?",
+      "note": "Follow the course of one street. Read the annotations. Someone chose which features to label and which to leave unmarked."
+    }
+  },
+  {
+    "key": "wojtek",
+    "number": 18,
+    "person": "",
+    "tracks": [
+      "trk-sz-025",
+      "trk-un-011"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Wojtek_the_bear.jpg",
+    "credit": "Imperial War Museum",
+    "anonymous": false,
+    "width": 1047,
+    "height": 1440,
+    "pl": {
+      "title": "Wojtek",
+      "date": "1942",
+      "alt": "Niedźwiedź Wojtek siedzi przed żołnierzem, który wyciąga w jego stronę rękę.",
+      "question": "Co mógłby opowiedzieć drugi kadr zrobiony sekundę później?",
+      "note": "Opisz odległość między wyciągniętą dłonią a zwierzęciem. Dopisz możliwy dalszy ciąg i oznacz go jako własny pomysł."
+    },
+    "en": {
+      "title": "Wojtek the bear",
+      "date": "1942",
+      "alt": "Wojtek the bear sits in front of a soldier who reaches out towards him.",
+      "question": "What might another frame taken a second later tell us?",
+      "note": "Describe the distance between the outstretched hand and the animal. Add one possible next moment and label it as your own idea."
+    }
+  },
+  {
+    "key": "warszawa",
+    "number": 19,
+    "person": "",
+    "tracks": [
+      "trk-s2-009"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Defenders_of_Warsaw_(1939).jpg",
+    "credit": "Centralna Agencja Fotograficzna",
+    "anonymous": false,
+    "width": 1440,
+    "height": 1129,
+    "pl": {
+      "title": "Obrona Warszawy",
+      "date": "IX 1939",
+      "alt": "Polscy artylerzyści przeciwlotniczy w okolicy Dworca Głównego w Warszawie.",
+      "question": "Gdzie kończy się to, co widać, a zaczyna to, czego się domyślamy?",
+      "note": "Spójrz w kierunku, w którym patrzą żołnierze. Jak wiele z tego, co widzą, znalazło się w kadrze?"
+    },
+    "en": {
+      "title": "Defence of Warsaw",
+      "date": "IX 1939",
+      "alt": "Polish anti-aircraft gunners near Warsaw’s main railway station.",
+      "question": "Where does observation end and inference begin?",
+      "note": "Follow the soldiers’ gaze. How much of what they are looking at is actually inside the frame?"
+    }
+  },
+  {
+    "key": "biuro",
+    "number": 20,
+    "person": "",
+    "tracks": [
+      "trk-sz-008"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Biuro_Szyfr%C3%B3w.jpg",
+    "credit": "Centralne Archiwum Wojskowe",
+    "anonymous": true,
+    "width": 716,
+    "height": 464,
+    "pl": {
+      "title": "Biuro Szyfrów",
+      "date": "przed 1928",
+      "alt": "Oficerowie Biura Szyfrów pozują przy stole z rozłożonym dokumentem.",
+      "question": "Jak fotografia grupowa buduje opowieść o wspólnej pracy?",
+      "note": "Porównaj kierunki spojrzeń i ułożenie dłoni. Rok podany przy zdjęciu pozwala oddzielić ten portret od późniejszych wydarzeń przywołanych w utworze."
+    },
+    "en": {
+      "title": "The Cipher Bureau",
+      "date": "before 1928",
+      "alt": "Officers of the Cipher Bureau pose around a table with a document laid out on it.",
+      "question": "How does a group portrait tell a story about working together?",
+      "note": "Compare the directions of the gazes and the positions of the hands. The date separates this portrait from the later events evoked by the track."
+    }
+  },
+  {
+    "key": "zawacka",
+    "number": 21,
+    "person": "elzbieta-zawacka",
+    "tracks": [
+      "trk-sz-013",
+      "trk-zo-001"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:El%C5%BCbieta_Zawacka.jpg",
+    "credit": "IPN",
+    "anonymous": true,
+    "width": 970,
+    "height": 1440,
+    "pl": {
+      "title": "Elżbieta Zawacka",
+      "date": "30 XII 1983",
+      "alt": "Elżbieta Zawacka w okularach. Za jej ramieniem widać wzór na ścianie.",
+      "question": "Co wiesz o kurierce, gdy patrzysz na nią wiele lat po wojnie?",
+      "note": "Wybierz z biografii jedno wydarzenie sprzed daty portretu. Jak zaznaczysz upływ czasu między zdjęciem a tą historią?"
+    },
+    "en": {
+      "title": "Elżbieta Zawacka",
+      "date": "30 XII 1983",
+      "alt": "Elżbieta Zawacka wearing glasses, with a patterned wall behind her.",
+      "question": "What do you know about the courier when you see her years after the war?",
+      "note": "Choose one earlier event in the biography. How would you signal the passage of time between that story and this portrait?"
+    }
+  },
+  {
+    "key": "urbanowicz",
+    "number": 22,
+    "person": "witold-urbanowicz",
+    "tracks": [
+      "trk-sz-018",
+      "trk-un-007"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Witold_Urbanowicz_11_January_1944_342-FH_000711.jpg",
+    "credit": "U.S. National Archives · 342-FH-000711",
+    "anonymous": true,
+    "width": 1440,
+    "height": 1108,
+    "pl": {
+      "title": "Witold Urbanowicz",
+      "date": "11 I 1944",
+      "alt": "Witold Urbanowicz i gen. Claire Chennault podczas wręczenia odznaczenia Air Medal w Chinach.",
+      "question": "Co robi w Chinach bohater piosenki o Dywizjonie 303?",
+      "note": "Zestaw miejsce podane w metryce z tytułem utworu. Wyszukaj w biografii dwa różne etapy służby tego samego pilota."
+    },
+    "en": {
+      "title": "Witold Urbanowicz",
+      "date": "11 I 1944",
+      "alt": "Witold Urbanowicz and General Claire Chennault at an Air Medal presentation in China.",
+      "question": "Why is the subject of a song about Squadron 303 in China?",
+      "note": "Compare the location in the record with the title. Look for two different stages of the same pilot’s service in his biography."
+    }
+  }
+]

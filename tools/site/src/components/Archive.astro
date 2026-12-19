@@ -1,0 +1,71 @@
+---
+import {pad,people} from '../data/music';
+import {routes,type Lang} from '../data/site';
+import {plateUrl,primary,type Plate} from '../data/archive';
+import Icon from './Icon.astro';
+import '../styles/archive.css';
+interface Props {lang:Lang; item:Plate; profile?:boolean}
+const {lang,item,profile=false}=Astro.props;
+const pl=lang==='pl',t=item[lang],pick=(a:string,b:string)=>pl?a:b;
+const person=people.find(p=>p.key===item.person);
+const url=plateUrl(item.key),index=routes.education[lang][1]+'#archive';
+const first=primary(item);
+const credit=item.credit+(item.anonymous?pick(' · Autor nieznany',' · Unknown photographer'):'');
+const zoom=pick('Powiększ','Enlarge');
+const label=pick('Archiwum','Archive');
+---
+<section class="vh-document" id="archive" data-negative={item.key} tabindex="-1" aria-labelledby="vh-object-title">
+  <div class="vh-desk">
+    <div class="vh-register">
+      <a href={index}><Icon name="film" size={18}/>{pick('Archiwum historyczne','Historical archive')}</a>
+      <span aria-hidden="true"></span><span>VH <i></i> {pad(item.number)}</span>
+    </div>
+    <div class="vh-study">
+      <figure>
+        <a href={item.source} class="vh-easel" target="_blank" rel="noopener noreferrer" aria-label={zoom+" · "+t.title} data-view-plate>
+          <span class="vh-mat" style={'--w:'+item.width+';--h:'+item.height}>
+            <img data-plate-src={url} alt={t.alt} width={item.width} height={item.height} decoding="async" hidden/>
+            <noscript><img src={url} alt={t.alt} loading="lazy" width={item.width} height={item.height}/></noscript>
+          </span>
+          <span class="vh-inspect" hidden><Icon name="lens" size={18}/>{zoom}</span>
+        </a>
+        <figcaption><span>{item.key==='paderewski'?pick('Dokument','Document'):pick('Fotografia','Photograph')}</span><i></i><span>{t.date}</span></figcaption>
+      </figure>
+      <div class="vh-reading">
+        <h2 id="vh-object-title">{t.title}</h2>
+        <p class="vh-question">{t.question}</p>
+        <details class="vh-unfold">
+          <summary><span>{pick('Odsłoń opis','Reveal caption')}</span><span>{pick('Ukryj opis','Hide caption')}</span><Icon name="chevron" size={17}/></summary>
+          <p>{t.alt}</p><p>{t.note}</p>
+        </details>
+        <div class="vh-credit"><p>{credit}</p>
+          <a href={item.source} target="_blank" rel="noopener noreferrer">{pick('Metryka w Wikimedia Commons','Wikimedia Commons record')} <Icon name="arrow" size={14}/></a>
+          <small>{pick('Oznaczenie w Commons · domena publiczna','Commons designation · public domain')}</small>
+        </div>
+        <div class="vh-context">
+          {profile?<a href={first.path[lang]}><Icon name="disc" size={19}/>{first.title}</a>:
+          person&&<a href={person.path[lang]}><Icon name="book" size={17}/>{pick('Biogram i źródła','Biography and sources')}</a>}
+          <a href={index}>{pick('Całe archiwum','Full archive')}<Icon name="right" size={16}/></a>
+        </div>
+      </div>
+    </div>
+    <dialog class="vh-lightbox" aria-labelledby="vh-view-title">
+      <div class="vh-tools">
+        <div><span>{label} · {pad(item.number)}</span><h2 id="vh-view-title">{t.title}</h2></div>
+        <div class="vh-size">
+          <button type="button" data-step="-1" aria-label={pick('Pomniejsz','Zoom out')} disabled>−</button>
+          <button type="button" data-fit title={pick('Dopasuj do ekranu','Fit to screen')} aria-label={pick('Dopasuj do ekranu','Fit to screen')}>100%</button>
+          <button type="button" data-step="1" aria-label={pick('Powiększ zdjęcie','Zoom in')}>+</button>
+        </div>
+        <button type="button" data-end-view aria-label={pick('Zamknij fotografię','Close image')} autofocus><Icon name="close" size={20}/></button>
+      </div>
+      <div class="vh-lens" tabindex="0" role="region" aria-label={pick('Zdjęcie. Po powiększeniu przesuwaj palcem, myszką lub strzałkami.','Image. Once zoomed, pan by touch, mouse or arrow keys.')}>
+        <div><img alt={t.alt} draggable="false" width={item.width} height={item.height}/></div>
+      </div>
+      <div class="vh-view-caption"><p><b>{t.date}</b> · {t.alt}</p>
+        <a href={item.source} rel="noopener noreferrer" target="_blank">{pick('Oryginał','Original')}<Icon name="arrow" size={16}/></a>
+      </div>
+    </dialog>
+  </div>
+</section>
+<script>import '../scripts/plate';</script>

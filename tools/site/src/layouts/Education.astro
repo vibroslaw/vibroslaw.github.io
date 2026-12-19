@@ -1,4 +1,5 @@
 ---
+import Folio from '../components/Folio.astro';
 import Site from './Site.astro';
 import Desk from '../components/Desk.astro';
 import Icon from '../components/Icon.astro';
@@ -27,6 +28,7 @@ const entity={'@type':'ItemList',name:title,numberOfItems:sorted.length,itemList
       <p>{pl?'Co można zobaczyć na fotografii, a co usłyszeć w piosence? Zacznij od Krakowa w 1910 roku albo wybierz własną drogę przez historię.':'What can you see in a photograph and hear in a song? Begin in Kraków in 1910 or choose your own route through history.'}</p>
       <div class="e-buttons">
         <a class="action" href={head.list[0].path[lang]}><Icon name="play" size={18}/>{pl?'Zacznij od „Polsko, trwaj”':'Start with “Polsko, trwaj”'}</a>
+        <a class="text-link" href="#archive"><Icon name="film" size={18}/>{pl?'Archiwum':'Archive'}</a>
         <a class="text-link" href="#people">{pl?'Wybierz osobę':'Find a person'}<Icon name="chevron" size={16}/></a>
       </div>
     </div>
@@ -77,6 +79,7 @@ const entity={'@type':'ItemList',name:title,numberOfItems:sorted.length,itemList
       </div>
     </section>
   </div>
+  <Folio {lang}/>
   <div class="wrap preferences" hidden>
     <label><input id="quiet" type="checkbox"/>{t.quiet}</label>
     <p id="motion-note" hidden>{t.noMotion}</p>

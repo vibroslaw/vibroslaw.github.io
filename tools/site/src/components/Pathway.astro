@@ -1,0 +1,40 @@
+---
+import {contents,pad,tracks,type Track} from '../data/music';
+import {plateUrl,type Plate} from '../data/archive';
+import {chapters} from '../data/chapters';
+import {routes,type Lang} from '../data/site';
+import prompts from '../data/listen-prompts.json';
+import Icon from './Icon.astro';
+interface Props{lang:Lang;song:Track;item?:Plate}
+const {lang,song,item}=Astro.props;
+const pl=lang==='pl';
+const list=song.album.path?contents(song.album):tracks.filter(x=>!x.album.path);
+const n=list.findIndex(x=>x.id===song.id);
+const previous=list[(n+list.length-1)%list.length];
+const following=list[(n+1)%list.length];
+const chapter=chapters.find(c=>c.track.id===song.id);
+const note=(prompts as Record<string,string[]>)[song.id]?.[pl?0:1]||chapter?.text[lang];
+if(!item&&!note)throw Error('Missing listening prompt '+song.id);
+const archive=routes.education[lang][1]+'#archive';
+---
+<div class="wrap vh-path">
+ {item?
+   <a class="vh-signal" href="#archive">
+    <img alt="" width={item.width} height={item.height} src={plateUrl(item.key,true)} fetchpriority="low"/>
+    <span><b>{pl?'W archiwum':'In the archive'} · {item[lang].date}</b><strong>{item[lang].title}</strong></span>
+    <Icon name="chevron" size={18}/>
+   </a>
+   :<div class="vh-prompt">
+    <b>{chapter?chapter.heading[lang]:pl?'Podczas słuchania':'As you listen'}</b>
+    <p>{note}</p>
+   </div>}
+ <nav aria-label={pl?'Wybierz nagranie':'Choose a recording'} class="vh-sequence">
+   <a href={previous.path[lang]} title={previous.title} aria-label={(pl?'Poprzedni utwór · ':'Previous track · ')+previous.title}><Icon name="previous" size={20}/></a>
+   <a class="vh-position" href={song.album.path?'#tracks':archive}>
+     {song.album.path?<><small>{pad(n+1)} <i>/</i> {pad(list.length)}</small>
+      <span aria-hidden="true">{list.map((_,i)=><i class:list={{'is-here':i===n}}></i>)}</span>
+      <span class="vh-list-label">{pl?'Lista utworów':'Track list'}</span></>:<><Icon name="film" size={18}/>{pl?'Archiwum':'Archive'}</>}
+   </a>
+   <a href={following.path[lang]} title={following.title} aria-label={(pl?'Następny utwór · ':'Next track · ')+following.title}><Icon name="right" size={20}/></a>
+ </nav>
+</div>

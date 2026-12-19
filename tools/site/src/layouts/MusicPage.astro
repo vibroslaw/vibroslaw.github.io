@@ -22,7 +22,7 @@ const meta=musicMetadata(lang,Astro.site!,title,path[lang],song,album,person);
 const cover=album?.cover??(person?tracks.find(t=>t.profiles.includes(person))?.album.cover:'/vh/studio.webp');
 const t=labels[lang];
 ---
-<Site {lang} page="music" {...meta} studio={!!song||id==='az'} {cover} pair={path} world={album?.world}>
+<Site {lang} page="music" {...meta} studio={id==='az'} {cover} pair={path} world={album?.world}>
   {album?<Release {lang} {album} {song}/>:person?<History {lang} {person}/>:<Library {lang}/>}
   <div class="wrap preferences" hidden>
     <label><input id="quiet" type="checkbox"/>{t.quiet}</label>
