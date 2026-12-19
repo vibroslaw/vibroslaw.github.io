@@ -32,18 +32,19 @@ for (const p of people) {
 }
 
 // Public material only. One explicit opt-in per searchable verse.
-const verse = z.strictObject({anchor:slug,lines:z.array(line).nonempty(),searchable:z.boolean()});
+import {edition} from './edition';
+import {existsSync} from 'node:fs';
 const media = z.record(slug,z.strictObject({
-  lyrics:z.strictObject({approved:z.literal(true),language:z.enum(['pl','en','cs','hu','fr','it','es','la']),
-    sections:z.array(verse).nonempty()}).optional(),
+  lyrics:edition.optional(),
   film:z.strictObject({approved:z.literal(true),visibility:z.literal('public'),
     url:z.url().regex(/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/)}).optional()
 })).parse(mediaData);
 for(const [id,m] of Object.entries(media)){
   if(!slugs[id]||(!m.lyrics&&!m.film))throw Error('Unknown or empty media record');
   if(m.film && ['trk-np-017','trk-np-010'].includes(id))throw Error('No public video for this recording');
-  const anchors=m.lyrics?.sections.map(s=>s.anchor)||[];
-  if(anchors.length!==new Set(anchors).size)throw Error('Duplicate verse anchor');
+  const audio=m.lyrics?.audio;
+  if(audio && (audio.durationMs!==songs.find(s=>s.id===id)?.durationMs || !existsSync('public'+audio.src)))
+    throw Error('Missing audio or wrong recording edition');
 }
 const albumPaths:Record<string,Pair>={
   niepodlegla:{pl:'/niepodlegla/pl/',en:'/niepodlegla/'},
@@ -82,6 +83,9 @@ if(new Set(urls).size!==urls.length)throw Error('Duplicate URL');
 const pair=(s:string)=>({pl:s,en:s});
 export const finalEn='“Polsko, trwaj” closes the fourth act, “Generations”, and the album “Niepodległa. Pamięć ma imiona”. After “Przekazanie”, one question returns. What will the next generation do with the memories it inherits?';
 export const index:Entry[]=[
+  {kind:'page',title:{pl:'Słuchowiska · Rap-Ort',en:'Audio stories · Rap-Ort'},
+   path:{pl:routes.listening.pl[1],en:routes.listening.en[1]},aliases:['słuchowisko','słuchowiska','rozdziały','przewodnik po albumie','audio story','listening guide','chapters'],
+   info:{pl:'Przewodnik · 15 rozdziałów',en:'Listening guide · 15 chapters'},cover:'rap-ort-prawda-sumienia'},
   {kind:'album',title:pair('Quod Manet'),aliases:[],path:quod,info:pair('VIBROSŁAW · 22.12.2026'),cover:'quod-manet'},
   {title:pair('Rap-Ort'),path:{pl:routes.raport.pl[1],en:routes.raport.en[1]},aliases:['rap ort','raport'],kind:'series',info:pair('Veritas Humanum')},
   ...tracks.map((t):Entry=>({
@@ -94,7 +98,7 @@ export const index:Entry[]=[
   ...discs.map((a):Entry=>({kind:'album',title:pair(a.title),aliases:a.aliases,path:a.path,cover:a.key,info:pair('VIBROSŁAW · '+a.date.slice(0,4))}))
 ];
 export const lyricIndex=tracks.flatMap(t=>t.media?.lyrics?.sections.filter(v=>v.searchable)
-  .map(v=>({path:t.path,anchor:v.anchor,text:v.lines.join(' ')}))??[]);
+  .map(v=>({path:t.path,anchor:v.anchor,text:v.lines.map(l=>l.text).join(' ')}))??[]);
 export function pad(n:number){return String(n).padStart(2,'0')}
 export function time(ms:number) {
   const sec=Math.round(ms/1000);

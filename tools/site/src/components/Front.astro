@@ -66,7 +66,7 @@ const path=(k:keyof typeof routes)=>routes[k][lang][1];
     <p class="pull">{pl?'Za numerem 4859 stał człowiek. Nazywał się Witold Pilecki.':'Behind the number 4859 was a person. His name was Witold Pilecki.'}</p>
     <p>{pl?'W Rap-Orcie zestawiam losy dwóch ludzi. W SZTAB-ie wracam do konkretnych miejsc i dat. W każdym z tych projektów muzyka jest początkiem rozmowy. Do historii bohaterów dołączam źródła, żeby słuchacz mógł sam sięgnąć dalej.':'Rap-Ort brings two lives into the same frame. In SZTAB I return to particular places and dates. The music opens a conversation. The sources in the profiles let you follow a story further.'}</p>
     <p>{pl?'Tworzę jako VIBROSŁAW. W pracy nad muzyką i obrazem korzystam również z narzędzi AI.':'I work as VIBROSŁAW and use AI tools as part of my music and visual production.'}</p>
-    <div class="entry-links"><a href={mail()}>{pl?'Napisz do mnie':'Email me'}<Icon name="mail" size={17}/></a><a href={path('author')}>{pl?'Poznaj autora':'About the artist'}<Icon name="right" size={18}/></a>
+    <div class="entry-links"><a href={path('listening')}><Icon name="book" size={18}/>{pl?'Rap-Ort · przewodnik po albumie':'Rap-Ort · listening guide'}</a><a href={mail()}>{pl?'Napisz do mnie':'Email me'}<Icon name="mail" size={17}/></a><a href={path('author')}>{pl?'Poznaj autora':'About the artist'}<Icon name="right" size={18}/></a>
       <a href={path('film')}>{pl?'Film „Prawda Sumienia”':'Truth of Conscience'}<Icon name="right" size={18}/></a></div>
   </div>
 </section>

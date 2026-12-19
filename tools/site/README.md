@@ -40,7 +40,7 @@ The browser suite covers simulated layouts, keyboard, touch, search, navigation,
 - Keep the artist's existing release and recording IDs. Never derive published paths again when display titles change. Allocate one stable slug per recording in src/data/slugs.json. Album language paths live in src/data/music.ts. A single is represented by its recording. PL and EN are page languages.
 - covers/ holds 640px WebP editions of the artist's artwork from the corresponding public HyperFollow pages. Each filename uses the matching release ID without rel-. Source links are in tools/catalog/music.json. Thumbnails are generated locally.
 - src/data/people.json contains the reviewed subject and lesson relationships, bilingual context, and the reference for each fact. Each person appears once across editions. The pilot lesson and card have separate revision data in src/data/lesson.ts. The quiz keeps answers in memory until the visitor leaves. There are no accounts, scores in storage, or automatic enrolments.
-- Keep all unpublished work outside this repository. src/data/media.json accepts only public media keyed by recording ID. For approved lyrics supply approved=true, language and sections with unique anchor, lines and searchable. Indexing is a separate permission per section. For an authorised film supply approved=true, visibility=public and the reviewed YouTube watch URL. Two blocked track IDs require an explicit code review before any film can be added. Do not infer permissions from dates.
+- Keep all unpublished work outside this repository. src/data/media.json accepts only public media keyed by recording ID. Use the edition format below for approved lyrics. Indexing is a separate permission per section. For an authorised film supply approved=true, visibility=public and the reviewed YouTube watch URL. Two blocked track IDs require an explicit code review before any film can be added. Do not infer permissions from dates.
 - src/scripts/match.ts and search.ts run locally. Queries are never sent to a server. The first inline query or opening the dialog loads /vh/music.json. The separate lyrics index is not requested when empty. Browser history temporarily restores the last view on Back. With scripts disabled use the complete directory and ordinary links.
 - Tests in tests/music.mjs pin exact titles, aliases, numeric precision and an empty public lyrics index at this milestone. Test counts, indexes and route expectations should change together with reviewed content. tests/browser.mjs tests keyboard and touch targets, the quiz, clipboard, language alternates, Lite, Cinematic, no-JS navigation and accessibility. Always review real devices and externally hosted media before launch.
 
@@ -76,3 +76,29 @@ Before production, the owner should review service costs, the private account an
 ### Reversal
 
 Retain the complete previous verified output and its corresponding source commit before any upload. Validate that output using the previous revision's tools/build-site.py --verify in a separate checkout. After an authorised switch, test both home URLs, a track, the sitemap, both QR destinations, one generator per event, search, contact and a nested 404. If a critical check fails, switch back to the intact previous output and repeat these checks. Avoid overlaying files from two builds. If the owner later enables analytics, disable it and verify zero collector requests when rolling back.
+
+## Listening guide and lyrics
+
+The guide at /sluchowiska/ and /audio-stories/ follows the fifteen Rap-Ort recording IDs in release order. Its bilingual listening prompts in src/data/chapters.ts are editorial material. Keep the invariant between track ID, chapter anchor and position. Both editions link to the same Polish recordings. Do not turn an external track opening into a play count. Speech synthesis is optional and restricted to local voices. The guide stores just the chapter ID after explicit opt-in. Clearing the checkbox deletes it.
+
+Keep drafts, private files and working timecodes outside the repository. The current public lyrics index is intentionally empty. For a reviewed recording use an object keyed by its stable recording ID in src/data/media.json. The lyrics property must match src/data/edition.ts. A text-only example follows.
+
+```json
+{
+  "approved": true,
+  "version": "release-1",
+  "language": "pl",
+  "sections": [{
+    "anchor": "zwrotka-1",
+    "label": {"pl": "Zwrotka I", "en": "Verse I"},
+    "searchable": false,
+    "lines": [{"text": "…", "voice": "narrator"}]
+  }]
+}
+```
+
+Each section has its own indexing permission. A line can override the original language. Use quotation marks only for the quoted words and keep the artist's response on a separate line. The UI language never replaces the original words. Preserve anchors when correcting a typo.
+
+For a cleared local master, explicitly add the audited input to this project's release inventory and a named copy step in assets.mjs. Supply lyrics.audio with src under /vh/audio/ ending in .mp3, durationMs equal to the catalogue, and sync set to false until alignment has been reviewed. With sync true give every section an endMs and every line a startMs. Optional line endMs creates a gap before the next line. All times are integer milliseconds measured from the start of that exact file. Advance version when a master or its timing changes. Saved playback is opt-in, local and scoped by recording, version and duration. It never starts audio on load.
+
+Before accepting new public material, review the empty-index test and publication guards, validate rights, listen through the actual beginning, middle and end after seeking, and check missing audio, blocked storage, narrow screens and keyboard access. Regenerate the release inventory and rendered manifest only after reviewing those outputs.

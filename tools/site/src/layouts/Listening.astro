@@ -1,0 +1,89 @@
+---
+import Site from './Site.astro';
+import Desk from '../components/Desk.astro';
+import Icon from '../components/Icon.astro';
+import {labels,type Lang} from '../data/site';
+import {time} from '../data/music';
+import {chapters,volume,guidePaths,duration} from '../data/chapters';
+import '../styles/music.css';
+import '../styles/listening.css';
+interface Props {lang:Lang}
+const {lang}=Astro.props;
+const pl=lang==='pl';
+const t=labels[lang];
+const guide=pl?'Przewodnik po albumie':'Listening guide';
+const description=pl?'Dwa życiorysy, piętnaście utworów. Posłuchaj Rap-Ort i poznaj historię Witolda Pileckiego i Józefa Cyrankiewicza.':'Two lives, fifteen tracks. Listen to Rap-Ort and follow the stories of Witold Pilecki and Józef Cyrankiewicz.';
+const entity={'@type':'ItemList',name:volume.title,numberOfItems:chapters.length,itemListElement:chapters.map(({track,anchor},i)=>({
+ '@type':'ListItem',position:i+1,name:track.title,url:new URL(guidePaths[lang]+'#'+anchor,Astro.site).href
+}))};
+---
+<Site {lang} page="music" title={'Rap-Ort · '+guide+' — Veritas Humanum'} {description} pair={guidePaths} cover="/vh/witness.webp" world="raport" {entity}>
+  <section class="record-hero guide-hero">
+    <Desk {lang} photo="witness"/>
+    <div class="wrap g-intro">
+      <div class="overline">{guide} <i></i> 15 {pl?'rozdziałów':'chapters'} · {time(duration)}</div>
+      <h1>Rap-Ort <em>{pl?'Prawda sumienia':'Truth of Conscience'}</em></h1>
+      <p>{pl?'Witold Pilecki i Józef Cyrankiewicz. Dwie drogi, które przecięły się w Auschwitz. Czego można się o nich dowiedzieć, słuchając obu głosów?':'Witold Pilecki and Józef Cyrankiewicz. Two lives that crossed in Auschwitz. What can we learn by listening to both voices?'}</p>
+      <div class="g-actions">
+        <a class="g-primary" href="#rap-ort-01" data-begin><Icon name="book" size={18}/>{pl?'Zacznij od prologu':'Start with the prologue'}</a>
+        <a href={volume.listen} target="_blank" rel="noopener noreferrer">{pl?'Album w Spotify':'Album on Spotify'}<Icon name="arrow" size={16}/></a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap guidebook" id="chapters">
+    <div class="g-list">
+      <h2>{pl?'Rozdziały':'Chapters'}</h2>
+      <nav aria-label={pl?'Spis rozdziałów':'Chapter list'}>
+        {chapters.map(({nr,anchor,track})=><a href={'#'+anchor}><span>{nr}</span><b lang="pl">{track.title}</b><small>{time(track.durationMs)}</small></a>)}
+      </nav>
+      <a class="g-sources" href="#references">{pl?'Źródła i podcast':'Sources and podcast'}<Icon name="right" size={18}/></a>
+    </div>
+    <div class="g-folio">
+      <div class="g-tools" hidden>
+        <label><input type="checkbox" data-bookmark/>{pl?'Zapamiętaj rozdział na tym urządzeniu':'Remember this chapter on this device'}</label>
+        <span role="status" data-notice></span>
+      </div>
+      {chapters.map(({nr,track,heading,text,anchor},i)=><article id={anchor} tabindex="-1" class="g-page">
+        <div class="g-banner">
+          <a href={track.path[lang]}><img src={volume.thumb} width="70" height="70" alt=""/><span><small>Rap-Ort · {nr} / 15</small><strong lang="pl">{track.title}</strong></span></a>
+          <a href="#chapters" class="g-index"><Icon name="book" size={18}/>{pl?'Spis':'Index'}</a>
+        </div>
+        <div class="g-copy">
+          <div class="g-ruler" aria-hidden="true"><i style={'width:'+((i+1)*100/15)+'%'}></i></div>
+          <h3>{heading[lang]}</h3><p>{text[lang]}</p>
+          <div class="g-narrate" hidden>
+            <button data-read><Icon name="play" size={16}/><span>{pl?'Czytaj komentarz':'Read commentary'}</span></button>
+            <button data-stop hidden>{pl?'Zatrzymaj':'Stop'}</button>
+            <small>{pl?'Głos urządzenia':'Device voice'}</small>
+          </div>
+        </div>
+        <div class="g-actions">
+          <a class="g-primary" href={track.listen.url} rel="noopener noreferrer" target="_blank"><Icon name="play" size={17}/>Spotify · {time(track.durationMs)}<Icon name="arrow" size={15}/></a>
+          <a href={track.path[lang]}>{pl?'Strona utworu':'Track page'}<Icon name="right" size={17}/></a>
+        </div>
+        <footer>
+          {i>0?<a href={'#'+chapters[i-1].anchor}><Icon name="previous" size={18}/>{pl?'Wstecz':'Previous'}</a>:<a href={volume.path![lang]}>{pl?'O albumie':'About the album'}</a>}
+          <a href={i===14?'#references':'#'+chapters[i+1].anchor}>{i===14?(pl?'Źródła':'Sources'):(pl?'Dalej':'Next')+' · '+chapters[i+1].nr}<Icon name="right" size={18}/></a>
+        </footer>
+      </article>)}
+      <p class="g-caption">{pl?'Przy każdym utworze znajdziesz pytanie do własnej interpretacji. Nagrania otwierają się w Spotify. Wróć tutaj po odsłuchu, by przejść dalej.':'Each chapter offers a question to consider. Tracks open in Spotify. Come back after listening to continue.'}</p>
+    </div>
+  </section>
+  <section class="wrap g-end" id="references">
+    <div><span class="overline">{pl?'Po odsłuchu':'After listening'}</span><h2>{pl?'Świadectwa i źródła':'Testimony and sources'}</h2>
+      <p>{pl?'Głos w piosence jest interpretacją artystyczną. Zestaw ją z dokumentami i komentarzem historyków.':'A voice in a song is an artistic interpretation. Compare it with the documents and the accounts of historians.'}</p>
+    </div>
+    <div>
+      <a href={pl?'/rap-ort/prawda-sumienia/pl/sciezka-raportu/':'/rap-ort/prawda-sumienia/report-journey/'}>{pl?'Droga Rap-Ort':'The report’s journey'}<Icon name="right"/></a>
+      <a href={pl?'/osoby/witold-pilecki/':'/people/witold-pilecki/'}>Witold Pilecki <Icon name="right"/></a>
+      <a href="https://www.auschwitz.org/en/education/e-learning/podcast/story-of-witold-pilecki-co-founder-of-resistance-in-auschwitz/">{pl?'Podcast Muzeum Auschwitz o Pileckim · EN':'Auschwitz Museum podcast on Pilecki · EN'}<Icon name="arrow"/></a>
+      <a href="https://www.auschwitz.org/en/history/resistance/escapes-and-reports/">{pl?'Muzeum Auschwitz · Ucieczki i raporty · EN':'Auschwitz Museum · Escapes and reports · EN'}<Icon name="arrow"/></a>
+      <a href="https://www.auschwitz.org/muzeum/o-dostepnych-danych/kartoteki-i-wykazy/arbeitseinsatz">{pl?'Muzeum Auschwitz · Kartoteka zatrudnienia · PL':'Auschwitz Museum · Labour assignment records · PL'}<Icon name="arrow"/></a>
+    </div>
+  </section>
+  <div class="wrap preferences" hidden>
+    <label><input id="quiet" type="checkbox"/>{t.quiet}</label>
+    <p id="motion-note" hidden>{t.noMotion}</p>
+  </div>
+  <script>import '../scripts/listening';</script>
+</Site>

@@ -21,7 +21,7 @@ export function initSearch(){
   const more=dialog.querySelector<HTMLButtonElement>('#more')!;
   const fallback=dialog.querySelector<HTMLAnchorElement>('#alternative')!;
   const openers=[find,...document.querySelectorAll<HTMLButtonElement>('[data-search]')];
-  const pages=Array.from(block.querySelectorAll('a')).filter(a=>!['/rap-ort/','/rap-ort/pl/'].includes(a.getAttribute('href')!)).map((a):Entry=>{
+  const pages=Array.from(block.querySelectorAll('a')).filter(a=>!['/rap-ort/','/rap-ort/pl/','/sluchowiska/','/audio-stories/'].includes(a.getAttribute('href')!)).map((a):Entry=>{
     const title=a.textContent!.trim(),url=a.getAttribute('href')!;
     return {title:{pl:title,en:title},kind:'page',aliases:[],path:{pl:url,en:url},info:{pl:'Veritas Humanum',en:'Veritas Humanum'}};
   });

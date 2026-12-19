@@ -33,3 +33,20 @@ for(const lang of ['pl','en']){
   assert.deepEqual(match(rows,'proba techniczna',lang),[]);
 }
 console.log('112 exact titles in two languages, aliases, order, numeric IDs, omissions and lyric fixture OK');
+
+import {edition} from '../src/data/edition.ts';
+const lines=[{text:'a',startMs:0},{text:'b',startMs:500}];
+const section={anchor:'verse-1',label:{pl:'I',en:'I'},searchable:false,lines,endMs:1000};
+const data={approved:true,language:'pl',version:'v1',audio:{sync:true,durationMs:1000,src:'/vh/audio/recording.mp3'},sections:[section]};
+assert.equal(edition.parse(data).sections.length,1);
+assert.ok(edition.safeParse({...data,audio:undefined,sections:[{...section,endMs:undefined,lines:[{text:'a'}]}]}).success);
+for(const bad of [
+  {...data,approved:false},{...data,sections:[section,section]},
+  {...data,audio:undefined},{...data,audio:{...data.audio,src:'https://example.org/a.mp3'}},
+  ...[{endMs:1001},{anchor:'lyrics'},{lines:[...lines,{text:'missing'}]},
+    {lines:[{...lines[0],endMs:700},lines[1]]},{lines:[lines[1],lines[0]]},
+    {lines:[{text:'<b>',startMs:0}]},{lines:[lines[0],lines[0]]}].map(x=>({...data,sections:[{...section,...x}]}))
+])assert.equal(edition.safeParse(bad).success,false);
+for(const [q,url,lang] of [['sluchowisko','/sluchowiska/','pl'],['listening guide','/audio-stories/','en']])
+  assert.equal(match(rows,q,lang)[0].entry.path[lang],url);
+console.log('Text, audio edition, timing and chapter index tests passed');

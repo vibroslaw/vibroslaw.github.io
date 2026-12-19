@@ -406,6 +406,34 @@ try {
     await c.close();
     console.log('Documents, invalid and duplicate screening codes, isolated analytics, opt-out OK');
   }
+  for(const [path,width] of [['/sluchowiska/',390],['/audio-stories/',1366]]){
+    const {page:p,c}=await open(path,width,{reducedMotion:'reduce'});
+    await fit(p,path);
+    await audit(p);
+    assert.equal(await p.locator('.g-page:visible').count(),1);
+    assert.equal(await p.locator('.g-page a[href^="https://open.spotify.com/track/"]').count(),15);
+    assert.equal(await p.evaluate(()=>localStorage.length),0);
+    await p.check('[data-bookmark]');
+    await p.locator('.g-list nav a').nth(7).click();
+    await p.waitForSelector('#rap-ort-08');
+    assert.equal(await p.locator('.langs a[href$="#rap-ort-08"]').count(),2);
+    await p.locator('#rap-ort-08 footer a').last().click();
+    await p.waitForSelector('#rap-ort-09');
+    await p.goBack();
+    await p.waitForSelector('#rap-ort-08');
+    await p.goto(base+path);
+    await p.waitForSelector('[data-begin][href="#rap-ort-08"]');
+    await p.locator('[data-begin]').click();
+    await p.waitForSelector('#rap-ort-08');
+    await p.uncheck('[data-bookmark]');
+    assert.equal(await p.evaluate(()=>localStorage.length),0);
+    await c.close();
+    const plain=await open(path+'#rap-ort-15',320,{javaScriptEnabled:false});
+    assert.equal(await plain.page.locator('.g-page:visible').count(),15);
+    await fit(plain.page,path);
+    await plain.c.close();
+  }
+
   const missing = await open('/a/b/z/', 360);
   assert.equal(missing.status,404);
   await fit(missing.page,'404');

@@ -1,0 +1,68 @@
+---
+import type {Lang} from '../data/site';
+import type {Edition} from '../data/edition';
+import {time,pad} from '../data/music';
+import Icon from './Icon.astro';
+import '../styles/reader.css';
+interface Props {lang:Lang;edition:Edition;id:string;title:string;cover:string}
+const {lang,edition,id,title,cover}=Astro.props;
+const {sections,audio,version}=edition;
+const pl=lang==='pl';
+const voices=pl?{male:'Głos męski',female:'Głos żeński',choir:'Chór',ensemble:'Głosy',narrator:'Narrator'}:
+  {male:'Male voice',female:'Female voice',choir:'Choir',ensemble:'Ensemble',narrator:'Narrator'};
+---
+<section id="lyrics" class="reader" data-id={id} data-version={version} data-duration={audio?.durationMs}>
+  <div class="wrap">
+    <div class="r-heading">
+      <div><span class="overline">{pl?'Tekst utworu':'Lyrics'} · {edition.language.toUpperCase()}</span>
+        <h2>{title}</h2></div>
+      <button data-font hidden aria-pressed="false" aria-label={pl?'Powiększ tekst':'Larger text'}>A<span>A</span></button>
+    </div>
+    <div class="r-layout">
+      <div class="r-left">
+        {audio&&<div class="r-audio">
+          <div class="r-art"><img src={cover} width="78" height="78" alt=""/><div><strong>{title}</strong><span>Vibrosław</span></div></div>
+          <audio src={audio.src} controls preload="none" aria-label={title}></audio>
+          <div id="reader-controls" hidden>
+            <div class="r-seek">
+              <span data-clock>0:00</span>
+              <input id="reader-position" type="range" aria-label={pl?'Pozycja w nagraniu':'Playback position'} min="0" max={audio.durationMs} value="0" step="10"/>
+              <span data-length>{time(audio.durationMs)}</span>
+            </div>
+            <div class="r-row">
+              <button data-skip="-10" aria-label={pl?'Cofnij o 10 sekund':'Back 10 seconds'}>−10</button>
+              <button data-toggle aria-label={pl?'Odtwórz':'Play'}><Icon name="play" size={25}/><i aria-hidden="true"></i></button>
+              <button data-skip="10" aria-label={pl?'Dalej o 10 sekund':'Forward 10 seconds'}>+10</button>
+              <select data-rate aria-label={pl?'Prędkość odtwarzania':'Playback speed'}>{[.75,1,1.25,1.5].map(n=><option value={n} selected={n===1}>{n}×</option>)}</select>
+            </div>
+            <span data-between></span>
+            <div class="r-options">
+              {audio.sync&&<button id="reader-follow" aria-pressed="false">{pl?'Śledź tekst':'Follow lyrics'}</button>}
+              <label><input id="reader-store" type="checkbox"/>{pl?'Pamiętaj czas':'Remember time'}</label>
+            </div>
+            <button id="reader-resume" hidden></button>
+          </div>
+          <p role="status" id="reader-note"></p>
+        </div>}
+        <details class="r-toc" open>
+          <summary>{pl?'Spis części':'Contents'} <span>{pad(sections.length)}</span><Icon name="chevron" size={15}/></summary>
+          <nav aria-label={pl?'Części utworu':'Song sections'}>{sections.map((s,i)=>
+            <a href={'#'+s.anchor} data-part={s.lines[0].startMs}><span>{pad(i+1)}</span>{s.label[lang]}
+              {s.lines[0].startMs!==undefined&&<small>{time(Math.floor(s.lines[0].startMs/1000)*1000)}</small>}</a>)}</nav>
+        </details>
+      </div>
+      <div class="r-script">
+        {audio?.sync&&<p class="r-tip" hidden>{pl?'Wybierz wers, by przejść do niego w nagraniu.':'Select a line to jump to its place in the recording.'}</p>}
+        {sections.map((s,i)=><section id={s.anchor} class="r-part" tabindex="-1">
+          <h3><a href={'#'+s.anchor}>{pad(i+1)} · {s.label[lang]}</a></h3>
+          {s.lines.map((line,j)=><div class="r-line" data-start={line.startMs} data-end={line.endMs??s.lines[j+1]?.startMs??s.endMs}>
+            {line.voice&&line.voice!==s.lines[j-1]?.voice&&<small>{voices[line.voice]}</small>}
+            <span lang={line.language??edition.language}>{line.text}</span>
+          </div>)}
+        </section>)}
+        <a class="text-link" href="#lyrics"><Icon name="up"/>{pl?'Wróć do początku tekstu':'Back to lyrics'}</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script>import '../scripts/reader';</script>

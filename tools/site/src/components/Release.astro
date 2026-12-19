@@ -2,6 +2,7 @@
 import {mail,routes,type Lang} from '../data/site';
 import {actLabel,catalogue,contents,pad,time,finalEn,tracks,type Album,type Track} from '../data/music';
 import {guide,closing} from '../data/gallery';
+import Reader from './Reader.astro';
 import Icon from './Icon.astro';
 import Desk from './Desk.astro';
 import TrackList from './TrackList.astro';
@@ -43,6 +44,7 @@ const story=!song&&a.path?guide(a.key):undefined;
     </div>
   </div>
   <nav class="wrap chapters" aria-label={pl?'Na tej stronie':'On this page'}>
+    {a.world==='raport'&&<a href={routes.listening[lang][1]+(song?'#rap-ort-'+pad(song.position):'')}><Icon name="book" size={16}/>{pl?'Przewodnik po albumie':'Listening guide'}</a>}
     {story&&<a href="#listen-guide">{pl?'Od czego zacząć':'Where to start'}</a>}
     {intro&&<a href="#about">{pl?'O utworze':'About this track'}</a>}
     {person&&<a href="#story">{pl?'Postać':'History'}</a>}
@@ -53,6 +55,7 @@ const story=!song&&a.path?guide(a.key):undefined;
     <a class="other-services" href={a.source} target="_blank" rel="noopener noreferrer">{pl?'Inne serwisy':'Other platforms'}<Icon name="arrow" size={14}/></a>
   </nav>
 </section>
+{selected?.lyrics&&song&&<Reader {lang} edition={selected.lyrics} id={song.id} {title} cover={a.cover}/>}
 <div class="wrap body-music">
   {story&&<section class="editorial" id="listen-guide">
     <div>
@@ -76,11 +79,6 @@ const story=!song&&a.path?guide(a.key):undefined;
       {song?.id==='trk-np-010'&&<a class="text-link" href={mail(pl?'List z końca świata – prośba o podgląd kuratorski':'List z końca świata – curator preview request')}>
         {pl?'Zapytaj o podgląd kuratorski filmu':'Request a curator preview of the film'}<Icon name="mail" size={17}/></a>}
     </div>
-  </section>}
-  {selected?.lyrics&&<section class="editorial" id="lyrics">
-    <h2>{pl?'Tekst':'Lyrics'}</h2>
-    <div lang={selected.lyrics.language}>{selected.lyrics.sections.map(v=>
-      <p id={v.anchor} tabindex="-1">{v.lines.map(line=><>{line}<br/></>)}</p>)}</div>
   </section>}
   {selected?.film&&<section id="film" class="editorial"><h2>{pl?'Film':'Video'}</h2>
     <a class="text-link" href={selected.film.url} rel="noopener noreferrer" target="_blank">{pl?'Obejrzyj w YouTube':'Watch on YouTube'}<Icon name="arrow"/></a>

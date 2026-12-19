@@ -11,7 +11,7 @@ const t = labels[lang];
     <div class="foot-row">
       <Brand lang={lang} />
       <nav aria-label="Veritas Humanum">
-        {(['raport','sztab','between','music','institutions','press','author','contact'] as const).map(id => <a href={routes[id][lang][1]}>{routes[id][lang][0]}</a>)}
+        {(['raport','sztab','between','music','listening','institutions','press','author','contact'] as const).map(id => <a href={routes[id][lang][1]}>{routes[id][lang][0]}</a>)}
         <a href={lang==='pl'?'/szukaj/':'/search/'}>{lang==='pl'?'Utwory A–Z':'Tracks A–Z'}</a>
         <a href={mail(t.press)}>{t.pressCTA}</a>
       </nav>

@@ -56,7 +56,7 @@ def ownership(rows, old):
 
 
 AUGMENTED = {"sitemap.xml"}
-MUSIC = re.compile(r"(?:(?:utwory|tracks|osoby|people|albumy|albums)/[a-z0-9-]+|szukaj|search|(?:niepodlegla|unbroken|quod-manet)(?:/pl)?)/index\.html")
+MUSIC = re.compile(r"(?:(?:utwory|tracks|osoby|people|albumy|albums)/[a-z0-9-]+|szukaj|search|sluchowiska|audio-stories|(?:niepodlegla|unbroken|quod-manet)(?:/pl)?)/index\.html")
 
 
 def combine(legacy, taken, emitted):
@@ -163,7 +163,7 @@ def audit(root, rows, expected, source=ROOT):
     songs = json.loads((ROOT / "tools/catalog/music.json").read_text())["recordings"]
     slugs = json.loads((SITE / "src/data/slugs.json").read_text())
     people = json.loads((SITE / "src/data/people.json").read_text())
-    require(len(new_pages) == 2 * (len(songs) + len(people) + 7), "Incomplete music inventory")
+    require(len(new_pages) == 2 * (len(songs) + len(people) + 8), "Incomplete music inventory")
     for url in new_pages:
         page = pages[url]
         canonical.update(page.canonical)
@@ -177,6 +177,16 @@ def audit(root, rows, expected, source=ROOT):
         for lang in ("pl","en"):
             peer = pages[urlsplit(pair[lang]).path]
             require(peer.lang == lang and dict(peer.alt) == pair, "Missing reciprocal link")
+    for lang, folder, url in (("pl","utwory","/sluchowiska/"), ("en","tracks","/audio-stories/")):
+        guide = pages[url]
+        require(guide.lang == lang and not any(t in {"audio","iframe","video"} for t, _ in guide.tags),
+                "Unexpected embedded service")
+        for n in range(1,16):
+            key = f"trk-ro-{n:03}"
+            chapter = f"rap-ort-{n:02}"
+            target = "/" + folder + "/" + slugs[key] + "/"
+            require(chapter in guide.ids and "#" + chapter in guide.links and target in guide.links
+                    and url + "#" + chapter in pages[target].links, "Missing guide chapter " + chapter)
     index = json.loads((root / "vh/music.json").read_text())
     for lang, folder, az in (("pl","utwory","/szukaj/"),("en","tracks","/search/")):
         paths = {row["path"][lang] for row in index["rows"] if row["kind"] == "track"}
