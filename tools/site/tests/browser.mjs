@@ -713,6 +713,73 @@ try {
 
   // A first Lite visit should not pay for external players or the animation loop.
   // Count unique response bodies. Use gzip for text only, as in the release comparison.
+  {
+    const {page:p,c,requests}=await open('/archiwum/',390,{hasTouch:true,reducedMotion:'reduce'});
+    assert.equal(await p.locator('[data-tile]').count(),22);
+    assert.equal(await p.locator('.ha-walk a').count(),17);
+    await fit(p,'Archive mobile');
+    await audit(p);
+    await p.click('[data-seek]');
+    await p.fill('#ha-field input','slatynski');
+    assert.equal(await p.locator('[data-slide]:visible').getAttribute('data-slide'),'emil');
+    await p.fill('#ha-field input','notinthearchive');
+    assert(await p.locator('.ha-none').isVisible());
+    await p.keyboard.press('Escape');
+    await p.click('[data-tile="pilecki"]');
+    await p.click('.ha-stage article:visible .ha-mount');
+    await p.click('[data-zoom="1"]');
+    assert.equal(await p.innerText('[data-zoom="0"]'),'200%');
+    await audit(p);
+    await p.keyboard.press('Escape');
+    assert.equal(await p.locator('dialog[open]').count(),0);
+    await p.click('[data-slide="pilecki"] a[href^="#map-"]');
+    await p.waitForSelector('.gm-scale');
+    assert.equal(await p.innerText('.gm-story h3'),'Auschwitz');
+    assert.equal(await p.locator('.gm-jump option').count(),37);
+    await p.click('[data-era="3"]');
+    assert((await p.locator('.gm-jump option').count())<10);
+    await p.click('[data-change="0"]');
+    await p.click('[data-change="home"]');
+    await p.click('[data-era="0"]');
+    await p.selectOption('.gm-jump','map-karski-3');
+    assert.equal(await p.innerText('.gm-story h3'),'Waszyngton');
+    assert(requests.includes('/vh/terrain.json'));
+    await audit(p);
+    assert.equal(await p.getAttribute('.langs [lang=en]','href'),'/archive/#map-karski-3');
+    await p.click('[data-to=story]');
+    await p.waitForSelector('.ph-cinema[data-chapter="3"]');
+    await p.click('[data-segment="1"]');
+    await p.keyboard.press('ArrowLeft');
+    assert.equal(await p.getAttribute('.ph-cinema','data-chapter'),'1');
+    await p.click('[data-theater]');
+    await p.click('[data-auto]');
+    assert.equal(await p.getAttribute('[data-auto]','aria-pressed'),'true');
+    await p.click('[data-auto]');
+    await p.click('[data-skip="1"]');
+    await audit(p);
+    await p.keyboard.press('Escape');
+    await p.waitForSelector('.ph-home .ph-cinema');
+    assert.equal(await p.getAttribute('.langs [lang=en]','href'),'/people/jan-karski/#story-2');
+    await p.click('.langs [lang=en]');
+    await p.waitForSelector('.ph-cinema[data-chapter="2"]');
+    await p.click('.ph-scenes [data-page="1"] .ph-mark');
+    await p.waitForSelector('.gm-scale');
+    assert.equal(await p.innerText('.gm-story h3'),'Warsaw');
+    assert.equal(await p.evaluate(()=>localStorage.length),0);
+    await c.close();
+    const plain=await open('/archive/',320,{javaScriptEnabled:false});
+    await fit(plain.page,'English archive without JavaScript');
+    assert.equal(await plain.page.locator('[data-reach]:visible').count(),37);
+    assert.equal(await plain.page.locator('.ha-walk a:visible').count(),17);
+    await plain.c.close();
+    const desk=await open('/archiwum/#map-emil-3',1440,{reducedMotion:'reduce'});
+    await desk.page.waitForSelector('.gm-scale');
+    assert.equal(await desk.page.innerText('.gm-story h3'),'Ziemia Ognista');
+    await audit(desk.page);
+    await desk.c.close();
+    console.log('Archive, image viewer, map, biography, PL/EN chapter links, no-JS alternatives OK');
+  }
+
   for(const [url,budget] of [['/authorial-profile/pl/',250000],['/rap-ort/pl/',225000],
     ['/sztab/pl/',250000],['/pl/',345000],['/swiaty/',295000],['/edukacja/',300000],
     ['/szukaj/',375000],['/utwory/polsko-trwaj/',275000]]){

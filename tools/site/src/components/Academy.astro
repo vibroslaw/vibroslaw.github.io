@@ -3,7 +3,7 @@ import {learning} from '../data/learning';
 import {forTrack,plateUrl} from '../data/archive';
 import {stations,moments as story} from '../data/chronicles';
 import {pad} from '../data/music';
-import {type Lang} from '../data/site';
+import {routes,type Lang} from '../data/site';
 import Desk from './Desk.astro';
 import Icon from './Icon.astro';
 import '../styles/academy.css';
@@ -47,7 +47,7 @@ const start=learning.find(row=>row.lesson.card==='ijp')!;
   <a href="#timeline"><Icon name="orbit" size={19}/>{pl?'Oś czasu':'Timeline'}</a>
   <a href="#library" data-owner hidden><Icon name="save" size={17}/>{pl?'Moja biblioteka':'My library'}</a>
   <a href="#people"><Icon name="book" size={18}/>{pl?'Lekcje i karty':'Lessons and cards'}</a>
-  <a href="#archive"><Icon name="film" size={18}/>{pl?'Archiwum':'Archive'}</a>
+  <a href={routes.archive[lang][1]}><Icon name="film" size={18}/>{pl?'Archiwum':'Archive'}</a>
  </nav>
 </section>
 <section class="ac-exhibit" id="timeline" aria-labelledby="ac-years">

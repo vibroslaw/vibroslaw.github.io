@@ -8,7 +8,7 @@ interface Props {lang:Lang; item:Plate; profile?:boolean}
 const {lang,item,profile=false}=Astro.props;
 const pl=lang==='pl',t=item[lang],pick=(a:string,b:string)=>pl?a:b;
 const person=people.find(p=>p.key===item.person);
-const url=plateUrl(item.key),index=routes.education[lang][1]+'#archive';
+const url=plateUrl(item.key),index=routes.archive[lang][1]+'#plate-'+item.key;
 const first=primary(item);
 const credit=item.credit+(item.anonymous?pick(' · Autor nieznany',' · Unknown photographer'):'');
 const zoom=pick('Powiększ','Enlarge');

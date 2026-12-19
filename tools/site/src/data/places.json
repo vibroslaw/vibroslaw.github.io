@@ -1,0 +1,149 @@
+{
+  "auschwitz": {
+    "pl": "Auschwitz",
+    "en": "Auschwitz",
+    "x": 19.204,
+    "y": 50.027,
+    "area": false
+  },
+  "london": {
+    "pl": "Londyn",
+    "en": "London",
+    "x": -0.127,
+    "y": 51.507,
+    "area": false
+  },
+  "warsaw": {
+    "pl": "Warszawa",
+    "en": "Warsaw",
+    "x": 21.012,
+    "y": 52.23,
+    "area": false
+  },
+  "wizna": {
+    "pl": "Okolice Wizny",
+    "en": "Wizna area",
+    "x": 22.38,
+    "y": 53.2,
+    "area": true
+  },
+  "dc": {
+    "pl": "Waszyngton",
+    "en": "Washington, DC",
+    "x": -77.04,
+    "y": 38.9,
+    "area": false
+  },
+  "iran": {
+    "pl": "Iran",
+    "en": "Iran",
+    "x": 53.6,
+    "y": 32.2,
+    "area": true
+  },
+  "iraq": {
+    "pl": "Irak",
+    "en": "Iraq",
+    "x": 43.6,
+    "y": 33.1,
+    "area": true
+  },
+  "gdansk": {
+    "pl": "Gdańsk",
+    "en": "Gdańsk",
+    "x": 18.65,
+    "y": 54.35,
+    "area": false
+  },
+  "vilnius": {
+    "pl": "Wilno",
+    "en": "Vilnius",
+    "x": 25.28,
+    "y": 54.69,
+    "area": false
+  },
+  "dubingiai": {
+    "pl": "Dubinki",
+    "en": "Dubingiai",
+    "x": 25.45,
+    "y": 55.06,
+    "area": false
+  },
+  "hungary": {
+    "pl": "Węgry",
+    "en": "Hungary",
+    "x": 19.5,
+    "y": 47.15,
+    "area": true
+  },
+  "france": {
+    "pl": "Południe Francji",
+    "en": "Southern France",
+    "x": 5.7,
+    "y": 44.35,
+    "area": true
+  },
+  "normandy": {
+    "pl": "Normandia",
+    "en": "Normandy",
+    "x": -0.28,
+    "y": 49.05,
+    "area": true
+  },
+  "breda": {
+    "pl": "Breda",
+    "en": "Breda",
+    "x": 4.78,
+    "y": 51.59,
+    "area": false
+  },
+  "northolt": {
+    "pl": "RAF Northolt",
+    "en": "RAF Northolt",
+    "x": -0.418,
+    "y": 51.55,
+    "area": false
+  },
+  "markowa": {
+    "pl": "Markowa",
+    "en": "Markowa",
+    "x": 22.33,
+    "y": 50.026,
+    "area": false
+  },
+  "majdan": {
+    "pl": "Majdan Kozic Górnych",
+    "en": "Majdan Kozic Górnych",
+    "x": 22.734,
+    "y": 51.099,
+    "area": false
+  },
+  "tierra": {
+    "pl": "Ziemia Ognista",
+    "en": "Tierra del Fuego",
+    "x": -67.7,
+    "y": -54.4,
+    "area": true
+  },
+  "krakow": {
+    "pl": "Kraków",
+    "en": "Kraków",
+    "x": 19.94,
+    "y": 50.064,
+    "area": false
+  },
+  "paris": {
+    "pl": "Paryż",
+    "en": "Paris",
+    "x": 2.35,
+    "y": 48.86,
+    "area": false
+  },
+  "poznan": {
+    "pl": "Poznań",
+    "en": "Poznań",
+    "x": 16.93,
+    "y": 52.41,
+    "area": false
+  }
+}

@@ -1,0 +1,94 @@
+---
+import {type Lang} from '../data/site';
+import {type Person,pad} from '../data/music';
+import {plateUrl} from '../data/archive';
+import {gallery,screenings} from '../data/exhibition';
+import Desk from './Desk.astro';
+import Icon from './Icon.astro';
+import '../styles/portrait.css';
+interface Props {lang:Lang;person:Person}
+const {lang,person}=Astro.props;
+const pl=lang==='pl',t=(a:string,b:string)=>pl?a:b;
+const rows=screenings(lang);
+const order=rows.findIndex(row=>row.person.key===person.key);
+const {doc,proof,list,lesson,events,after}=rows[order];
+const next=rows[(order+1)%rows.length];
+const thumb=doc[lang],song=list[0];
+const settings=[lesson.photo,lesson.photo==='identity'?'letter':'identity',lesson.photo==='memory'?'reading':'memory'];
+const time=(s:string)=>Math.max(12,Math.ceil(s.split(/\s+/).length*.47)+4);
+const lengths=[...events.map(e=>time(e.headline+' '+e.text)),time(after)];
+const duration=lengths.reduce((a,b)=>a+b,0);
+const link=gallery[lang];
+---
+<section class="record-hero ph-hero" aria-labelledby="ph-name">
+ <Desk {lang} photo={lesson.photo}/>
+ <div class="wrap ph-home" id="portrait">
+  {events.map(e=><span aria-hidden="true" id={'story-'+e.chapter}></span>)}<span id="story-4" aria-hidden="true"></span>
+  <div class="ph-cinema" data-chapter="1" data-cycle-times={lengths.join(',')}>
+   <div class="ph-film" aria-hidden="true">
+    {settings.map((photo,i)=><img alt="" data-still={i} data-picture={'/vh/'+photo+'.webp'}/>)}
+    <div></div>
+   </div>
+   <div class="ph-top">
+    <a href={link+'#portraits'}><Icon name="film" size={17}/>{t('Biografie','Biographies')} · {pad(lesson.no)}</a>
+    <small>{lesson.period}</small>
+    <button type="button" data-theater aria-label={t('Rozwiń pokaz','Expand presentation')} aria-pressed="false" hidden>
+     <Icon name="expand" size={18}/><Icon name="minimize" size={18}/>
+    </button>
+   </div>
+   <div class="ph-content">
+    <div class="ph-copy">
+     <h1 id="ph-name">{person.name}</h1>
+     <div class="ph-scenes" aria-live="polite">
+      {events.map((e,i)=><article data-page={i} hidden={i!==0}>
+       <div class="ph-date"><time datetime={e.date}>{e.label}</time>
+        {e.site&&<a class="ph-mark" href={link+'#'+e.id} title={e.role}><Icon name="pin" size={15}/>{e.site[lang]}</a>}
+       </div>
+       <h2>{e.headline}</h2><p>{e.text}</p>
+       <a class="ph-ref" href={e.ref.source} target="_blank" rel="noopener noreferrer"><Icon name="arrow" size={14}/><span>{e.ref.cite}</span></a>
+      </article>)}
+      <article data-page="3" hidden>
+       <div class="ph-date">{t('Epilog','Epilogue')}</div>
+       <h2>{lesson[lang].title}</h2>
+       <p>{after}</p>
+       <a class="ph-ref" href={song.path[lang]+'#lesson'}><Icon name="book" size={17}/>{t('Praca ze źródłami','Study the sources')}</a>
+      </article>
+     </div>
+    </div>
+    <div class="ph-frame">
+      <div class="ph-dial" aria-hidden="true"></div>
+      <a href={link+'#plate-'+doc.key}>
+       <div class="ph-proof" style={'--proportion:'+doc.width/doc.height}>
+         <img src={proof} data-large-photo={plateUrl(doc.key)} alt={thumb.alt} width={doc.width} height={doc.height}/>
+       </div>
+       <span><Icon name="lens" size={15}/>{t('Kadr','Frame')} {pad(doc.number)} · {thumb.date}</span>
+      </a>
+    </div>
+   </div>
+   <div class="ph-controls" hidden>
+     <div class="ph-play">
+      <button type="button" data-auto aria-pressed="false"><Icon name="play" size={16}/><Icon name="pause" size={16}/><span>{t('Uruchom pokaz','Play story')}</span></button>
+      <span><b>0:00</b> / {Math.floor(duration/60)}:{pad(duration%60)}</span>
+     </div>
+     <nav class="ph-nav" aria-label={t('Rozdziały biografii','Biography chapters')}>
+       {lengths.map((_,i)=><button type="button" data-segment={i} aria-pressed={i?'false':'true'} title={events[i]?.headline??t('Epilog','Epilogue')}>
+         <i></i>{i===3?t('Epilog','Epilogue'):pad(i+1)+' · '+events[i].year}
+       </button>)}
+     </nav>
+     <div class="ph-arrows">
+      <button type="button" data-skip="-1" aria-label={t('Poprzedni rozdział','Previous chapter')}><Icon name="previous" size={19}/></button>
+      <button type="button" data-skip="1" aria-label={t('Następny rozdział','Next chapter')}><Icon name="right" size={19}/></button>
+     </div>
+   </div>
+  </div>
+ </div>
+ <div class="wrap ph-links">
+  <a href={song.path[lang]}><Icon name="disc" size={19}/>{song.title}</a>
+  <a href="#timeline"><Icon name="orbit" size={17}/>{t('Oś czasu','Timeline')}</a>
+  <a href="#archive"><Icon name="lens" size={17}/>{t('W archiwum','In the archive')}</a>
+  <a href={song.path[lang]+'#lesson'}><Icon name="book" size={17}/>{t('Otwórz lekcję','Open lesson')}</a>
+  <a href={next.person.path[lang]+'#story-1'}>{next.person.name}<Icon name="right" size={17}/></a>
+ </div>
+ <dialog class="ph-hall" aria-label={person.name}></dialog>
+</section>
+<script>import '../scripts/portrait';</script>

@@ -60,7 +60,7 @@ def ownership(rows, old):
 
 
 AUGMENTED = {"sitemap.xml"}
-MUSIC = re.compile(r"(?:(?:utwory|tracks|osoby|people|albumy|albums)/[a-z0-9-]+|szukaj|search|swiaty|worlds|edukacja|education|sluchowiska|audio-stories|(?:niepodlegla|unbroken|quod-manet)(?:/pl)?)/index\.html")
+MUSIC = re.compile(r"(?:(?:utwory|tracks|osoby|people|albumy|albums)/[a-z0-9-]+|szukaj|search|swiaty|worlds|edukacja|education|archiwum|archive|sluchowiska|audio-stories|(?:niepodlegla|unbroken|quod-manet)(?:/pl)?)/index\.html")
 
 
 def combine(legacy, taken, emitted):
@@ -242,7 +242,15 @@ def audit(root, rows, expected, source=ROOT):
     songs = json.loads((ROOT / "tools/catalog/music.json").read_text())["recordings"]
     slugs = json.loads((SITE / "src/data/slugs.json").read_text())
     people = json.loads((SITE / "src/data/people.json").read_text())
-    require(len(new_pages) == 2 * (len(songs) + len(people) + 10), "Incomplete music inventory")
+    exhibition = {"/archiwum/", "/archive/"}
+    require(exhibition <= set(new_pages) and len(new_pages) == 2 * (len(songs) + len(people) + 10) + len(exhibition),
+            "Incomplete music and historical archive inventory")
+    for location in exhibition:
+        archive = pages[location]
+        require({"gallery", "atlas", "portraits"} <= set(archive.ids)
+                and sum(x.startswith("plate-") for x in archive.ids) == 22
+                and sum(x.startswith("map-") for x in archive.ids) == 37,
+                "Missing photographs or map events at " + location)
     for url in new_pages:
         page = pages[url]
         canonical.update(page.canonical)

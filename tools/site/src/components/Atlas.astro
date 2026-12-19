@@ -1,0 +1,73 @@
+---
+import {entries,geo} from '../data/exhibition';
+import {type Lang} from '../data/site';
+import Icon from './Icon.astro';
+import '../styles/atlas.css';
+interface Props {lang:Lang}
+const {lang}=Astro.props;
+const pl=lang==='pl',t=(a:string,b:string)=>pl?a:b;
+const stops=entries(lang);
+const pins=Object.entries(geo).map(([key,row])=>({key,x:row.x,y:row.y,label:row[lang],area:row.area}));
+const first=stops.find(s=>s.id==='map-pilecki-1')!;
+---
+<section id="atlas" aria-labelledby="atlas-title">
+ {stops.map(row=><span aria-hidden="true" id={row.id}></span>)}
+ <div class="wrap" data-atlas={JSON.stringify({stops,pins})}>
+  <div class="gm-head">
+    <div><p class="overline">1910 — 1963 · {pins.length} {t('miejsc i regionów','places and regions')}</p>
+    <h2 id="atlas-title">{t('Mapa wydarzeń','Event map')}</h2></div>
+    <div class="gm-eras" role="group" aria-label={t('Okres','Period')} hidden>
+      {[t('Wszystkie lata','All years'),'1910–1919','1939–1945','1946–1963'].map((label,i)=><button data-era={i} aria-pressed={i===0?'true':'false'}>{label}</button>)}
+    </div>
+  </div>
+  <div class="gm-box" hidden>
+    <div class="gm-map">
+     <div class="gm-chart" tabindex="0" aria-label={t('Mapa. Przesuwaj strzałkami, zmieniaj skalę klawiszami plus i minus.','Map. Pan with arrow keys and zoom with plus and minus.')} role="region">
+      <canvas aria-hidden="true"></canvas>
+      <div class="gm-spots"></div>
+     </div>
+     <div class="gm-north" aria-hidden="true"><span>N</span><svg viewBox="0 0 80 80" width="61" height="61" fill="none" stroke="currentColor"><circle cx="40" cy="40" r="26" stroke-opacity=".65"/><circle cx="40" cy="40" r="29" stroke-dasharray="1 4"/><path d="M40 1l5 34 32 5-32 5-5 34-5-34-32-5 32-5z"/><path d="M40 2v38l-5-5zm0 76V40l5 5zM3 40h37l-5 5zm74 0H40l5-5z" fill="currentColor"/></svg></div>
+     <div class="gm-tools">
+       <button data-change="1" aria-label={t('Przybliż mapę','Zoom map in')}><Icon name="plus"/></button>
+       <button data-change="-1" aria-label={t('Oddal mapę','Zoom map out')}>−</button>
+       <button data-change="0" title={t('Widok świata','World view')} aria-label={t('Widok świata','World view')}><Icon name="globe" size={18}/></button>
+       <button data-change="home" aria-label={t('Wróć do wydarzenia','Centre on event')} title={t('Wróć do wydarzenia','Centre on event')}><Icon name="pin" size={18}/></button>
+     </div>
+     <div class="gm-scale" hidden></div>
+     <a class="gm-credit" href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth <Icon name="arrow" size={12}/></a>
+     <small class="gm-status" role="status">{t('Wczytywanie mapy…','Loading the map…')}</small>
+    </div>
+    <div class="gm-sheet">
+     <div class="gm-run">
+      <button data-hop="-1" aria-label={t('Poprzednie wydarzenie','Previous event')}><Icon name="previous" size={17}/></button>
+      <span><b></b><i></i><small></small></span>
+      <button data-hop="1" aria-label={t('Następne wydarzenie','Next event')}><Icon name="right" size={17}/></button>
+     </div>
+     <div class="gm-story" aria-live="polite" aria-atomic="true">
+      <div class="gm-time"><span></span><time></time></div>
+      <h3>{first.city}</h3>
+      <a class="gm-subject" href={first.story}><img alt="" width="42" height="52"/><div><strong></strong><span></span></div><Icon name="right" size={17}/></a>
+      <p>{first.text}</p>
+      <a class="gm-cite" target="_blank" rel="noopener noreferrer" href={first.source}><Icon name="arrow" size={15}/><span>{first.cite}</span></a>
+      <a class="gm-base" href="https://edukacja.ipn.gov.pl/download/210/691958/IPN-folderdywizjon303-A3wZ-K4.pdf#page=1" target="_blank" rel="noopener noreferrer" hidden><Icon name="arrow" size={15}/>{t('IPN · Baza w Northolt','IPN · Northolt base')}</a>
+      <div class="gm-links">
+       <a data-to="story" href={first.story}><Icon name="film" size={18}/>{t('Biografia','Biography')}</a>
+       <a data-to="lesson" href={first.lesson}><Icon name="book" size={18}/>{t('Lekcja','Lesson')}</a>
+       <a data-to="track" href={first.track}><Icon name="play" size={15}/>{t('Utwór','Track')}</a>
+      </div>
+     </div>
+    </div>
+  </div>
+  <div class="gm-panel" hidden>
+   <label>{t('Przejdź do wydarzenia','Jump to an event')}<select class="gm-jump"></select></label>
+   <div class="gm-related"><span></span><div></div></div>
+  </div>
+  <details class="gm-register" open>
+   <summary>{t('Wykaz wydarzeń i opis mapy','Event directory and map notes')} <Icon name="chevron" size={16}/></summary>
+   <p>{t('Punkty wskazują miejscowość, obszar lub miejsce związane z wydarzeniem. Przerywany okrąg oznacza region. Liczba w znaczniku grupuje pobliskie miejsca. Mapa nie odtwarza granic państw ani dokładnego przebiegu podróży.','Markers locate a town, an area or a place linked to the event. A dashed circle denotes a region. A numbered marker groups nearby places. The map omits political borders and does not trace exact journeys.')}</p>
+   <p>{t('Wybrzeża, jeziora i rzeki według Natural Earth w skali 1:50 000 000. Odwzorowanie Mercatora. Skala liniowa odnosi się do środka widoku.','Coasts, lakes and rivers from Natural Earth at 1:50,000,000. Mercator projection. The scale bar applies at the centre of the view.')}</p>
+   <ol>{stops.map(row=><li><a data-reach={row.id} href={row.story}>{row.when} · {row.city} · {row.person} <span>{row.heading}</span></a></li>)}</ol>
+  </details>
+ </div>
+</section>
+<script>import '../scripts/atlas';</script>

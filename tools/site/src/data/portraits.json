@@ -1,0 +1,359 @@
+{
+  "witold-pilecki": {
+    "pin": [
+      "auschwitz",
+      "auschwitz",
+      "auschwitz"
+    ],
+    "pl": [
+      "Wewnątrz obozu",
+      "Raport poza drutami",
+      "Trzy relacje"
+    ],
+    "en": [
+      "Inside the camp",
+      "A report gets out",
+      "Three accounts"
+    ],
+    "after": {
+      "pl": "Raport trafił do Komendy Głównej rok przed ucieczką autora. Czytając relacje, zwróć uwagę na to, kto mógł przenieść wiadomości.",
+      "en": "The report reached headquarters a year before its author escaped. As you read, look for the people who could carry the news."
+    }
+  },
+  "elzbieta-zawacka": {
+    "pin": [
+      "london",
+      "-",
+      "warsaw"
+    ],
+    "pl": [
+      "Misja w Londynie",
+      "Droga powrotna",
+      "Służba w powstaniu"
+    ],
+    "en": [
+      "A mission to London",
+      "The journey back",
+      "During the uprising"
+    ],
+    "after": {
+      "pl": "Zawacka przewoziła wiadomości. W Londynie sama zabierała głos w sprawie służby kobiet. Która z tych ról wybrzmiewa w utworze?",
+      "en": "Zawacka carried messages. In London she also spoke up for women in military service. Which role do you hear in the song?"
+    }
+  },
+  "wladyslaw-raginis": {
+    "pin": [
+      "wizna",
+      "wizna",
+      "wizna"
+    ],
+    "pl": [
+      "Podejście od Jedwabnego",
+      "Schrony pod Maliszewem",
+      "Koniec obrony"
+    ],
+    "en": [
+      "From Jedwabne",
+      "The Maliszewo bunkers",
+      "The defence ends"
+    ],
+    "after": {
+      "pl": "Na mapie Wiznę oznacza jeden punkt. W terenie Raginis odpowiadał za około dziewięć kilometrów umocnień.",
+      "en": "Wizna appears as a single point on the map. On the ground, Raginis was responsible for about nine kilometres of defences."
+    }
+  },
+  "jan-karski": {
+    "pin": [
+      "-",
+      "warsaw",
+      "dc"
+    ],
+    "pl": [
+      "Z dyplomacji do podziemia",
+      "Świadek w getcie",
+      "Rozmowa w Waszyngtonie"
+    ],
+    "en": [
+      "From diplomacy to resistance",
+      "A witness in the ghetto",
+      "The Washington meeting"
+    ],
+    "after": {
+      "pl": "Wróć do zdjęcia z Waszyngtonu. Która informacja z podpisu pozwala odróżnić widoczne na nim spotkanie od rozmowy z Rooseveltem?",
+      "en": "Return to the Washington photograph. Which detail in the caption distinguishes that meeting from the one with Roosevelt?"
+    }
+  },
+  "wladyslaw-anders": {
+    "pin": [
+      "-",
+      "iran",
+      "iraq"
+    ],
+    "pl": [
+      "Formowanie armii",
+      "Rodziny w drodze",
+      "Powstaje 2. Korpus"
+    ],
+    "en": [
+      "Raising an army",
+      "Families on the move",
+      "The Second Corps takes shape"
+    ],
+    "after": {
+      "pl": "Na szlaku armii były też dzieci. Spróbuj odczytać te same daty z punktu widzenia rodziny, która musiała wyjechać.",
+      "en": "Children travelled with the army. Read the same dates from the perspective of a family forced to leave."
+    }
+  },
+  "danuta-siedzikowna": {
+    "pin": [
+      "-",
+      "gdansk",
+      "gdansk"
+    ],
+    "pl": [
+      "Sanitariuszka i kolporterka",
+      "Aresztowanie w Gdańsku",
+      "Siedemnaście lat"
+    ],
+    "en": [
+      "A medic distributing the press",
+      "Arrest in Gdańsk",
+      "Seventeen years old"
+    ],
+    "after": {
+      "pl": "Między datą zdjęcia a datą śmierci „Inki” upłynęło niespełna szesnaście miesięcy. Co można powiedzieć o tym czasie na podstawie biogramu?",
+      "en": "Less than sixteen months separate this photograph from Inka’s death. What does the biography tell us about that time?"
+    }
+  },
+  "zygmunt-szendzielarz": {
+    "pin": [
+      "-",
+      "vilnius",
+      "dubingiai"
+    ],
+    "pl": [
+      "Wrześniowa niewola",
+      "Szlaki z Wilna",
+      "Cywile w Dubinkach"
+    ],
+    "en": [
+      "Captured in September",
+      "Routes from Vilnius",
+      "Civilians in Dubingiai"
+    ],
+    "after": {
+      "pl": "Wśród zabitych były dzieci. Czytając o odpowiedzialności dowódcy, oddziel ustalenia o losie ofiar od sporu o wydane rozkazy.",
+      "en": "Children were among those killed. Separate what is known about the victims from the debate over the commander’s orders."
+    }
+  },
+  "krystyna-skarbek": {
+    "pin": [
+      "-",
+      "hungary",
+      "france"
+    ],
+    "pl": [
+      "Początek służby",
+      "Aresztowanie na Węgrzech",
+      "Skok nad Francją"
+    ],
+    "en": [
+      "Entering the service",
+      "Arrest in Hungary",
+      "A parachute drop in France"
+    ],
+    "after": {
+      "pl": "W brytyjskim archiwum szukaj też nazwiska Christine Granville. Jak zmieniłyby się wyniki wyszukiwania, gdyby zachowano tylko jedno nazwisko?",
+      "en": "Look for Christine Granville in British records too. How would your search change if only one of her names had survived?"
+    }
+  },
+  "maksymilian-kolbe": {
+    "pin": [
+      "auschwitz",
+      "auschwitz",
+      "auschwitz"
+    ],
+    "pl": [
+      "Numer 16670",
+      "Franciszek Gajowniczek",
+      "Dwa losy"
+    ],
+    "en": [
+      "Prisoner 16670",
+      "Franciszek Gajowniczek",
+      "Two lives"
+    ],
+    "after": {
+      "pl": "Czytając relację muzeum, zatrzymaj się przy nazwisku człowieka, który przeżył. Jak jego obecność zmienia opowieść o wyborze Kolbego?",
+      "en": "Pause at the survivor’s name as you read the museum account. How does his presence change the way we understand Kolbe’s decision?"
+    }
+  },
+  "stanislaw-maczek": {
+    "pin": [
+      "normandy",
+      "breda",
+      "breda"
+    ],
+    "pl": [
+      "Wejście do walki",
+      "Wyzwolenie Bredy",
+      "Następnego dnia"
+    ],
+    "en": [
+      "Entering the battle",
+      "The liberation of Breda",
+      "The following day"
+    ],
+    "after": {
+      "pl": "Miasto jest to samo. Jednego dnia źródła opisują działania dywizji, kolejnego także mieszkańców. Co widać dopiero z tej drugiej perspektywy?",
+      "en": "The city stays the same. One day the sources follow the division. The next, residents come into view. What does their perspective reveal?"
+    }
+  },
+  "witold-urbanowicz": {
+    "pin": [
+      "northolt",
+      "northolt",
+      "-"
+    ],
+    "pl": [
+      "Eskadra „A”",
+      "Dywizjon 303",
+      "Misja w Stanach Zjednoczonych"
+    ],
+    "en": [
+      "A Flight",
+      "No. 303 Squadron",
+      "A mission to the United States"
+    ],
+    "after": {
+      "pl": "W sierpniu Urbanowicz dowodził eskadrą, we wrześniu całym dywizjonem. Zwróć uwagę na jedno słowo, które zmienia skalę odpowiedzialności.",
+      "en": "Urbanowicz led a flight in August and a squadron in September. Notice how one word changes the scale of his responsibility."
+    }
+  },
+  "rodzina-ulmow": {
+    "pin": [
+      "-",
+      "markowa",
+      "markowa"
+    ],
+    "pl": [
+      "Niemieckie rozporządzenie",
+      "Dom w Markowej",
+      "Zamordowani sąsiedzi"
+    ],
+    "en": [
+      "The German decree",
+      "The house in Markowa",
+      "Neighbours murdered"
+    ],
+    "after": {
+      "pl": "Na fotografii widać tylko część osób związanych z tym domem. Odszukaj w źródle imiona ośmiorga Żydów, których ukrywali Ulmowie.",
+      "en": "The photograph shows only some of the people connected with this house. Find the names of the eight Jewish people whom the Ulmas sheltered."
+    }
+  },
+  "kazimierz-leski": {
+    "pin": [
+      "-",
+      "-",
+      "warsaw"
+    ],
+    "pl": [
+      "Szlaki kurierów",
+      "Nazwisko w dokumentach",
+      "„Bradl” w powstaniu"
+    ],
+    "en": [
+      "Courier routes",
+      "A name on the papers",
+      "“Bradl” in the uprising"
+    ],
+    "after": {
+      "pl": "Nazwisko, przybrana tożsamość i pseudonim pojawiają się w różnych dokumentach. Który zapis pozwala powiązać je z jedną osobą?",
+      "en": "A surname, a cover identity and a pseudonym appear in different records. Which entry lets you link all three to one person?"
+    }
+  },
+  "jozef-franczak": {
+    "pin": [
+      "-",
+      "-",
+      "majdan"
+    ],
+    "pl": [
+      "Ucieczka z transportu",
+      "Oddział „Uskoka”",
+      "Ostatnia obława"
+    ],
+    "en": [
+      "Escape in transit",
+      "Joining Uskok’s unit",
+      "The final manhunt"
+    ],
+    "after": {
+      "pl": "Między drugą i trzecią datą mija ponad szesnaście lat. Jaką część tej historii pomija skrót złożony z trzech wydarzeń?",
+      "en": "More than sixteen years separate the second and third dates. What does a story told through three events leave out?"
+    }
+  },
+  "emil-slatynski": {
+    "pin": [
+      "-",
+      "-",
+      "tierra"
+    ],
+    "pl": [
+      "Dowództwo pułku",
+      "Po ewakuacji",
+      "Slatyna na Ziemi Ognistej"
+    ],
+    "en": [
+      "Command of the regiment",
+      "After evacuation",
+      "Slatyna in Tierra del Fuego"
+    ],
+    "after": {
+      "pl": "Po wojnie Słatyński pracował m.in. w elektrowni i prowadził tartak. Co te dwa szczegóły dopowiadają do wojskowego portretu?",
+      "en": "After the war Słatyński worked at a power station and ran a sawmill. What do those details add to his military portrait?"
+    }
+  },
+  "ignacy-jan-paderewski": {
+    "pin": [
+      "krakow",
+      "paris",
+      "warsaw"
+    ],
+    "pl": [
+      "Pomnik w Krakowie",
+      "Komitet w Paryżu",
+      "Misja utworzenia rządu"
+    ],
+    "en": [
+      "A monument in Kraków",
+      "The Paris committee",
+      "Forming a government"
+    ],
+    "after": {
+      "pl": "Przyjrzyj się przepustce na konferencję pokojową z 1919 roku. Od odsłonięcia pomnika w Krakowie upłynęło prawie dziewięć lat. Co w tym czasie zmieniło się w publicznej roli pianisty?",
+      "en": "Study the 1919 peace conference pass. Almost nine years had passed since the unveiling in Kraków. How had the pianist’s public role changed?"
+    }
+  },
+  "jozef-cyrankiewicz": {
+    "pin": [
+      "auschwitz",
+      "auschwitz",
+      "poznan"
+    ],
+    "pl": [
+      "Konspiracja w obozie",
+      "Rada Wojskowa Obozu",
+      "Po protestach w Poznaniu"
+    ],
+    "en": [
+      "Underground work in the camp",
+      "The camp military council",
+      "After the Poznań protests"
+    ],
+    "after": {
+      "pl": "Komu służyła wiadomość wysyłana z obozu, a do kogo mówił premier przez radio? Porównaj odbiorców i okoliczności obu wypowiedzi.",
+      "en": "Who needed a message sent from the camp? Who heard the prime minister on the radio? Compare the audiences and circumstances of both communications."
+    }
+  }
+}
