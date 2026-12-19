@@ -1,0 +1,18 @@
+---
+import {plateUrl} from '../data/archive';
+import {pad} from '../data/music';
+import type {Session} from '../data/studio';
+import type {Lang} from '../data/site';
+interface Props{ lang:Lang; row:Session; first?:boolean }
+const {lang,row,first=true}=Astro.props;
+const {doc,track,person,lesson}=row;
+---
+<div class="st-case">
+  <div class="st-vinyl" aria-hidden="true"><img src={track.album.thumb} width="112" height="112" alt=""/></div>
+  <div class:list={['st-print',{'st-wide':doc.width>1.6*doc.height}]}>
+    <div class="st-rim"><span>{lang==='pl'?'Zbiory':'Collection'} &nbsp; · &nbsp; VH</span><i></i> № {pad(lesson.no)}</div>
+    <div class="st-mat"><img src={plateUrl(doc.key)} width={doc.width} height={doc.height} fetchpriority={first?'high':'low'} loading={first?'eager':'lazy'} alt={doc[lang].alt}/></div>
+    <div class="st-legend">{person.name}</div>
+    <div class="st-by">{doc.credit}</div>
+  </div>
+</div>

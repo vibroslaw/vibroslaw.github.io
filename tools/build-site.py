@@ -60,7 +60,7 @@ def ownership(rows, old):
 
 
 AUGMENTED = {"sitemap.xml"}
-MUSIC = re.compile(r"(?:(?:utwory|tracks|osoby|people|albumy|albums)/[a-z0-9-]+|szukaj|search|swiaty|worlds|edukacja|education|archiwum|archive|sluchowiska|audio-stories|(?:niepodlegla|unbroken|quod-manet)(?:/pl)?)/index\.html")
+MUSIC = re.compile(r"(?:(?:utwory|tracks|osoby|people|albumy|albums|pracownia|classroom)/[a-z0-9-]+|pracownia|classroom|szukaj|search|swiaty|worlds|edukacja|education|archiwum|archive|sluchowiska|audio-stories|(?:niepodlegla|unbroken|quod-manet)(?:/pl)?)/index\.html")
 
 
 def combine(legacy, taken, emitted):
@@ -243,8 +243,30 @@ def audit(root, rows, expected, source=ROOT):
     slugs = json.loads((SITE / "src/data/slugs.json").read_text())
     people = json.loads((SITE / "src/data/people.json").read_text())
     exhibition = {"/archiwum/", "/archive/"}
-    require(exhibition <= set(new_pages) and len(new_pages) == 2 * (len(songs) + len(people) + 10) + len(exhibition),
-            "Incomplete music and historical archive inventory")
+    studios = ("/pracownia/", "/classroom/")
+    classrooms = {base + p["key"] + "/" for base in studios for p in people}
+    workshops = set(studios) | classrooms
+    require((exhibition | workshops) <= set(new_pages)
+            and len(new_pages) == 2 * (len(songs) + len(people) + 10) + len(exhibition) + len(workshops),
+            "Incomplete catalogue, archive or classroom inventory")
+    music_links = json.loads((SITE / "src/data/youtube.json").read_text())
+    for base in studios:
+        require({url for url in classrooms if url.startswith(base)} <= pages[base].links,
+                "Missing classroom from studio: " + base)
+        for person in people:
+            uri = base + person["key"] + "/"
+            sheet = pages[uri]
+            track = next(song for song in songs if song["id"] == person["songs"][0])
+            media = music_links[track["id"]]
+            require({"plan", "classroom", "materials", *("scene-" + str(n) for n in range(1, 6))} <= set(sheet.ids)
+                    and {a.get("data-sheet") for t, a in sheet.tags if "data-sheet" in a} == {"student", "teacher"}
+                    and not any(t in {"video", "audio", "iframe"} for t, a in sheet.tags)
+                    and person["source"] in sheet.links
+                    and ("https://open.spotify.com/track/" + track["trackId"]) in sheet.links
+                    and {s for s in sheet.links if "watch?v=" in s or "youtu.be/" in s}
+                    == {"https://www.youtube.com/watch?v=" + media["id"]}
+                    and bool(track.get("advisory")) == any("data-explicit" in a for t, a in sheet.tags),
+                    "Incomplete lesson or unexpected media: " + uri)
     for location in exhibition:
         archive = pages[location]
         require({"gallery", "atlas", "portraits"} <= set(archive.ids)
@@ -275,7 +297,6 @@ def audit(root, rows, expected, source=ROOT):
             require(chapter in guide.ids and "#" + chapter in guide.links and target in guide.links
                     and url + "#" + chapter in pages[target].links, "Missing guide chapter " + chapter)
     index = json.loads((root / "vh/music.json").read_text())
-    music_links = json.loads((SITE / "src/data/youtube.json").read_text())
     require(music_links["trk-np-017"]["id"] == "S_bwv3_ed2U" and music_links["trk-np-010"]["id"] == "PBuhaC-Uo8M", "Distributor audio only")
     for lang, folder, az in (("pl","utwory","/szukaj/"),("en","tracks","/search/")):
         paths = {row["path"][lang] for row in index["rows"] if row["kind"] == "track"}

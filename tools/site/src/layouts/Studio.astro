@@ -1,0 +1,86 @@
+---
+import Site from './Site.astro';
+import Desk from '../components/Desk.astro';
+import Frame from '../components/StudioFrame.astro';
+import StudioPrefs from '../components/StudioPrefs.astro';
+import Icon from '../components/Icon.astro';
+import {room,workshops} from '../data/studio';
+import {pad,time} from '../data/music';
+import {routes,type Lang} from '../data/site';
+import '../styles/music.css';
+import '../styles/studio.css';
+interface Props {lang:Lang}
+const {lang}=Astro.props;
+const pl=lang==='pl',t=(a:string,b:string)=>pl?a:b;
+const rows=workshops(lang);
+const features=[1,16,4].map(id=>rows.find(row=>row.lesson.no===id)!);
+const title=routes.studio[lang][0];
+const description=t('17 scenariuszy lekcji historii z muzyką VIBROSŁAWA. Wybierz 15 lub 45 minut, wyświetl materiały klasie i wydrukuj karty pracy.','Teach history with music by VIBROSŁAW. Choose from 17 lesson plans, project the sources and print worksheets for 15 or 45 minutes of class time.');
+const albums=Array.from(new Map(rows.map(r=>[r.track.album.key,r.track.album.title])));
+const entity={'@type':'ItemList',name:title,numberOfItems:rows.length,itemListElement:rows.map((r,i)=>({'@type':'ListItem',position:i+1,name:r.lesson[lang].title,url:new URL(r.path[lang],Astro.site).href}))};
+---
+<Site {lang} page="music" world="raport" title={title+' · '+t('Historia z muzyką','History through music')+' · Veritas Humanum'} pair={room} {description} cover="/vh/reading.webp" {entity}>
+<section class="record-hero st-hero">
+ <Desk {lang} photo="reading"/>
+ <div class="wrap st-lead">
+   <div class="st-copy">
+    <a class="overline cue" href={routes.education[lang][1]}><i></i>{t('Akademia','Academy')} &nbsp; / &nbsp; Veritas Humanum</a>
+    <h1>{t('Pracownia','Teacher')} <em>{t('nauczyciela','studio')}</em></h1>
+    <p>{t('Wybierz jedną z 17 historii. Pokaż klasie fotografię, posłuchajcie utworu i sprawdźcie, co potwierdzają źródła.','Choose one of 17 stories. Share a photograph, listen to a song and ask what the evidence can tell you.')}</p>
+    <div class="st-actions">
+      <a class="action" href="#plans">{t('Wybierz lekcję','Choose a lesson')}<Icon name="chevron" size={17}/></a>
+      <a class="text-link" href="#guide">{t('Jak prowadzić zajęcia?','How it works')}<Icon name="right" size={18}/></a>
+    </div>
+    <div class="st-tags"><span>15 / 45 min</span><span>{t('Pokaz dla klasy','Class slides')}</span><span>{t('Karty A4','A4 sheets')}</span></div>
+   </div>
+   <section class="st-feature" aria-label={t('Propozycje na początek','Start here')}>
+    <div aria-live="polite" aria-atomic="true">
+     {features.map((r,i)=><a href={r.path[lang]} data-pick-plan={i} hidden={i!==0}>
+       <Frame {lang} row={r} first={i===0}/>
+       <div class="st-call"><div><small>{t('Scenariusz','Lesson')} {pad(r.lesson.no)} &nbsp; / &nbsp; {r.track.album.title.split(' · ')[0]}</small>
+       <h2>{r.lesson[lang].title}</h2></div><span><Icon name="right" size={23}/></span></div>
+     </a>)}
+    </div>
+    <div class="st-cycle" hidden>
+      <button type="button" aria-label={t('Poprzednia propozycja','Previous suggestion')} data-nudge="-1"><Icon name="previous"/></button>
+      {features.map((r,i)=><button aria-pressed={i===0?'true':'false'} type="button" data-to-plan={i} aria-label={r.person.name}><i></i></button>)}
+      <button type="button" aria-label={t('Następna propozycja','Next suggestion')} data-nudge="1"><Icon name="right"/></button>
+    </div>
+   </section>
+ </div>
+</section>
+<section class="wrap st-list" id="plans" aria-labelledby="st-label">
+  <div class="st-split">
+   <div><p class="overline">01 &nbsp; / &nbsp; {t('Tematy zajęć','Topics')}</p>
+   <h2 id="st-label">{t('Scenariusze lekcji','Lesson plans')}</h2></div>
+   <div class="st-filter" hidden>
+    <label><Icon name="search" size={18}/><input type="search" autocomplete="off" maxlength="100" placeholder={t('Nazwisko, temat, utwór…','Name, topic, track…')} aria-label={t('Szukaj scenariusza','Search lesson plans')}/></label>
+    <select aria-label={t('Filtruj według albumu','Filter by album')}><option value="">{t('Wszystkie albumy','All albums')}</option>
+      {albums.map(([key,label])=><option value={key}>{label}</option>)}</select>
+   </div>
+  </div>
+  <div class="st-stat" hidden><span role="status"></span><button hidden data-reset>{t('Wyczyść filtry','Clear filters')}</button></div>
+  <div class="st-index">
+   {rows.map(r=><a class="st-row" data-album={r.track.album.key} data-terms={[r.person.name,...r.person.aliases,r.lesson[lang].title,r.track.title,r.track.album.title,...r.events.map(e=>e.site?.[lang])].join(' ')} href={r.path[lang]}>
+     <span class="st-no">{pad(r.lesson.no)}</span>
+     <img src={r.proof} alt="" width="73" height="89" loading="lazy"/>
+     <div><small>{r.person.name}</small><h3>{r.lesson[lang].title}</h3></div>
+     <div class="st-track"><span lang="pl">{r.track.title}</span><small>{time(r.track.durationMs)}{r.track.advisory&&' · Explicit'}</small></div>
+     <Icon name="right"/>
+   </a>)}
+  </div>
+</section>
+<section class="st-guide" id="guide">
+ <div class="wrap">
+  <p class="overline">02 &nbsp; / &nbsp; {t('Przed lekcją','Preparation')}</p><h2>{t('Od pierwszego kadru do własnego wniosku','From a first look to a conclusion')}</h2>
+  <div class="st-steps">
+   <div><Icon name="book"/><h3>{t('Dobierz czas','Choose a length')}</h3><p>{t('Na 15 minut wystarczy tytuł lub fragment nagrania. W 45 minut jest czas na pełny odsłuch i porównanie materiałów w grupach.','Use the title or an excerpt for a 15-minute session. In 45 minutes you can play the full recording and compare sources in groups.')}</p></div>
+   <div><Icon name="screen"/><h3>{t('Przygotuj klasę','Set up the room')}</h3><p>{t('Sprawdź treść i dostęp do nagrania przed zajęciami. Omów z klasą temat wojny i przemocy. Daj uczniom możliwość pracy po cichu.','Review the content and test access to the music in advance. Prepare the class for discussion of war and violence. Offer a quiet alternative.')}</p></div>
+   <div><Icon name="feather"/><h3>{t('Zostaw ślad na papierze','Work on paper')}</h3><p>{t('Wydrukuj karty dla uczniów osobno. Zachowaj plan z podpowiedziami dla siebie. Odpowiedzi z pokazu nie są zapisywane.','Print student sheets separately. Keep the teaching notes for yourself. The presentation does not save answers.')}</p></div>
+  </div>
+  <a class="text-link" href={routes.archive[lang][1]}>{t('Przejdź do archiwum','Visit the archive')}<Icon name="right"/></a>
+ </div>
+</section>
+<StudioPrefs {lang}/>
+<script>import '../scripts/studio';</script>
+</Site>

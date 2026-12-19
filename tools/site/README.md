@@ -148,3 +148,12 @@ The homepage grid and the bilingual world chooser use WorldCards.astro and World
 - Lite shows a still frame, a jacket and eight small scene thumbnails. Larger images load when the collection opens or enters the viewport.
 - Cinematic loads transitions.css together with cinematic.css. Each project has its own wipe on the background plate. The main record animation and camera remain independent. Economy rendering and reduced motion skip these wipes.
 - On /swiaty/ or /worlds/ use the grid control, then the arrow keys, Home, End, Enter or Escape. Check the selected card and focus after closing. Switching to Lite during a transition must clear all previous plates and light effects.
+
+## Stage 13.6 · Teacher studio
+
+The two directories /pracownia/ and /classroom/ link to paired lesson plans using the stable person keys. Entry points include the Academy, profiles, the archive, the school programme and site search. The studio has no student accounts, analytics or new storage keys.
+
+1. To add a lesson, review the relationship in people.json, chronology, photo, citation, QR and the first approved recording. Complete the bilingual listening and final prompts in studio.ts and rerun the route, media, print, link and browser tests. The worksheet and the presentation use the same ordering exercise. Public album versions remain the only listening targets in this module.
+2. Open a plan, select 15 or 45 minutes and use the separate student and teacher print buttons. Browser print without a choice includes both pages. Test on A4 at 100 percent with browser page headers and footers off. The QR resolves directly to the first source. Long source names and translated text must fit with the answer lines intact.
+3. Project the five steps with next, previous, arrow keys, a swipe or the progress controls. The optional step timer pauses when the page is hidden. Changing step resets it and stops the embedded player. External services and off-site tabs are outside the timer's control. The clock never advances the lesson. Opening a new presentation clears the previous answers. Use the silent title option for restricted media or whenever the group needs it.
+4. Before public release, review the historical and age suitability of each class with an educator, test the actual projector and the physical phones, test music services on HTTPS and check the printed QR codes. Viewing a service frame is not proof that playback started. No live configuration was changed for this review.

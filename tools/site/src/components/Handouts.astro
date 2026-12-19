@@ -1,0 +1,59 @@
+---
+import {type Session,minutes,lengths,steps,method} from '../data/studio';
+import {pad,time} from '../data/music';
+import type {Lang} from '../data/site';
+import {plateUrl} from '../data/archive';
+interface Props{lang:Lang;row:Session}
+const {row,lang}=Astro.props;
+const {person:p,lesson:l,track,study,events,code,doc}=row;
+const d=doc[lang],pl=lang==='pl',t=(a:string,b:string)=>pl?a:b;
+const credit=doc.credit+(doc.anonymous?t(' · Autor nieznany',' · Unknown photographer'):'');
+const shuffled=row.shuffled;
+const refs=[p,l,...(l.more?[l.more]:[])];
+---
+<div class="ws-handouts">
+ {['student','teacher'].map(role=><section class="ws-sheet" data-sheet={role}>
+   <div class="ws-heading">
+    <img src="/vh/crest-vh.webp" alt="" width="32" height="32"/>
+    <span>Veritas Humanum</span>
+    <strong>{role==='student'?t('Karta ucznia','Student worksheet'):t('Plan prowadzącego','Teaching notes')} &nbsp; / &nbsp; {lang.toUpperCase()} · {pad(l.no)}</strong>
+   </div>
+   <h2>{l[lang].title}</h2>
+   <p class="ws-ident">{p.name} &nbsp; / &nbsp; {l.period} &nbsp; · &nbsp; {track.title} ({time(track.durationMs)}) {track.advisory&&' · Explicit'}</p>
+   {role==='student'?<>
+     <div class="ws-record">
+       <a href={doc.source}><img src={plateUrl(doc.key)} alt={d.alt}/></a>
+       <div><h3>01 &nbsp; {steps[lang][0]}</h3><p>{d.question}</p>
+       <p class="ws-line"></p><p class="ws-line"></p>
+       <a href={doc.source}>{credit} · {d.date}</a></div>
+     </div>
+     <div class="ws-part"><h3>02 &nbsp; {steps[lang][1]} · {t('Tytuł lub odsłuch','Title or recording')}</h3>
+      <p>{row.sound}</p>
+      <p class="ws-line"></p><p class="ws-line"></p></div>
+     <div class="ws-part"><h3>03 &nbsp; {t('Ponumeruj od najwcześniejszego wydarzenia. Dopisz daty.','Number the events, earliest first. Add the dates.')}</h3>
+     <div class="ws-squares">{shuffled.map(i=><div><b></b><span>{events[i].headline}</span><span class="ws-line"></span></div>)}</div></div>
+     <div class="ws-part"><h3>04 &nbsp; {steps[lang][3]}</h3><p>{study.task}</p>
+       <p class="ws-line"></p><p class="ws-line"></p><p class="ws-line"></p></div>
+     <div class="ws-part"><h3>05 &nbsp; {t('Wniosek i źródło','Conclusion and evidence')}</h3>
+      <p>{row.exit}</p><p class="ws-line"></p><p class="ws-line"></p></div>
+   </>:<>
+    <div class="ws-part"><h3>{t('Pytanie do zbadania','Question to investigate')}</h3><p>{study.task}</p>
+     <p class="ws-printnote">{track.advisory?t('Explicit. Najpierw sprawdź nagranie. Proponujemy pracę z samym tytułem.','Explicit. Review the recording first. Consider using the title only.'):t('Sprawdź temat i nagranie przed zajęciami. Wariant bez dźwięku opiera się na tytule.','Review the topic and song first. Use the title if working without sound.')}</p>
+    </div>
+    <div class="ws-part"><h3>{t('Przebieg','Sequence')} · {lengths.map(n=><span data-short={n===15?true:undefined} data-long={n===45?true:undefined}>{n} min</span>)}</h3>
+     {steps[lang].map((s,i)=><div class="ws-planline"><strong>{lengths.map(n=><span data-short={n===15?true:undefined} data-long={n===45?true:undefined}>{minutes[n][i]} min</span>)}</strong><span><b>{s}.</b> {method[lang][i]}</span></div>)}
+    </div>
+    <div class="ws-part"><h3>{t('Kolejność i źródła wydarzeń','Timeline and references')}</h3>
+      {events.map(e=><div class="ws-timeline"><a href={e.ref.source}>{e.label}</a><span>{e.text} [{refs.findIndex(x=>x.source===e.ref.source)+1}]</span></div>)}
+    </div>
+    <div class="ws-part"><h3>{t('Wskazówki do rozmowy','Discussion notes')}</h3><p>{study.reading}</p></div>
+    <div class="ws-part"><h3>{t('Na co zwrócić uwagę','What to look for')}</h3><p>{row.after}</p>
+    <p class="ws-printnote">{t('Sprawdź, czy uczeń oddziela obserwację od interpretacji oraz potrafi przypisać informację do źródła.','Look for a clear distinction between observation and interpretation, with a reference supporting the student’s claim.')}</p></div>
+   </>}
+   <div class="ws-bottom">
+    <div><h3>{t('Źródła','Sources')}</h3>{refs.map((a,i)=><a href={a.source}>[{i+1}] {a.cite}</a>)}
+    <p>{t('Kod QR otwiera źródło [1]. W wersji cyfrowej kliknij tytuł źródła.','The QR code opens source [1]. Select any reference in the digital version.')}</p></div>
+    <a href={p.source} aria-label={p.cite}><svg viewBox={'0 0 '+code.size+' '+code.size} shape-rendering="crispEdges"><path d={code.modules} fill="#000"/></svg></a>
+   </div>
+ </section>)}
+</div>

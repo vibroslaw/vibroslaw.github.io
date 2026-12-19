@@ -24,6 +24,9 @@ for(const lang of ['pl','en']){
   assert.equal(titles('62933')[0],'Cień pod Numerem 62933');
   assert.ok(!titles('4859').some(t=>t.includes('62933')));
   assert.ok(paths('62933').some(p=>p.endsWith('/jozef-cyrankiewicz/')));
+  assert.equal(paths('nauczyciel')[0],lang==='pl'?'/pracownia/':'/classroom/');
+  assert.equal(paths('classroom')[0],lang==='pl'?'/pracownia/':'/classroom/');
+  assert.equal(paths('mapa')[0],lang==='pl'?'/archiwum/':'/archive/');
   assert.equal(paths('ASSYLUM')[0],(lang==='pl'?'/swiaty/':'/worlds/')+'#assylum');
   assert.equal(paths('miedzy wierszami')[0],(lang==='pl'?'/swiaty/':'/worlds/')+'#miedzy-wierszami');
   assert.ok(paths('bohaterowie').includes(lang==='pl'?'/edukacja/':'/education/'));

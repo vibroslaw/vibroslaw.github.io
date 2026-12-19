@@ -1,0 +1,96 @@
+---
+import Site from './Site.astro';
+import Desk from '../components/Desk.astro';
+import Frame from '../components/StudioFrame.astro';
+import StudioPrefs from '../components/StudioPrefs.astro';
+import Classroom from '../components/Classroom.astro';
+import Handouts from '../components/Handouts.astro';
+import Icon from '../components/Icon.astro';
+import {room,workshops,minutes,lengths,steps,method,extended} from '../data/studio';
+import {pad,time} from '../data/music';
+import {routes,type Lang} from '../data/site';
+import '../styles/music.css';
+import '../styles/studio.css';
+import '../styles/session.css';
+interface Props {lang:Lang;person:string}
+const {lang,person}=Astro.props;
+const pl=lang==='pl',t=(a:string,b:string)=>pl?a:b;
+const row=workshops(lang).find(r=>r.person.key===person)!;
+const {person:p,lesson:l,track,doc,path,study,first}=row;
+const title=p.name+' · '+l[lang].title+' · '+routes.studio[lang][0];
+const description=t('Scenariusz lekcji historii z utworem „'+track.title+'”.','Teach history with “'+track.title+'”.')+' '+p.name+' · '+t('Pokaz dla klasy, materiały źródłowe i zadania do druku.','Class slides, historical sources and printable activities.');
+const entity={'@type':'LearningResource',name:l[lang].title,learningResourceType:'Lesson plan',inLanguage:lang,about:{'@type':'Thing',name:p.name},url:new URL(path[lang],Astro.site).href,citation:[p.source,l.source,doc.source]};
+const links=[p,l,...(l.more?[l.more]:[])];
+---
+<Site {lang} page="music" world="raport" {title} {description} pair={path} cover={'/vh/'+l.photo+'.webp'} {entity}>
+<div class="ws" data-key={p.key} data-minutes={JSON.stringify(minutes)} data-length="45">
+<section class="record-hero st-hero ws-hero">
+ <Desk {lang} photo="reading"/>
+ <div class="wrap st-lead">
+  <div class="st-copy">
+    <a class="overline cue" href={room[lang]}><Icon name="previous" size={17}/>{routes.studio[lang][0]}</a>
+    <h1>{l[lang].title}</h1>
+    <p>{p.name} &nbsp; · &nbsp; {l.period}</p>
+    <div class="ws-music"><Icon name="disc" size={19}/><span lang="pl">{track.title}</span> · {time(track.durationMs)}</div>
+    {track.advisory&&<p class="ws-advice" data-explicit>{t('Explicit · Przed lekcją sprawdź treść. Możesz pominąć nagranie i pracować z samym tytułem.','Explicit · Review the content first. You can skip playback and work with the title alone.')}</p>}
+    <div class="ws-choice" hidden role="group" aria-label={t('Czas lekcji','Lesson length')}>
+     {lengths.map(n=><button type="button" data-length-pick={n} aria-pressed={n===45?'true':'false'}>{n} min</button>)}
+    </div>
+    <div class="st-actions">
+     <button type="button" class="action" data-teach hidden aria-haspopup="dialog"><Icon name="screen"/>{t('Prowadź lekcję','Start lesson')}</button>
+     <a class="text-link" href="#plan">{t('Plan i wydruki','Plan and printouts')}<Icon name="chevron" size={15}/></a>
+    </div>
+    <p class="ws-footnote" data-short>{t('Praca z tytułem lub krótkim fragmentem utworu.','Use the title or a short excerpt.')}</p>
+    <p class="ws-footnote" data-long>{t('Czas na cały utwór i porównanie źródeł w grupach.','Time for a full listen and group work with sources.')}</p>
+  </div>
+  <div class="ws-aside" aria-hidden="true"><Frame {row} {lang}/></div>
+ </div>
+</section>
+<section class="wrap ws-overview" id="plan">
+ <div class="ws-notes">
+  <p class="overline">{t('Dla prowadzącego','Teaching notes')} &nbsp; / &nbsp; № {pad(l.no)}</p>
+  <h2>{t('Plan lekcji','Lesson plan')}</h2>
+  <p class="ws-objective">{t('Zadanie','Task')} · {study.task}</p>
+  <p>{t('Najpierw sprawdź materiały pod kątem wieku i wrażliwości grupy. Wybierz cichą pracę z tytułem, jeśli nie odtwarzasz utworu.','Review the material for your group’s age and needs. If you skip the recording, work with the title in silence.')}</p>
+  <div class="ws-prints" hidden>
+   <button data-paper="student"><Icon name="feather"/>{t('Drukuj kartę ucznia','Print student sheet')}</button>
+   <button data-paper="teacher"><Icon name="book"/>{t('Drukuj plan z podpowiedziami','Print teaching notes')}</button>
+  </div>
+  <noscript><p>{t('Wydrukuj stronę, aby otrzymać kartę i plan. Pokaz dla klasy wymaga JavaScript.','Print this page for both sheets. The presentation requires JavaScript.')}</p></noscript>
+  <details class="ws-solution">
+    <summary>{t('Wskazówki do omówienia','Discussion notes')}<Icon name="plus" size={16}/></summary>
+    <p>{study.reading}</p><p>{row.after}</p>
+  </details>
+ </div>
+ <ol class="ws-outline">
+  {steps[lang].map((s,i)=><li>
+    <div><small>{pad(i+1)}</small><h3>{s}</h3><span>
+     {lengths.map(n=><span data-short={n===15?true:undefined} data-long={n===45?true:undefined}>{minutes[n][i]} min</span>)}
+    </span></div>
+    <p>{method[lang][i]} <span data-long>{extended[lang][i]}</span></p>
+    <strong>{[doc[lang].question,row.sound,t('Co wydarzyło się najpierw?','Which event came first?'),study.task,row.exit][i]}</strong>
+  </li>)}
+ </ol>
+</section>
+<section class="ws-back" id="materials">
+ <div class="wrap">
+ <div>
+  <p class="overline">{t('Materiały do lekcji','Lesson material')}</p>
+  <h2>{t('Ścieżka źródeł','Source trail')}</h2>
+  {links.map((a,i)=><a class="ws-cite" href={a.source} rel="noopener noreferrer" target="_blank"><span>{pad(i+1)}</span>{a.cite}<Icon name="arrow" size={17}/></a>)}
+  <a class="ws-cite" href={doc.source} rel="noopener noreferrer" target="_blank"><Icon name="lens" size={17}/>{doc.credit} · {doc[lang].date}<Icon name="arrow" size={17}/></a>
+ </div>
+ <div>
+  <a href={track.path[lang]} class="text-link"><Icon name="disc"/>{track.title}</a>
+  <a href={p.path[lang]+'#story-1'} class="text-link"><Icon name="film"/>{t('Otwórz biografię','Open biography')}</a>
+  <a href={routes.archive[lang][1]+'#'+first.id} class="text-link"><Icon name="pin"/>{t('Na mapie','On the map')} · {first.site![lang]}</a>
+  <a href={track.path[lang]+'#lesson'} class="text-link"><Icon name="book"/>{t('Quiz i karta w Akademii','Quiz and Academy card')}</a>
+ </div>
+ </div>
+</section>
+<Classroom {row} {lang}/>
+<Handouts {row} {lang}/>
+</div>
+<StudioPrefs {lang}/>
+<script>import '../scripts/session';</script>
+</Site>

@@ -83,6 +83,12 @@ if(new Set(urls).size!==urls.length)throw Error('Duplicate URL');
 const pair=(s:string)=>({pl:s,en:s});
 export const finalEn='“Polsko, trwaj” closes the fourth act, “Generations”, and the album “Niepodległa. Pamięć ma imiona”. After “Przekazanie”, one question returns. What will the next generation do with the memories it inherits?';
 export const index:Entry[]=[
+  {kind:'page',title:{pl:routes.studio.pl[0],en:routes.studio.en[0]},path:{pl:routes.studio.pl[1],en:routes.studio.en[1]},
+   aliases:['lekcje dla szkół','dla nauczycieli','pracownia','nauczyciel','szkoła','karty pracy','teacher','classroom','worksheets','school','lesson plans'],
+   info:{pl:'Scenariusze i pokaz dla klasy',en:'Lesson plans and classroom slides'}},
+  {kind:'page',title:{pl:routes.archive.pl[0],en:routes.archive.en[0]},path:{pl:routes.archive.pl[1],en:routes.archive.en[1]},
+   aliases:['mapa','archiwum historyczne','fotografie','map','archives','photographs'],
+   info:{pl:'Fotografie i mapa wydarzeń',en:'Photographs and event map'}},
   {kind:'page',title:{pl:'Światy albumów',en:'Album worlds'},
    aliases:['cinematic','swiaty albumow','worlds'],
    path:{pl:routes.cinema.pl[1],en:routes.cinema.en[1]},info:{pl:'Osiem światów',en:'Eight worlds'}},

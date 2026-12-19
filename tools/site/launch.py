@@ -22,6 +22,8 @@ ENTRY = [
     '/albumy/rap-ort/', '/rap-ort/pl/', '/sluchowiska/', '/education/', '/edukacja/',
     '/for-institutions/pl/', '/contact/pl/', '/contact/', '/sitemap.xml', '/robots.txt',
     '/vh/music.json', '/vh/portal-s.webp', '/vh/projector.js', '/albumy/niepodlegla/',
+    '/archiwum/', '/archive/', '/pracownia/', '/classroom/',
+    '/pracownia/witold-pilecki/', '/classroom/ignacy-jan-paderewski/',
     '/vh-release-12-missing/'
 ]
 

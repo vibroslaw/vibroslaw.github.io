@@ -16,6 +16,7 @@ export const routes = {
   sztab: link(['SZTAB', '/sztab/pl/'], ['SZTAB', '/sztab/']),
   between: link(['Między Wierszami', '/miedzy-wierszami/'], ['Between the Lines', '/between-the-lines/']),
   archive: link(['Archiwum','/archiwum/'],['Archive','/archive/']),
+  studio: link(['Pracownia nauczyciela','/pracownia/'],['Teacher studio','/classroom/']),
   education: link(['Akademia','/edukacja/'],['Academy','/education/']),
   listening: link(['Słuchowiska','/sluchowiska/'],['Audio stories','/audio-stories/']),
   music: link(['Muzyka', '/music/pl/'], ['Music', '/music/']),

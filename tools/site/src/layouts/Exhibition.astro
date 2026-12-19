@@ -1,4 +1,5 @@
 ---
+import {routes} from "../data/site";
 import Site from './Site.astro';
 import Desk from '../components/Desk.astro';
 import Atlas from '../components/Atlas.astro';
@@ -116,7 +117,8 @@ const entity={'@type':'CollectionPage',name:title,mainEntity:{'@type':'ItemList'
    </div>
    <a class="text-link" href={(pl?'/edukacja/':'/education/')+'#people'}>{t('Lekcje i karty w Akademii','Lessons and cards in the Academy')}<Icon name="book" size={18}/></a>
  </section>
- <div class="wrap preferences" hidden>
+ <div class="wrap"><a class="text-link" href={routes.studio[lang][1]}><Icon name="screen"/>{routes.studio[lang][0]}</a></div>
+  <div class="wrap preferences" hidden>
   <label><input id="quiet" type="checkbox"/>{labels[lang].quiet}</label>
   <p id="motion-note" hidden>{labels[lang].noMotion}</p>
  </div>

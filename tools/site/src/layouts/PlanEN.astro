@@ -1,0 +1,8 @@
+---
+import {people} from '../data/music';
+import Session from './Session.astro';
+export function getStaticPaths(){
+ return people.map(p=>({params:{person:p.key}}));
+}
+---
+<Session lang="en" person={Astro.params.person}/>

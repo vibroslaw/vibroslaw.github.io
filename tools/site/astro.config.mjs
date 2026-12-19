@@ -5,9 +5,11 @@ export default defineConfig({
   integrations: [{
     name: 'music-routes',
     hooks: {
-      'astro:config:setup': ({ injectRoute }) => injectRoute({
-        pattern: '/[...music]', entrypoint: './src/layouts/MusicPage.astro'
-      })
+      'astro:config:setup': ({ injectRoute }) => {
+        injectRoute({pattern: '/[...music]', entrypoint: './src/layouts/MusicPage.astro'});
+        injectRoute({pattern: '/pracownia/[person]', entrypoint: './src/layouts/PlanPL.astro'});
+        injectRoute({pattern: '/classroom/[person]', entrypoint: './src/layouts/PlanEN.astro'});
+      }
     }
   }],
   output: 'static',

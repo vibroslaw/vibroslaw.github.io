@@ -1,0 +1,9 @@
+---
+import {labels,type Lang} from '../data/site';
+interface Props{lang:Lang}
+const {lang}=Astro.props;
+---
+<div class="wrap preferences" hidden>
+ <label><input id="quiet" type="checkbox"/>{labels[lang].quiet}</label>
+ <p id="motion-note" hidden>{labels[lang].noMotion}</p>
+</div>

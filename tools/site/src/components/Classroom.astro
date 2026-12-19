@@ -1,0 +1,101 @@
+---
+import type {Session} from '../data/studio';
+import {steps} from '../data/studio';
+import {pad,time} from '../data/music';
+import {plateUrl} from '../data/archive';
+import {routes,type Lang} from '../data/site';
+import Player from './Player.astro';
+import Icon from './Icon.astro';
+interface Props {lang:Lang;row:Session}
+const {lang,row}=Astro.props;
+const {person:p,track,lesson:l,study,doc,events}=row;
+const pl=lang==='pl',t=(a:string,b:string)=>pl?a:b,d=doc[lang];
+const refs=[p,l,...(l.more?[l.more]:[])];
+const order=row.shuffled;
+const credit=doc.credit+(doc.anonymous?t(' · Autor nieznany',' · Unknown photographer'):'');
+---
+<dialog class="ws-screen" id="classroom" aria-label={t('Pokaz dla klasy','Class presentation')}>
+ <div class="ws-shell">
+  <header>
+   <div><img src="/vh/crest-vh.webp" alt="" width="38" height="38"/><span data-who>{p.name}</span><span data-blind>{t('Kadr','Frame')} · {pad(l.no)}</span></div>
+   <div class="ws-timer">
+    <button type="button" data-clock aria-pressed="false" aria-label={t('Włącz minutnik','Start timer')}><Icon name="play" size={17}/><Icon name="pause" size={17}/><span role="timer" aria-live="off">05:00</span></button>
+    <button type="button" data-rewind title={t('Wyzeruj minutnik','Reset timer')} aria-label={t('Wyzeruj minutnik','Reset timer')}><Icon name="rewind" size={18}/></button>
+   </div>
+   <div>
+    <button type="button" data-full hidden aria-label={t('Pełny ekran','Full screen')} aria-pressed="false"><Icon name="expand"/><Icon name="minimize"/></button>
+    <button type="button" data-end aria-label={t('Zakończ pokaz','End presentation')}><Icon name="close" size={24}/></button>
+   </div>
+  </header>
+  <div class="ws-window" tabindex="0" role="group" aria-label={t('Bieżący krok lekcji','Current lesson step')}>
+   <section class="ws-scene ws-photo" data-scene="0" aria-labelledby="scene-1">
+     <div class="ws-mount">
+      <button data-zoom aria-pressed="false" aria-label={t('Powiększ materiał','Enlarge image')}><img src={plateUrl(doc.key)} alt={d.alt} width={doc.width} height={doc.height}/><span><Icon name="lens" size={21}/></span></button>
+     </div>
+     <div>
+      <div class="overline">01 &nbsp; / &nbsp; {steps[lang][0]}</div>
+      <h2 tabindex="-1" id="scene-1">{d.question}</h2>
+      <p>{t('Zacznij od jednego szczegółu, który wszyscy możemy zobaczyć.','Start with one detail we can all see.')}</p>
+      <details><summary>{t('Podpis i źródło','Caption and source')}<Icon name="plus"/></summary>
+       <p><b>{p.name}</b> · {d.alt}</p><a href={doc.source} target="_blank" rel="noopener noreferrer">{credit} · {d.date} <Icon name="arrow" size={17}/></a>
+      </details>
+     </div>
+   </section>
+   <section class="ws-scene ws-sound" data-scene="1" aria-labelledby="scene-2" hidden>
+    <div>
+     <div class="overline">02 &nbsp; / &nbsp; {steps[lang][1]}</div>
+     <h2 tabindex="-1" id="scene-2" lang="pl">{track.title}</h2>
+     <p>{row.sound}</p>
+     <p class="ws-small">{t('Możecie pracować z samym tytułem.','You can work with the title alone.')}</p>
+    </div>
+    <div class="ws-listen">
+     <div class="ws-label"><img src={track.album.thumb} width="84" height="84" alt=""/><div><b>VIBROSŁAW</b><span>{track.album.title} · {time(track.durationMs)}</span></div></div>
+     {track.advisory&&<p class="ws-advice">{t('Explicit · Odtwórz tylko po sprawdzeniu treści przez prowadzącego.','Explicit · Only play after teacher review.')}</p>}
+     <Player {lang} {track} compact/>
+    </div>
+   </section>
+   <section class="ws-scene ws-order" data-scene="2" aria-labelledby="scene-3" hidden>
+    <div>
+     <div class="overline">03 &nbsp; / &nbsp; {steps[lang][2]}</div>
+     <h2 tabindex="-1" id="scene-3">{t('Co było najpierw?','What came first?')}</h2>
+     <p>{t('Wybierz trzy wydarzenia w kolejności od najwcześniejszego. Dotknij ponownie, by zmienić wybór.','Select the three events in order, earliest first. Select an event again to remove it.')}</p>
+     <div class="ws-test">
+       <button class="ws-button" data-verify disabled>{t('Sprawdź kolejność','Check order')}</button>
+       <button data-solve>{t('Pokaż daty','Reveal dates')}</button>
+       <button data-again hidden>{t('Od początku','Try again')}</button>
+     </div>
+     <p role="status" class="ws-small" data-feedback></p>
+    </div>
+    <div class="ws-choices">
+     {order.map(i=><button type="button" aria-pressed="false" data-event={i}><b>–</b><span>{events[i].headline}</span></button>)}
+     <ol hidden class="ws-dates">{events.map(e=><li><a href={e.ref.source} target="_blank" rel="noopener noreferrer"><time datetime={e.date}>{e.label}</time><Icon name="arrow" size={17}/></a><p>{e.text}</p></li>)}</ol>
+    </div>
+   </section>
+   <section class="ws-scene ws-read" data-scene="3" aria-labelledby="scene-4" hidden>
+    <div>
+     <div class="overline">04 &nbsp; / &nbsp; {steps[lang][3]}</div>
+     <h2 tabindex="-1" id="scene-4">{study.task}</h2>
+     <details><summary>{t('Porównaj z omówieniem','Compare with the notes')}<Icon name="plus"/></summary><p>{study.reading}</p></details>
+    </div>
+    <div class="ws-sources">
+      <div class="ws-fact"><small>{t('Opracowanie · wybrana data','Context · a key date')}</small><strong>{study.featured.label}</strong><p>{study.featured.text}</p><a href={study.featured.ref.source} target="_blank" rel="noopener noreferrer">{t('Źródło tej informacji','Source for this account')} <Icon name="arrow" size={16}/></a></div>
+      {refs.map((ref,i)=><a class="ws-cite" href={ref.source} rel="noopener noreferrer" target="_blank"><span>{pad(i+1)}</span>{ref.cite}<Icon name="arrow" size={16}/></a>)}
+    </div>
+   </section>
+   <section class="ws-scene ws-exit" data-scene="4" aria-labelledby="scene-5" hidden>
+    <div>
+      <div class="overline">05 &nbsp; / &nbsp; {steps[lang][4]}</div>
+      <h2 tabindex="-1" id="scene-5">{row.exit}</h2>
+      <p>{t('Zapisz na kartce jeden wniosek i źródło. Porównaj go z tym, co przyszło ci do głowy przy pierwszym kadrze.','Write down a conclusion and a source. Compare it with your first impression of the image.')}</p>
+      <div class="ws-more"><a href={track.path[lang]+'#lesson'}>{t('Quiz i karta','Quiz and card')}<Icon name="right" size={18}/></a><a href={routes.archive[lang][1]+'#'+row.first.id}>{t('Otwórz mapę','Open map')}<Icon name="pin" size={18}/></a></div>
+    </div>
+    <figure><img src={plateUrl(doc.key)} width={doc.width} height={doc.height} alt={d.alt}/><figcaption>{credit} · {d.date}</figcaption></figure>
+   </section>
+  </div>
+  <footer>
+    <button type="button" data-prev aria-label={t('Wstecz','Back')}><Icon name="previous"/><span>{t('Wstecz','Back')}</span></button>
+    <div role="group" aria-label={t('Kroki lekcji','Lesson steps')}>{steps[lang].map((s,i)=><button type="button" data-step={i} title={s} aria-label={pad(i+1)+' · '+s}><i></i></button>)}</div>
+    <button type="button" data-next aria-label={t('Dalej','Next')}><span>{t('Dalej','Next')}</span><Icon name="right"/></button>
+  </footer>
+ </div>
+</dialog>
