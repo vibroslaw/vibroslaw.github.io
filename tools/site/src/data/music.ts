@@ -83,6 +83,10 @@ if(new Set(urls).size!==urls.length)throw Error('Duplicate URL');
 const pair=(s:string)=>({pl:s,en:s});
 export const finalEn='“Polsko, trwaj” closes the fourth act, “Generations”, and the album “Niepodległa. Pamięć ma imiona”. After “Przekazanie”, one question returns. What will the next generation do with the memories it inherits?';
 export const index:Entry[]=[
+  {kind:'page',title:{pl:'Edukacja · Ludzie i źródła',en:'Education · People and sources'},
+   aliases:['bohaterowie','postacie','biografie','lekcje','karty','quiz','historia','lessons','people','cards','sources','biographies'],
+   path:{pl:routes.education.pl[1],en:routes.education.en[1]},info:{pl:'Lekcje i karty',en:'Lessons and cards'}},
+
   {kind:'page',title:{pl:'Słuchowiska · Rap-Ort',en:'Audio stories · Rap-Ort'},
    path:{pl:routes.listening.pl[1],en:routes.listening.en[1]},aliases:['słuchowisko','słuchowiska','rozdziały','przewodnik po albumie','audio story','listening guide','chapters'],
    info:{pl:'Przewodnik · 15 rozdziałów',en:'Listening guide · 15 chapters'},cover:'rap-ort-prawda-sumienia'},

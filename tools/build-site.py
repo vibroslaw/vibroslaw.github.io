@@ -56,7 +56,7 @@ def ownership(rows, old):
 
 
 AUGMENTED = {"sitemap.xml"}
-MUSIC = re.compile(r"(?:(?:utwory|tracks|osoby|people|albumy|albums)/[a-z0-9-]+|szukaj|search|sluchowiska|audio-stories|(?:niepodlegla|unbroken|quod-manet)(?:/pl)?)/index\.html")
+MUSIC = re.compile(r"(?:(?:utwory|tracks|osoby|people|albumy|albums)/[a-z0-9-]+|szukaj|search|edukacja|education|sluchowiska|audio-stories|(?:niepodlegla|unbroken|quod-manet)(?:/pl)?)/index\.html")
 
 
 def combine(legacy, taken, emitted):
@@ -163,7 +163,7 @@ def audit(root, rows, expected, source=ROOT):
     songs = json.loads((ROOT / "tools/catalog/music.json").read_text())["recordings"]
     slugs = json.loads((SITE / "src/data/slugs.json").read_text())
     people = json.loads((SITE / "src/data/people.json").read_text())
-    require(len(new_pages) == 2 * (len(songs) + len(people) + 8), "Incomplete music inventory")
+    require(len(new_pages) == 2 * (len(songs) + len(people) + 9), "Incomplete music inventory")
     for url in new_pages:
         page = pages[url]
         canonical.update(page.canonical)
@@ -188,6 +188,8 @@ def audit(root, rows, expected, source=ROOT):
             require(chapter in guide.ids and "#" + chapter in guide.links and target in guide.links
                     and url + "#" + chapter in pages[target].links, "Missing guide chapter " + chapter)
     index = json.loads((root / "vh/music.json").read_text())
+    music_links = json.loads((SITE / "src/data/youtube.json").read_text())
+    require(music_links["trk-np-017"]["id"] == "S_bwv3_ed2U" and music_links["trk-np-010"]["id"] == "PBuhaC-Uo8M", "Distributor audio only")
     for lang, folder, az in (("pl","utwory","/szukaj/"),("en","tracks","/search/")):
         paths = {row["path"][lang] for row in index["rows"] if row["kind"] == "track"}
         require(len(paths) == len(songs) and paths <= pages[az].links, "Search catalogue drift")
@@ -195,10 +197,14 @@ def audit(root, rows, expected, source=ROOT):
             url = "/" + folder + "/" + slugs[song["id"]] + "/"
             require(url in paths and "https://open.spotify.com/track/" + song["trackId"] in pages[url].links,
                     "Invalid recording target at " + url)
-            if song["id"] == "trk-np-017":
-                doc = pages[url]
-                require("film" not in doc.ids and not any(tag in {"iframe","video"} for tag, _ in doc.tags)
-                        and not any("watch?v=" in a or "youtu.be/" in a for a in doc.links), "Public media boundary")
+            doc = pages[url]
+            row = music_links.get(song["id"])
+            approved = {"https://www.youtube.com/watch?v=" + row["id"]} if row else set()
+            actual = {a for a in doc.links if "watch?v=" in a or "youtu.be/" in a}
+            require(actual == approved and not any(tag in {"iframe","video","audio"} for tag, _ in doc.tags),
+                    "Unapproved media or automatic load: " + url)
+            if song["id"] in {"trk-np-017", "trk-np-010"}:
+                require("film" not in doc.ids and row["kind"] == "album", "Public media boundary")
     require(all(n == 1 for n in canonical.values()), "Conflicting canonical URLs")
     require("noindex" in pages["/404.html"].meta["robots"], "Error page must be noindex")
     for url, page in pages.items():

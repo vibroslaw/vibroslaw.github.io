@@ -1,0 +1,17 @@
+---
+import {dossier} from '../data/learning';
+import type {Person} from '../data/music';
+import type {Lang} from '../data/site';
+import Icon from './Icon.astro';
+interface Props{lang:Lang;person:Person}
+const {lang,person:p}=Astro.props;
+const pl=lang==='pl';
+const {lesson:l}=dossier(p);
+const links=[p,l,...(l.more?[l.more]:[])];
+---
+<div id="source" class="e-links" tabindex="-1">
+  <p class="overline">{pl?'Źródła i opracowania':'Sources and further reading'}</p>
+  {links.map((x,i)=><a href={x.source} target="_blank" rel="noopener noreferrer" lang={x.source.includes('/en/')||x.source.includes('.org.uk/')?'en':'pl'}>
+    <b>{'0'+(i+1)}</b><span>{x.cite}</span><Icon name="arrow" size={16}/></a>)}
+  <small>{pl?'Data sprawdzenia':'Reviewed'} · <time datetime={l.date}>{l.date}</time></small>
+</div>

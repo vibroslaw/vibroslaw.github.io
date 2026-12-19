@@ -14,6 +14,7 @@ export const routes = {
   film: link(['Prawda Sumienia', '/rap-ort/prawda-sumienia/pl/'], ['Truth of Conscience', '/rap-ort/prawda-sumienia/']),
   sztab: link(['SZTAB', '/sztab/pl/'], ['SZTAB', '/sztab/']),
   between: link(['Między Wierszami', '/miedzy-wierszami/'], ['Between the Lines', '/between-the-lines/']),
+  education: link(['Edukacja','/edukacja/'],['Education','/education/']),
   listening: link(['Słuchowiska','/sluchowiska/'],['Audio stories','/audio-stories/']),
   music: link(['Muzyka', '/music/pl/'], ['Music', '/music/']),
   institutions: link(['Dla instytucji', '/for-institutions/pl/'], ['For institutions', '/for-institutions/']),
@@ -21,7 +22,7 @@ export const routes = {
   press: link(['Dla mediów', '/press-recognition/pl/'], ['Press', '/press-recognition/']),
   contact: link(['Kontakt', '/contact/pl/'], ['Contact', '/contact/'])
 };
-export const worlds = ['worlds', 'raport', 'film', 'listening', 'sztab', 'between'] as const;
+export const worlds = ['worlds', 'raport', 'film', 'listening', 'education', 'sztab', 'between'] as const;
 export const primary = ['music', 'institutions', 'author', 'contact'] as const;
 export const links = [
   ['YouTube', 'https://www.youtube.com/@VIBROS%C5%81AW'],

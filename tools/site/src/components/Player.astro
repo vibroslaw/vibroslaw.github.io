@@ -1,0 +1,45 @@
+---
+import {targets,channel,artist} from '../data/streams';
+import type {Track} from '../data/music';
+import type {Lang} from '../data/site';
+import Icon from './Icon.astro';
+import '../styles/player.css';
+interface Props {lang:Lang;track:Track;album?:boolean;compact?:boolean}
+const {lang,track,album=false,compact=false}=Astro.props;
+const {spotify,youtube,video}=targets(track,album);
+const pl=lang==='pl';
+const title=album?track.album.title:track.title;
+const hint=pl?'Wybór wczyta odtwarzacz serwisu.':'Choosing a service loads its player.';
+---
+<div class:list={['stream',{'in-chapter':compact}]} data-stream={track.id} data-title={title}>
+  <div class="stream-head">
+    <span>{album?(pl?'Słuchaj albumu':'Listen to the album'):(pl?'Słuchaj utworu':'Listen to the track')}</span>
+    <i aria-hidden="true"></i>
+    {!compact&&<button hidden data-share type="button" aria-label={pl?'Kopiuj link do strony':'Copy link to page'}><Icon name="link" size={16}/>{pl?'Kopiuj link':'Copy link'}</button>}
+  </div>
+  <div class="stream-services">
+    {youtube&&<a href={youtube} data-service="youtube" target="_blank" rel="noopener noreferrer">
+      <svg aria-hidden="true" width="23" height="17" viewBox="0 0 23 17"><rect x=".5" y="1" width="22" height="15" rx="4.4" fill="currentColor"/><path d="M9 5v7l6-3.5z" fill="#17130f"/></svg>
+      {video?(pl?'YouTube · film':'YouTube · video'):'YouTube'}
+    </a>}
+    <a href={spotify} data-service="spotify" target="_blank" rel="noopener noreferrer">
+      <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.6" fill="currentColor"/><path d="M5 8.5q7.8-2.5 14 1.2M6 12q6.7-2 12 1.1M7 15.4q5.2-1.5 10 1" fill="none" stroke="#17130f" stroke-width="1.75" stroke-linecap="round"/></svg>
+      Spotify
+    </a>
+  </div>
+  {!compact&&<div class="share-status" role="status"></div>}
+  <small class="stream-hint" hidden>{hint}</small>
+  <div class="stream-stage" hidden>
+    <div class="stream-top">
+      <a data-open-offsite target="_blank" rel="noopener noreferrer"><span></span><Icon name="arrow" size={15}/></a>
+      <button data-stop-stream type="button"><Icon name="close" size={15}/>{pl?'Zamknij':'Close'}</button>
+    </div>
+    <div class="stream-slot"></div>
+    <p class="stream-status" role="status"></p>
+  </div>
+  {!compact&&<div class="stream-follow">
+    <a href={channel} rel="noopener noreferrer" target="_blank">{pl?'Subskrybuj na YouTube':'Subscribe on YouTube'}<Icon name="arrow" size={13}/></a>
+    <a href={artist} rel="noopener noreferrer" target="_blank">{pl?'Obserwuj na Spotify':'Follow on Spotify'}<Icon name="arrow" size={13}/></a>
+  </div>}
+</div>
+<script>import '../scripts/player';</script>

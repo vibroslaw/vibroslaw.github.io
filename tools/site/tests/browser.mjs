@@ -176,7 +176,7 @@ try {
     else await p.locator('#songs a').first().tap();
     await p.waitForURL(base+target);
     await p.waitForSelector('[data-share]');
-    assert.equal(await p.locator('.listen a').getAttribute('href'),'https://open.spotify.com/track/5iMRuuSeevELqkcaErfB5X');
+    assert.equal(await p.locator('[data-service=spotify]').getAttribute('href'),'https://open.spotify.com/track/5iMRuuSeevELqkcaErfB5X');
     assert.equal(await p.locator('#film,#lyrics,video,iframe').count(),0);
     assert.equal(await p.locator('.movement').count(),4);
     assert.equal(await p.locator('#tracks .row-track').count(),17);
@@ -227,7 +227,7 @@ try {
     assert.equal(await off.page.locator('#az .row-track').count(),112);
     await off.page.locator('#az a[href="'+target+'"]').click();
     await off.page.waitForURL(base+target);
-    assert(await off.page.locator('.listen a').isVisible());
+    assert(await off.page.locator('[data-service=spotify]').isVisible());
     await off.c.close();
     console.log(directory,'keyboard, touch, back, tracks, quiz, sources, responsive layout and a11y OK');
   }
@@ -432,6 +432,63 @@ try {
     assert.equal(await plain.page.locator('.g-page:visible').count(),15);
     await fit(plain.page,path);
     await plain.c.close();
+  }
+
+  {
+    const {page:p,c}=await open('/edukacja/',390,{reducedMotion:'reduce'});
+    await fit(p,'Education');
+    await audit(p);
+    assert.equal(await p.locator('.e-file:visible').count(),17);
+    await p.fill('.e-filters input','62933');
+    assert.match(await p.innerText('.e-file:visible h3'),/Cyrankiewicz/);
+    await p.click('[data-clear]');
+    await p.selectOption('.e-filters select','niepodlegla');
+    assert.equal(await p.locator('.e-file:visible').count(),2);
+    await p.click('.e-intro a.action');
+    await p.waitForURL(base+'/utwory/polsko-trwaj/');
+    assert.equal(await p.locator('iframe').count(),0);
+    const yt='https://www.youtube-nocookie.com/embed/S_bwv3_ed2U?playsinline=1';
+    const sp='https://open.spotify.com/embed/track/5iMRuuSeevELqkcaErfB5X?theme=0';
+    const embeds=[];
+    for(const url of [yt,sp])await p.route(url,r=>{
+      embeds.push(r.request().url());
+      return r.fulfill({contentType:'text/html',body:'<title>Test fixture</title>'});
+    });
+    assert.equal(await p.locator('.stream-follow a').count(),2);
+    assert.match(await p.locator('.stream-follow a').first().getAttribute('href'),/sub_confirmation=1$/);
+    await p.click('[data-service=youtube]');
+    await p.waitForSelector('.stream-slot iframe');
+    assert.equal(await p.locator('iframe').getAttribute('src'),yt);
+    assert.equal(await p.locator('[data-open-offsite]').getAttribute('href'),'https://www.youtube.com/watch?v=S_bwv3_ed2U');
+    assert((await p.locator('iframe').boundingBox()).height>=200);
+    await p.click('.chapters a[href="#lesson"]');
+    assert.equal(await p.locator('iframe').count(),1);
+    await p.click('[data-service=spotify]');
+    assert.equal(await p.locator('iframe').getAttribute('src'),sp);
+    await p.click('[data-stop-stream]');
+    assert.deepEqual(embeds,[yt,sp]);
+    assert.equal(await p.locator('iframe').count(),0);
+    await p.click('#quiz summary');
+    for(const [i,v] of [1,2,0].entries())await p.check('input[name=q'+i+'][value="'+v+'"]');
+    await p.click('#quiz button[type=submit]');
+    assert(!await p.evaluate(()=>Object.keys(localStorage).some(k=>k.includes('history:card'))));
+    await p.click('[data-flip]');
+    assert(await p.locator('.e-back svg').isVisible());
+    await p.click('[data-keep]');
+    await p.click('.langs a:not([aria-current])');
+    await p.waitForURL(base+'/tracks/polsko-trwaj/#reward');
+    await p.waitForSelector('#reward');
+    await p.click('.e-prize a[href="/education/#collection"]');
+    await p.click('[data-saved-only]');
+    assert.equal(await p.locator('.e-file:visible').count(),1);
+    assert.match(await p.innerText('.e-file:visible h3'),/Paderewski/);
+    await p.click('.e-saved:visible [data-remove]');
+    assert.equal(await p.locator('.e-file:visible').count(),0);
+    await p.reload();
+    await p.waitForSelector('[data-saved-only]');
+    assert.equal(await p.innerText('.e-shelf [data-count]'),'0 / 17');
+    await c.close();
+    console.log('Player opt-in, isolated embeds, source cards, PL/EN save, reset and filters OK');
   }
 
   const missing = await open('/a/b/z/', 360);

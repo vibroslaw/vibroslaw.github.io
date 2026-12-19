@@ -11,7 +11,7 @@ const t = labels[lang];
     <div class="foot-row">
       <Brand lang={lang} />
       <nav aria-label="Veritas Humanum">
-        {(['raport','sztab','between','music','listening','institutions','press','author','contact'] as const).map(id => <a href={routes[id][lang][1]}>{routes[id][lang][0]}</a>)}
+        {(['raport','sztab','between','music','listening','education','institutions','press','author','contact'] as const).map(id => <a href={routes[id][lang][1]}>{routes[id][lang][0]}</a>)}
         <a href={lang==='pl'?'/szukaj/':'/search/'}>{lang==='pl'?'Utwory A–Z':'Tracks A–Z'}</a>
         <a href={mail(t.press)}>{t.pressCTA}</a>
       </nav>
@@ -19,7 +19,7 @@ const t = labels[lang];
     </div>
     <div class="foot-base">
       <p>© Piotr Lichwała <span>/</span> VIBROSŁAW</p>
-      <nav aria-label={t.social}>{links.map(([name, url]) => <a href={url} rel="noopener noreferrer" target="_blank">{name}<Icon name="arrow" size={12}/></a>)}</nav>
+      <nav aria-label={t.social}>{links.map(([name, url]) => <a href={url} rel="noopener noreferrer" target="_blank">{name==='YouTube'?(lang==='pl'?'Subskrybuj na YouTube':'Subscribe on YouTube'):name==='Spotify'?(lang==='pl'?'Obserwuj na Spotify':'Follow on Spotify'):name}<Icon name="arrow" size={12}/></a>)}</nav>
     </div>
   </div>
 </footer>

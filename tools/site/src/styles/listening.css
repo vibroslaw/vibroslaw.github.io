@@ -21,6 +21,8 @@
 .g-list [aria-current],.g-list nav a:hover{background:linear-gradient(90deg,#e6bf8121,transparent);box-shadow:-2px 0 var(--gold);color:var(--gold)}
 .g-sources{margin-top:1rem}
 .g-folio{position:sticky;top:1.5rem;min-width:0}
+.g-folio:has(.stream[data-provider]){position:static}
+.g-page .g-actions{margin-top:0}.g-page footer{margin-top:.8rem}
 .g-tools{display:flex;align-items:center;min-height:3rem;margin-bottom:1.4rem;font-size:.92rem;color:var(--muted);flex-wrap:wrap}
 .g-tools label{min-height:2.75rem;cursor:pointer}
 .g-tools input{width:1.15rem;height:1.15rem;accent-color:var(--gold)}

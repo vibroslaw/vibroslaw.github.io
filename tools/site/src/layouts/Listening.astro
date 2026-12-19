@@ -1,4 +1,5 @@
 ---
+import Player from '../components/Player.astro';
 import Site from './Site.astro';
 import Desk from '../components/Desk.astro';
 import Icon from '../components/Icon.astro';
@@ -57,8 +58,9 @@ const entity={'@type':'ItemList',name:volume.title,numberOfItems:chapters.length
             <small>{pl?'Głos urządzenia':'Device voice'}</small>
           </div>
         </div>
+        <Player {lang} {track} compact/>
         <div class="g-actions">
-          <a class="g-primary" href={track.listen.url} rel="noopener noreferrer" target="_blank"><Icon name="play" size={17}/>Spotify · {time(track.durationMs)}<Icon name="arrow" size={15}/></a>
+          {track.profiles.length>0&&<a href={track.path[lang]+'#lesson'}>{pl?'Lekcja i quiz':'Lesson and quiz'}<Icon name="book" size={16}/></a>}
           <a href={track.path[lang]}>{pl?'Strona utworu':'Track page'}<Icon name="right" size={17}/></a>
         </div>
         <footer>
@@ -66,7 +68,7 @@ const entity={'@type':'ItemList',name:volume.title,numberOfItems:chapters.length
           <a href={i===14?'#references':'#'+chapters[i+1].anchor}>{i===14?(pl?'Źródła':'Sources'):(pl?'Dalej':'Next')+' · '+chapters[i+1].nr}<Icon name="right" size={18}/></a>
         </footer>
       </article>)}
-      <p class="g-caption">{pl?'Przy każdym utworze znajdziesz pytanie do własnej interpretacji. Nagrania otwierają się w Spotify. Wróć tutaj po odsłuchu, by przejść dalej.':'Each chapter offers a question to consider. Tracks open in Spotify. Come back after listening to continue.'}</p>
+      <p class="g-caption">{pl?'Przy każdym utworze znajdziesz pytanie do własnej interpretacji. Wybierz serwis i uruchom nagranie. Przejście do kolejnego rozdziału zatrzyma odtwarzanie.':'Each chapter offers a question to consider. Choose a service and start the track. Moving to another chapter stops the player.'}</p>
     </div>
   </section>
   <section class="wrap g-end" id="references">

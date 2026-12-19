@@ -1,0 +1,1423 @@
+{
+  "witold-pilecki": {
+    "id": "lesson-witold-pilecki",
+    "card": "witold-pilecki",
+    "no": 1,
+    "revision": 1,
+    "date": "2026-12-19",
+    "period": "1940–1943",
+    "photo": "witness",
+    "source": "https://www.auschwitz.org/historia/informowanie-swiata/sprawozdania-uciekinierow/",
+    "cite": "Muzeum Auschwitz-Birkenau · Sprawozdania uciekinierów",
+    "pl": {
+      "title": "Jak wiadomość wychodzi z obozu?",
+      "bio": "W kwietniu 1943 roku Pilecki uciekł z Auschwitz razem z Janem Redzejem i Edwardem Ciesielskim. Muzeum zestawia ich ucieczkę z innymi drogami, którymi informacje o obozie docierały na zewnątrz.",
+      "angle": "Tytuł „Operacja Witold” skupia uwagę na jednej osobie. W opisie ucieczki pojawiają się trzy nazwiska. Zwróć uwagę na tę zmianę perspektywy.",
+      "prompt": "Zapisz nazwiska trzech uciekinierów. Co zmieniłoby się w opowieści, gdyby za każdym razem zaczynała się od innego z nich?",
+      "questions": [
+        [
+          "Który numer należał do Pileckiego?",
+          [
+            "62933",
+            "4859",
+            "16670"
+          ],
+          1,
+          "Muzeum podaje przy nazwisku Pileckiego numer 4859."
+        ],
+        [
+          "Kto uciekł z Pileckim w kwietniu 1943 roku?",
+          [
+            "Jan Redzej i Edward Ciesielski",
+            "Józef Cyrankiewicz i Jan Redzej",
+            "Edward Ciesielski i Jan Karski"
+          ],
+          0,
+          "W zestawieniu ucieczek w kwietniu 1943 roku wymieniono Pileckiego, Redzeja i Ciesielskiego."
+        ],
+        [
+          "Co można wywnioskować z samego tytułu „Operacja Witold”?",
+          [
+            "Ucieczkę zaplanował jeden człowiek",
+            "Tytuł pochodzi z raportu",
+            "Autor wyróżnia Witolda"
+          ],
+          2,
+          "Wybór imienia nadaje opowieści punkt widzenia. Skład grupy poznajemy ze źródła."
+        ]
+      ]
+    },
+    "en": {
+      "title": "How does news get out of a camp?",
+      "bio": "In April 1943, Pilecki escaped from Auschwitz with Jan Redzej and Edward Ciesielski. The museum places their escape among several ways in which news of the camp reached the outside world.",
+      "angle": "The title “Operacja Witold” singles out one person. The account of the escape names three. Listen for the change of perspective.",
+      "prompt": "Write down the three names. How would the story change if a different person came first each time?",
+      "questions": [
+        [
+          "Which number was assigned to Pilecki?",
+          [
+            "62933",
+            "4859",
+            "16670"
+          ],
+          1,
+          "The museum lists Pilecki as prisoner 4859."
+        ],
+        [
+          "Who escaped with Pilecki in April 1943?",
+          [
+            "Jan Redzej and Edward Ciesielski",
+            "Józef Cyrankiewicz and Jan Redzej",
+            "Edward Ciesielski and Jan Karski"
+          ],
+          0,
+          "The April 1943 entry names Pilecki, Redzej and Ciesielski."
+        ],
+        [
+          "What does the title “Operacja Witold” tell us by itself?",
+          [
+            "One person planned the escape",
+            "The title comes from a report",
+            "The artist puts Witold in focus"
+          ],
+          2,
+          "A name frames the story. The historical account tells us who was there."
+        ]
+      ]
+    }
+  },
+  "elzbieta-zawacka": {
+    "id": "lesson-elzbieta-zawacka",
+    "card": "elzbieta-zawacka",
+    "no": 2,
+    "revision": 1,
+    "date": "2026-12-19",
+    "period": "1943",
+    "photo": "reading",
+    "source": "https://zawacka.pl/elzbieta-zawacka",
+    "cite": "Fundacja Generał Elżbiety Zawackiej · Elżbieta Zawacka",
+    "pl": {
+      "title": "Co niesie kurierka?",
+      "bio": "W lutym 1943 roku Zawacka wyruszyła do sztabu w Londynie jako emisariuszka dowódcy Armii Krajowej. Szlak prowadził przez Niemcy, Francję, Andorę, Hiszpanię i Gibraltar.",
+      "angle": "W tytule utworu cisza potrafi walczyć. Posłuchaj, w którym momencie pauza mówi ci więcej niż kolejne zdanie.",
+      "prompt": "Narysuj trasę z biogramu. Których szczegółów podróży nie odczytasz z mapy?",
+      "questions": [
+        [
+          "Kto używał pseudonimu „Zo”?",
+          [
+            "Krystyna Skarbek",
+            "Danuta Siedzikówna",
+            "Elżbieta Zawacka"
+          ],
+          2,
+          "W biogramie Zawackiej „Zo” to jeden z jej pseudonimów."
+        ],
+        [
+          "Dokąd prowadziła misja rozpoczęta w lutym 1943 roku?",
+          [
+            "Do Paryża",
+            "Do Rzymu",
+            "Do Londynu"
+          ],
+          2,
+          "Celem był sztab w Londynie. Francja była etapem podróży."
+        ],
+        [
+          "Czym jest „cisza, która walczy”?",
+          [
+            "Metaforą z tytułu",
+            "Nazwą odcinka trasy",
+            "Drugim nazwiskiem kurierki"
+          ],
+          0,
+          "Słowa tytułu proponują sposób myślenia o pracy w ukryciu."
+        ]
+      ]
+    },
+    "en": {
+      "title": "What does a courier carry?",
+      "bio": "In February 1943, Zawacka set out for headquarters in London as an envoy of the Home Army commander. She travelled via Germany, France, Andorra, Spain and Gibraltar.",
+      "angle": "The song title imagines silence as a way of fighting. Listen for a pause that tells you more than another sentence could.",
+      "prompt": "Draw the route from the biography. Which details of the journey would a map leave out?",
+      "questions": [
+        [
+          "Who used the alias “Zo”?",
+          [
+            "Krystyna Skarbek",
+            "Danuta Siedzikówna",
+            "Elżbieta Zawacka"
+          ],
+          2,
+          "“Zo” is one of the aliases listed for Zawacka."
+        ],
+        [
+          "Where was the February 1943 mission headed?",
+          [
+            "Paris",
+            "Rome",
+            "London"
+          ],
+          2,
+          "Headquarters in London was the destination. France was on the route."
+        ],
+        [
+          "What is “silence that fights”?",
+          [
+            "A metaphor in the title",
+            "A section of the route",
+            "The courier’s second surname"
+          ],
+          0,
+          "The title invites us to imagine the work of a clandestine courier."
+        ]
+      ]
+    }
+  },
+  "wladyslaw-raginis": {
+    "id": "lesson-wladyslaw-raginis",
+    "card": "wladyslaw-raginis",
+    "no": 3,
+    "revision": 1,
+    "date": "2026-12-19",
+    "period": "1939",
+    "photo": "resistance",
+    "source": "https://przystanekhistoria.pl/pa2/teksty/73517%2CObrona-Wizny.html",
+    "cite": "Przystanek Historia · Obrona Wizny",
+    "pl": {
+      "title": "Jak przeczytać mapę obrony?",
+      "bio": "Raginis odpowiadał za pas obrony długości około dziewięciu kilometrów. Na południowym odcinku, zwanym „Strękowa Góra”, umocnienia sięgały w stronę Maliszewa.",
+      "angle": "Tytuł „Do ostatniego granatu!” zamyka uwagę w jednej chwili. Opis umocnień pokazuje przestrzeń i ludzi, między których rozłożono zadania.",
+      "prompt": "Zaznacz na mapie dwa krańce południowego odcinka. Jak odległość między nimi zmienia twoje wyobrażenie o dowodzeniu?",
+      "questions": [
+        [
+          "Jakiego odcinka bronił Raginis?",
+          [
+            "Wizna",
+            "Westerplatte",
+            "Hel"
+          ],
+          0,
+          "We wrześniu 1939 roku kapitan dowodził odcinkiem Wizna."
+        ],
+        [
+          "Do czego odnosi się liczba około 9 km?",
+          [
+            "Do długości jednego schronu",
+            "Do długości odcinka obrony",
+            "Do odległości od Warszawy"
+          ],
+          1,
+          "Opracowanie opisuje rozciągłość całego odcinka."
+        ],
+        [
+          "Co pozwoli sprawdzić rozmieszczenie umocnień?",
+          [
+            "Dynamika refrenu",
+            "Mapa i opis odcinka",
+            "Sam tytuł piosenki"
+          ],
+          1,
+          "O przestrzeni mówią nazwy miejsc i ich wzajemne położenie."
+        ]
+      ]
+    },
+    "en": {
+      "title": "Reading a map of the defence",
+      "bio": "Raginis was responsible for a defensive line about nine kilometres long. Its southern sector, known as Strękowa Góra, extended towards Maliszewo.",
+      "angle": "The title “To the last grenade!” concentrates attention on a moment. The account of the fortifications opens out onto the ground that had to be defended.",
+      "prompt": "Mark both ends of the southern sector on a map. How does the distance change your idea of command?",
+      "questions": [
+        [
+          "Which sector did Raginis defend?",
+          [
+            "Wizna",
+            "Westerplatte",
+            "Hel"
+          ],
+          0,
+          "In September 1939 the captain commanded the Wizna sector."
+        ],
+        [
+          "What does the figure of about 9 km describe?",
+          [
+            "The length of one bunker",
+            "The length of the defensive line",
+            "The distance from Warsaw"
+          ],
+          1,
+          "The figure describes the whole defensive sector."
+        ],
+        [
+          "What helps locate the fortifications?",
+          [
+            "The dynamics of the chorus",
+            "A map and account of the sector",
+            "The title alone"
+          ],
+          1,
+          "Locations and their relation to each other are geographical evidence."
+        ]
+      ]
+    }
+  },
+  "jan-karski": {
+    "id": "lesson-jan-karski",
+    "card": "jan-karski",
+    "no": 4,
+    "revision": 1,
+    "date": "2026-12-19",
+    "period": "1942–1943",
+    "photo": "letter",
+    "source": "https://encyclopedia.ushmm.org/content/en/article/jan-karski?series=18",
+    "cite": "United States Holocaust Memorial Museum · Jan Karski",
+    "pl": {
+      "title": "Świadek i adresat",
+      "bio": "Karski przekazywał wiadomości o Zagładzie, w tym o sytuacji w getcie warszawskim. W 1943 roku rozmawiał w Stanach Zjednoczonych z prezydentem Franklinem D. Rooseveltem.",
+      "angle": "„Kurier Prawdy” to tytuł nadany z dzisiejszej perspektywy. Wysłuchaj utworu raz z myślą o osobie przekazującej wiadomość, drugi raz z myślą o słuchaczu.",
+      "prompt": "Zbuduj dwa zdania. Pierwsze o tym, co przekazał Karski. Drugie o tym, czego jeszcze trzeba się dowiedzieć, by ocenić reakcję odbiorcy.",
+      "questions": [
+        [
+          "Jaką rolę pełnił Karski?",
+          [
+            "Dowódcy dywizjonu",
+            "Dowódcy korpusu",
+            "Emisariusza podziemia"
+          ],
+          2,
+          "Przekazywał wiadomości z okupowanej Polski na Zachód."
+        ],
+        [
+          "Z kim spotkał się w USA w 1943 roku?",
+          [
+            "Z Franklinem D. Rooseveltem",
+            "Z Woodrowem Wilsonem",
+            "Z Harrym Trumanem"
+          ],
+          0,
+          "Encyklopedia USHMM opisuje spotkanie z Rooseveltem."
+        ],
+        [
+          "Jak ustalić, co zrobił odbiorca po spotkaniu?",
+          [
+            "Odczytać to z tempa muzyki",
+            "Poszukać dokumentów jego decyzji",
+            "Założyć, że sam fakt rozmowy wystarcza"
+          ],
+          1,
+          "Relacja ze spotkania i dowody późniejszych działań odpowiadają na inne pytania."
+        ]
+      ]
+    },
+    "en": {
+      "title": "Witness and recipient",
+      "bio": "Karski carried news of the Holocaust, including conditions in the Warsaw ghetto. In 1943 he met President Franklin D. Roosevelt in the United States.",
+      "angle": "“Courier of Truth” is a title chosen in our time. Listen once with the messenger in mind and again from the position of the listener.",
+      "prompt": "Write two sentences. State what Karski reported, then identify the evidence you would need to assess the listener’s response.",
+      "questions": [
+        [
+          "What was Karski’s role?",
+          [
+            "Squadron commander",
+            "Corps commander",
+            "Underground envoy"
+          ],
+          2,
+          "He took news from occupied Poland to the West."
+        ],
+        [
+          "Whom did he meet in the US in 1943?",
+          [
+            "Franklin D. Roosevelt",
+            "Woodrow Wilson",
+            "Harry Truman"
+          ],
+          0,
+          "The USHMM encyclopedia recounts the meeting with Roosevelt."
+        ],
+        [
+          "How could we establish what the recipient did afterwards?",
+          [
+            "Listen to the musical tempo",
+            "Look for records of his decisions",
+            "Assume that the meeting settles it"
+          ],
+          1,
+          "An account of a meeting and records of subsequent decisions answer different questions."
+        ]
+      ]
+    }
+  },
+  "wladyslaw-anders": {
+    "id": "lesson-wladyslaw-anders",
+    "card": "wladyslaw-anders",
+    "no": 5,
+    "revision": 1,
+    "date": "2026-12-19",
+    "period": "1942–1943",
+    "photo": "witness",
+    "source": "https://muzhp.pl/kalendarium/ewakuacja-armii-andersa",
+    "cite": "Muzeum Historii Polski · Ewakuacja Armii Andersa",
+    "pl": {
+      "title": "Kto szedł wraz z armią?",
+      "bio": "W marcu 1942 roku rozpoczęła się ewakuacja ze Związku Sowieckiego do Iranu. Razem z żołnierzami wyjeżdżali cywile, także dzieci. Rok później w Iraku powstał 2. Korpus Polski.",
+      "angle": "W tytule piosenki droga prowadzi z piwnicy na szczyt. Poszukaj w opisie ewakuacji szczegółu, który pozwala opowiedzieć tę drogę z perspektywy rodziny.",
+      "prompt": "Co zmienia się w opisie podróży, kiedy na mapę marszu naniesiesz miejsca, w których trzeba było nakarmić cywilów?",
+      "questions": [
+        [
+          "Jaką formacją dowodził Anders w kampanii włoskiej?",
+          [
+            "Dywizjonem 303",
+            "2. Korpusem Polskim",
+            "1. Dywizją Pancerną"
+          ],
+          1,
+          "Anders był dowódcą 2. Korpusu Polskiego."
+        ],
+        [
+          "Dokąd w 1942 roku kierowano ewakuowanych z ZSRR?",
+          [
+            "Do Iranu",
+            "Do Holandii",
+            "Do Wielkiej Brytanii"
+          ],
+          0,
+          "Pierwszy etap ewakuacji do Iranu rozpoczął się w marcu."
+        ],
+        [
+          "Kogo pominie opis ograniczony do nazw oddziałów?",
+          [
+            "Cywilów, w tym dzieci",
+            "Dowódców wymienionych z nazwiska",
+            "Żołnierzy tych oddziałów"
+          ],
+          0,
+          "Źródło o ewakuacji przypomina także o cywilach."
+        ]
+      ]
+    },
+    "en": {
+      "title": "Who travelled with the army?",
+      "bio": "Evacuation from the Soviet Union to Iran began in March 1942. Civilians, including children, left with the soldiers. The Polish II Corps was formed in Iraq the following year.",
+      "angle": "The song title traces a path from a cellar to a summit. Find a detail in the evacuation account that lets you tell this story from a family’s point of view.",
+      "prompt": "How would the story of the journey change if your route map also had to show where civilians needed food?",
+      "questions": [
+        [
+          "Which formation did Anders command in Italy?",
+          [
+            "No. 303 Squadron",
+            "Polish II Corps",
+            "1st Armoured Division"
+          ],
+          1,
+          "Anders commanded the Polish II Corps."
+        ],
+        [
+          "Where did the evacuees from the USSR go in 1942?",
+          [
+            "Iran",
+            "The Netherlands",
+            "Britain"
+          ],
+          0,
+          "The first phase of evacuation to Iran began in March."
+        ],
+        [
+          "Whose journey is easy to miss in a list of units?",
+          [
+            "Civilians, including children",
+            "Commanders named on the list",
+            "The soldiers in those units"
+          ],
+          0,
+          "The evacuation account also describes the civilians."
+        ]
+      ]
+    }
+  },
+  "danuta-siedzikowna": {
+    "id": "lesson-danuta-siedzikowna",
+    "card": "danuta-siedzikowna",
+    "no": 6,
+    "revision": 1,
+    "date": "2026-12-19",
+    "period": "1944–1946",
+    "photo": "reading",
+    "source": "https://bialystok.ipn.gov.pl/pl1/aktualnosci/205014%2C78-rocznica-smierci-sanitariuszki-5-Wilenskiej-Brygady-mjr-Lupaszkiquot-Danuty-S.html",
+    "cite": "IPN Białystok · Danuta Siedzikówna „Inka”",
+    "pl": {
+      "title": "Co wiadomo o „Ince”?",
+      "bio": "Siedzikówna kolportowała podziemną prasę. Wiosną 1944 roku służyła już jako sanitariuszka. W lipcu 1946 roku aresztowano ją w Gdańsku, gdzie 28 sierpnia została stracona.",
+      "angle": "Utwór ma tytuł w pierwszej osobie. Zanim uznasz dowolny wers za słowa „Inki”, poszukaj dokumentu, z którego miałby pochodzić.",
+      "prompt": "Jak podpisać w szkolnej prezentacji fragment piosenki, a jak fragment dokumentu z epoki?",
+      "questions": [
+        [
+          "Jaki pseudonim nosiła Siedzikówna?",
+          [
+            "Inka",
+            "Zo",
+            "Bradl"
+          ],
+          0,
+          "Pseudonim „Inka” odnajdziesz w karcie biograficznej."
+        ],
+        [
+          "Co rozprowadzała w konspiracji?",
+          [
+            "Mapy morskie",
+            "Podziemną prasę",
+            "Programy koncertowe"
+          ],
+          1,
+          "Jej biogram wymienia kolportaż prasy i służbę sanitarną."
+        ],
+        [
+          "Kiedy wolno podpisać wers jako cytat historyczny?",
+          [
+            "Gdy jest w pierwszej osobie",
+            "Gdy śpiewa go jedna osoba",
+            "Po sprawdzeniu brzmienia i pochodzenia"
+          ],
+          2,
+          "Gramatyka wskazuje osobę mówiącą w tekście. Autorstwo wymaga potwierdzenia."
+        ]
+      ]
+    },
+    "en": {
+      "title": "What do we know about “Inka”?",
+      "bio": "Siedzikówna distributed underground newspapers. By spring 1944 she was serving as a medic. She was arrested in Gdańsk in July 1946 and executed there on 28 August.",
+      "angle": "The title uses the first person. Before attributing any line to “Inka”, look for a document that preserves her words.",
+      "prompt": "How would you caption a passage from the song and a passage from a contemporary document on a classroom slide?",
+      "questions": [
+        [
+          "Which alias did Siedzikówna use?",
+          [
+            "Inka",
+            "Zo",
+            "Bradl"
+          ],
+          0,
+          "The biographical record gives the alias “Inka”."
+        ],
+        [
+          "What did she distribute in the underground?",
+          [
+            "Nautical charts",
+            "Underground newspapers",
+            "Concert programmes"
+          ],
+          1,
+          "The biography describes both press distribution and medical service."
+        ],
+        [
+          "When can a line be presented as a historical quotation?",
+          [
+            "When written in the first person",
+            "When sung by a soloist",
+            "After checking its words and origin"
+          ],
+          2,
+          "Grammatical person tells us who speaks in the text. Attribution needs evidence."
+        ]
+      ]
+    }
+  },
+  "zygmunt-szendzielarz": {
+    "id": "lesson-zygmunt-szendzielarz",
+    "card": "zygmunt-szendzielarz",
+    "no": 7,
+    "revision": 1,
+    "date": "2026-12-19",
+    "period": "1944",
+    "photo": "resistance",
+    "source": "https://archiwum.ipn.gov.pl/pl/publikacje/ksiazki/13340%2CGlinciszki-i-Dubinki-Zbrodnie-wojenne-na-Wilenszczyznie-w-polowie-1944-roku-i-ic.html",
+    "cite": "IPN · Paweł Rokicki, Glinciszki i Dubinki",
+    "pl": {
+      "title": "Czyj głos pomija opowieść?",
+      "bio": "23 czerwca 1944 roku żołnierze 5. Brygady Wileńskiej zaatakowali Dubinki w odwecie za zbrodnię w Glinciszkach. W Dubinkach zginęli cywile, w tym kobiety i dzieci. Historycy spierają się o zakres odpowiedzialności dowódcy za tę akcję.",
+      "angle": "Pseudonim dowódcy w tytule ustawia go w centrum. Czytając o wydarzeniach na Wileńszczyźnie, zatrzymaj się też przy doświadczeniu ludności cywilnej.",
+      "prompt": "Jak osobno opisać udokumentowane ofiary, działania oddziału i spór o rozkazy?",
+      "questions": [
+        [
+          "Którą formacją dowodził „Łupaszka”?",
+          [
+            "2. Korpusem Polskim",
+            "5. Wileńską Brygadą AK",
+            "1. Dywizją Pancerną"
+          ],
+          1,
+          "Biogram wiąże go z 5. Brygadą na Wileńszczyźnie."
+        ],
+        [
+          "Gdzie doszło do akcji odwetowej 23 czerwca 1944 roku?",
+          [
+            "W Markowej",
+            "W Glinciszkach",
+            "W Dubinkach"
+          ],
+          2,
+          "Atak na Dubinki nastąpił po wcześniejszej zbrodni w Glinciszkach."
+        ],
+        [
+          "Co wymaga osobnego ustalenia poza nazwą jednostki?",
+          [
+            "Czy utwór ma tytuł",
+            "Jakie rozkazy wydano",
+            "Czy pseudonim widnieje w tytule"
+          ],
+          1,
+          "Przebieg akcji i odpowiedzialność poszczególnych osób wymagają różnych dowodów."
+        ]
+      ]
+    },
+    "en": {
+      "title": "Whose voice goes unheard?",
+      "bio": "On 23 June 1944, soldiers of the 5th Wilno Brigade attacked Dubinki in retaliation for the killings in Glinciszki. Civilians, including women and children, died in Dubinki. Historians have debated the extent of the commander’s responsibility.",
+      "angle": "The title places the commander’s alias centre stage. When reading about the Vilnius region, pause to consider the experience of civilians.",
+      "prompt": "How would you distinguish the documented casualties, the actions of the unit and the debate about orders?",
+      "questions": [
+        [
+          "Which unit did “Łupaszka” command?",
+          [
+            "Polish II Corps",
+            "The 5th Wilno Brigade of the Home Army",
+            "1st Armoured Division"
+          ],
+          1,
+          "The biography links him to the 5th Brigade in the Vilnius region."
+        ],
+        [
+          "Where did the retaliatory attack take place on 23 June 1944?",
+          [
+            "Markowa",
+            "Glinciszki",
+            "Dubinki"
+          ],
+          2,
+          "The attack on Dubinki followed the earlier killings in Glinciszki."
+        ],
+        [
+          "What needs evidence beyond the name of the unit?",
+          [
+            "Whether the song has a title",
+            "Which orders were given",
+            "Whether the alias is in the title"
+          ],
+          1,
+          "Establishing what happened and individual responsibility requires different evidence."
+        ]
+      ]
+    }
+  },
+  "krystyna-skarbek": {
+    "id": "lesson-krystyna-skarbek",
+    "card": "krystyna-skarbek",
+    "no": 8,
+    "revision": 1,
+    "date": "2026-12-19",
+    "period": "1944",
+    "photo": "identity",
+    "source": "https://www.english-heritage.org.uk/visit/blue-plaques/granville-christine",
+    "cite": "English Heritage · Christine Granville, SOE agent",
+    "pl": {
+      "title": "Jedna osoba, dwa nazwiska",
+      "bio": "7 lipca 1944 roku Skarbek skoczyła ze spadochronem na południu okupowanej Francji. Miała pracować jako kurierka Francisa Cammaertsa. W brytyjskich materiałach znajdziesz ją jako Christine Granville.",
+      "angle": "Przeczytaj tytuły utworów w obu językach. Który brzmi jak opis osoby, a który jak słowa skierowane bezpośrednio do niej?",
+      "prompt": "Jakich dwóch nazwisk użyjesz, szukając materiałów w polskim i brytyjskim archiwum?",
+      "questions": [
+        [
+          "Pod jakim nazwiskiem działała Krystyna Skarbek?",
+          [
+            "Christine Zawacka",
+            "Krystyna Leska",
+            "Christine Granville"
+          ],
+          2,
+          "Brytyjskie materiały łączą nazwisko Granville z Krystyną Skarbek."
+        ],
+        [
+          "Gdzie wylądowała w lipcu 1944 roku?",
+          [
+            "Na południu Francji",
+            "W północnej Polsce",
+            "W Holandii"
+          ],
+          0,
+          "English Heritage opisuje skok na terenie okupowanej Francji."
+        ],
+        [
+          "Jak porównać dwa podpisy pod fotografiami?",
+          [
+            "Sprawdzić nazwiska, daty i role",
+            "Uznać każde nazwisko za inną osobę",
+            "Kierować się tylko językiem podpisu"
+          ],
+          0,
+          "Dwa nazwiska mogą prowadzić do tej samej biografii."
+        ]
+      ]
+    },
+    "en": {
+      "title": "One person, two names",
+      "bio": "On 7 July 1944, Skarbek parachuted into occupied southern France to work as a courier for Francis Cammaerts. British records also identify her as Christine Granville.",
+      "angle": "Read the Polish and English track titles. Which describe a person and which sound like words addressed directly to her?",
+      "prompt": "Which names would you use to search a Polish archive and a British one?",
+      "questions": [
+        [
+          "Which name did Krystyna Skarbek use?",
+          [
+            "Christine Zawacka",
+            "Krystyna Leska",
+            "Christine Granville"
+          ],
+          2,
+          "British records connect Granville with Skarbek."
+        ],
+        [
+          "Where did she land in July 1944?",
+          [
+            "Southern France",
+            "Northern Poland",
+            "The Netherlands"
+          ],
+          0,
+          "English Heritage describes her parachute drop into occupied France."
+        ],
+        [
+          "How could you compare two photograph captions?",
+          [
+            "Cross-check names, dates and roles",
+            "Assume each name means a different person",
+            "Use only the language of the caption"
+          ],
+          0,
+          "Two names can lead to a single biography."
+        ]
+      ]
+    }
+  },
+  "maksymilian-kolbe": {
+    "id": "lesson-maksymilian-kolbe",
+    "card": "maksymilian-kolbe",
+    "no": 9,
+    "revision": 1,
+    "date": "2026-12-19",
+    "period": "1941",
+    "photo": "witness",
+    "source": "https://www.auschwitz.org/en/museum/news/sixty-ninth-anniversary-of-the-death-of-st-maximilian-kolbe%2C723.html",
+    "cite": "Muzeum Auschwitz-Birkenau · Maximilian Kolbe, 69th anniversary",
+    "pl": {
+      "title": "Dwa nazwiska w jednej historii",
+      "bio": "Do Auschwitz Kolbe trafił 28 maja 1941 roku. Zarejestrowano go pod numerem 16670. W relacji o jego decyzji pojawia się też drugi człowiek, Franciszek Gajowniczek.",
+      "angle": "„Za Brata” to sposób nazwania więzi. Odszukaj w opisie Muzeum oba nazwiska, zanim spróbujesz objaśnić sens tytułu.",
+      "prompt": "Jak opowiesz o decyzji Kolbego, zachowując w opowieści imię i nazwisko drugiego człowieka?",
+      "questions": [
+        [
+          "Czyje miejsce zajął Kolbe?",
+          [
+            "Franciszka Gajowniczka",
+            "Edwarda Ciesielskiego",
+            "Jana Redzeja"
+          ],
+          0,
+          "Muzeum wymienia Gajowniczka jako człowieka, za którego zgłosił się Kolbe."
+        ],
+        [
+          "Co oznacza liczba 16670 w tej biografii?",
+          [
+            "Rok wydania wspomnienia",
+            "Numer transportu z Warszawy",
+            "Numer więźniarski Kolbego"
+          ],
+          2,
+          "Numer przydzielono Kolbemu w obozie."
+        ],
+        [
+          "Do czego służy porównanie tytułu z relacją?",
+          [
+            "Do ustalenia pokrewieństwa z tytułu",
+            "Do odtworzenia rozmowy słowo w słowo",
+            "Do rozróżnienia metafory i opisanego czynu"
+          ],
+          2,
+          "Tytuł interpretuje więź między ludźmi. O ich czynach czytamy w relacji."
+        ]
+      ]
+    },
+    "en": {
+      "title": "Two names in one account",
+      "bio": "Kolbe arrived at Auschwitz on 28 May 1941 and was registered as prisoner 16670. The account of his decision also centres on a second person, Franciszek Gajowniczek.",
+      "angle": "“For a Brother” gives a name to a bond. Find both names in the museum account before interpreting the title.",
+      "prompt": "How would you describe Kolbe’s decision while keeping the other person’s full name in the account?",
+      "questions": [
+        [
+          "Whose place did Kolbe take?",
+          [
+            "Franciszek Gajowniczek’s",
+            "Edward Ciesielski’s",
+            "Jan Redzej’s"
+          ],
+          0,
+          "The museum identifies Gajowniczek as the prisoner for whom Kolbe volunteered."
+        ],
+        [
+          "What does 16670 refer to here?",
+          [
+            "The publication year of a memoir",
+            "A transport number from Warsaw",
+            "Kolbe’s prisoner number"
+          ],
+          2,
+          "The number was assigned to Kolbe in the camp."
+        ],
+        [
+          "Why compare the title with the account?",
+          [
+            "To establish kinship from the title",
+            "To reconstruct a conversation word for word",
+            "To distinguish metaphor from a documented act"
+          ],
+          2,
+          "The title interprets a bond. The account describes the actions."
+        ]
+      ]
+    }
+  },
+  "stanislaw-maczek": {
+    "id": "lesson-stanislaw-maczek",
+    "card": "stanislaw-maczek",
+    "no": 10,
+    "revision": 1,
+    "date": "2026-12-19",
+    "period": "1944",
+    "photo": "resistance",
+    "source": "https://www.muzeum1939.pl/aktualnosci/-wojennydzien-wyzwolenie-bredy-przez-1-dywizje-pancerna-11928",
+    "cite": "Muzeum II Wojny Światowej · Wyzwolenie Bredy",
+    "pl": {
+      "title": "Miasto na mapie operacji",
+      "bio": "29 października 1944 roku polska dywizja pod dowództwem Maczka wyzwoliła Bredę. Walki o miasto były częścią alianckiej operacji „Pheasant” w Brabancji Północnej.",
+      "angle": "„Czarna Dywizja” przywołuje jednostkę. Spróbuj posłuchać utworu także z myślą o mieszkańcu miasta, który wygląda przez okno.",
+      "prompt": "Jakiego źródła poszukasz, by poznać perspektywę mieszkańców Bredy?",
+      "questions": [
+        [
+          "Którą dywizją dowodził Maczek?",
+          [
+            "2. Dywizją Piechoty",
+            "1. Dywizją Pancerną",
+            "5. Dywizją Strzelców"
+          ],
+          1,
+          "Maczek dowodził 1. Dywizją Pancerną."
+        ],
+        [
+          "Z jaką operacją wiązało się wyzwolenie Bredy?",
+          [
+            "Market Garden",
+            "Pheasant",
+            "Overlord"
+          ],
+          1,
+          "Opracowanie muzeum umieszcza wyzwolenie Bredy w ramach operacji Pheasant."
+        ],
+        [
+          "Co najpełniej pokaże osobiste przeżycia mieszkanki miasta?",
+          [
+            "Jej dziennik z października 1944 roku",
+            "Mapa granic administracyjnych",
+            "Spis dywizji"
+          ],
+          0,
+          "Dziennik może zachować punkt widzenia konkretnej osoby."
+        ]
+      ]
+    },
+    "en": {
+      "title": "A city on the map",
+      "bio": "On 29 October 1944, the Polish division under Maczek liberated Breda. The fighting for the city formed part of the Allied operation known as Pheasant in North Brabant.",
+      "angle": "“Black Division” evokes a military unit. Listen again while imagining a resident looking out of a window.",
+      "prompt": "What kind of source might tell you how the people of Breda experienced the day?",
+      "questions": [
+        [
+          "Which division did Maczek command?",
+          [
+            "2nd Infantry Division",
+            "1st Armoured Division",
+            "5th Rifle Division"
+          ],
+          1,
+          "Maczek commanded the 1st Armoured Division."
+        ],
+        [
+          "Which operation included the liberation of Breda?",
+          [
+            "Market Garden",
+            "Pheasant",
+            "Overlord"
+          ],
+          1,
+          "The museum places Breda in Operation Pheasant."
+        ],
+        [
+          "What would best convey one resident’s personal experience?",
+          [
+            "Her diary from October 1944",
+            "An administrative map",
+            "A list of divisions"
+          ],
+          0,
+          "A diary can preserve an individual point of view."
+        ]
+      ]
+    }
+  },
+  "witold-urbanowicz": {
+    "id": "lesson-witold-urbanowicz",
+    "card": "witold-urbanowicz",
+    "no": 11,
+    "revision": 1,
+    "date": "2026-12-19",
+    "period": "1940",
+    "photo": "identity",
+    "source": "https://ligaplanszowek.ipn.gov.pl/download/357/75798/3032023broszura-bookletPL-EN.pdf#page=13",
+    "cite": "IPN · Dywizjon 303, biogram Witolda Urbanowicza, PDF s. 13",
+    "pl": {
+      "title": "Kiedy zmienia się odpowiedzialność?",
+      "bio": "Od 21 sierpnia 1940 roku Urbanowicz był polskim dowódcą eskadry „A” w Dywizjonie 303. We wrześniu objął dowództwo dywizjonu. Te dwa zapisy różnią się zakresem obowiązków.",
+      "angle": "W tytule spotykają się numer jednostki i nazwisko pilota. Zastanów się, jak rozpoznać, kiedy opowieść dotyczy zespołu.",
+      "prompt": "Zapisz dwie daty i przypisz do każdej właściwą funkcję. Co zgubilibyśmy, zostawiając tylko rok?",
+      "questions": [
+        [
+          "Kiedy Urbanowicz objął dowództwo Dywizjonu 303?",
+          [
+            "7 września 1940",
+            "7 września 1939",
+            "21 sierpnia 1940"
+          ],
+          0,
+          "Zmiana dowódcy dywizjonu nastąpiła we wrześniu 1940 roku."
+        ],
+        [
+          "Czym dowodził wcześniej w tej jednostce?",
+          [
+            "Całym lotnictwem RAF",
+            "Dywizją pancerną",
+            "Eskadrą „A”"
+          ],
+          2,
+          "W sierpniu odpowiadał za eskadrę „A”."
+        ],
+        [
+          "Jak rozstrzygnąć pozorną sprzeczność dwóch dat?",
+          [
+            "Skreślić wcześniejszą datę",
+            "Porównać zakres obu funkcji",
+            "Wybrać datę z krótszego tekstu"
+          ],
+          1,
+          "Eskadra i dywizjon to różne szczeble organizacji."
+        ]
+      ]
+    },
+    "en": {
+      "title": "When does responsibility change?",
+      "bio": "From 21 August 1940 Urbanowicz was the Polish commander of A Flight in No. 303 Squadron. In September he took command of the squadron. The two entries describe different responsibilities.",
+      "angle": "The title pairs a unit number with a pilot’s name. Listen for the moment the story becomes a collective one.",
+      "prompt": "Write down both dates and the role held on each. What would be lost if you kept only the year?",
+      "questions": [
+        [
+          "When did Urbanowicz take command of No. 303 Squadron?",
+          [
+            "7 September 1940",
+            "7 September 1939",
+            "21 August 1940"
+          ],
+          0,
+          "Squadron command changed in September 1940."
+        ],
+        [
+          "What did he command earlier in this unit?",
+          [
+            "The entire RAF",
+            "An armoured division",
+            "A Flight"
+          ],
+          2,
+          "His August role was with A Flight."
+        ],
+        [
+          "How can we reconcile the two dates?",
+          [
+            "Discard the earlier date",
+            "Compare the scope of the roles",
+            "Choose the date from the shorter text"
+          ],
+          1,
+          "A flight and a squadron are different levels of organisation."
+        ]
+      ]
+    }
+  },
+  "rodzina-ulmow": {
+    "id": "lesson-rodzina-ulmow",
+    "card": "rodzina-ulmow",
+    "no": 12,
+    "revision": 1,
+    "date": "2026-12-19",
+    "period": "1942–1944",
+    "photo": "memory",
+    "source": "https://sprawiedliwi.org.pl/pl/aktualnosci/beatyfikacja-rodziny-ulmow-z-markowej-niezbedne-informacje-historyczne",
+    "cite": "POLIN · Rodzina Ulmów, lista osób ukrywanych w Markowej",
+    "pl": {
+      "title": "Przywrócić imiona",
+      "bio": "W domu Ulmów ukrywali się Saul Goldman i jego synowie Baruch, Mechel, Joachim i Mojżesz, a także Lea Didner, jej córka Reszla oraz Genia Grünfeld. 24 marca 1944 roku niemieccy żandarmi zamordowali ukrywanych i rodzinę Ulmów.",
+      "angle": "Po odsłuchu przeczytaj imiona w ciszy. Zwróć uwagę na różnicę między określeniem „osiem osób” a opowieścią o konkretnych rodzinach.",
+      "prompt": "Jak podpisać zdjęcie z Markowej, żeby zachować pamięć zarówno o ukrywanych, jak i o gospodarzach?",
+      "questions": [
+        [
+          "W jakiej miejscowości Ulmowie udzielili schronienia?",
+          [
+            "W Markowej",
+            "W Wiźnie",
+            "W Bredzie"
+          ],
+          0,
+          "Obie relacje umieszczają dom Ulmów w Markowej."
+        ],
+        [
+          "Które nazwiska znajdziesz wśród ukrywanych osób?",
+          [
+            "Redzej, Ciesielski, Pilecki",
+            "Ulmowie, Maczkowie, Andersowie",
+            "Goldman, Didner, Grünfeld"
+          ],
+          2,
+          "Wykaz muzeum POLIN pozwala odczytać imiona oraz nazwiska ukrywanych."
+        ],
+        [
+          "Co sprawdzisz w imiennym wykazie muzeum?",
+          [
+            "Dosłowne brzmienie każdej rozmowy",
+            "Osobiste myśli każdej z osób",
+            "Pisownię imion i nazwisk"
+          ],
+          2,
+          "Imienny wykaz pozwala rzetelnie podpisać materiał."
+        ]
+      ]
+    },
+    "en": {
+      "title": "Restoring names",
+      "bio": "Saul Goldman and his sons Baruch, Mechel, Joachim and Mojżesz hid in the Ulmas’ home, as did Lea Didner, her daughter Reszla and Genia Grünfeld. On 24 March 1944 German gendarmes murdered those in hiding and the Ulma family.",
+      "angle": "Read the names in silence after listening. Notice the difference between the phrase “eight people” and an account of individual families.",
+      "prompt": "How could a caption remember both the people in hiding and the family sheltering them?",
+      "questions": [
+        [
+          "Where did the Ulmas provide shelter?",
+          [
+            "Markowa",
+            "Wizna",
+            "Breda"
+          ],
+          0,
+          "Both accounts locate the Ulmas’ home in Markowa."
+        ],
+        [
+          "Which surnames appear among the people in hiding?",
+          [
+            "Redzej, Ciesielski, Pilecki",
+            "Ulma, Maczek, Anders",
+            "Goldman, Didner, Grünfeld"
+          ],
+          2,
+          "The museum lists the given names and surnames of those in hiding."
+        ],
+        [
+          "What can you verify in the museum’s list?",
+          [
+            "The exact words of every conversation",
+            "Each person’s private thoughts",
+            "The spelling of the names"
+          ],
+          2,
+          "The list helps us write accurate captions."
+        ]
+      ]
+    }
+  },
+  "kazimierz-leski": {
+    "id": "lesson-kazimierz-leski",
+    "card": "kazimierz-leski",
+    "no": 13,
+    "revision": 1,
+    "date": "2026-12-19",
+    "period": "1944",
+    "photo": "reading",
+    "source": "https://www.1944.pl/artykul/masa-powstancza-2018%2C4813.html",
+    "cite": "Muzeum Powstania Warszawskiego · Masa Powstańcza 2018, sylwetka patrona",
+    "pl": {
+      "title": "Kim był „Bradl”?",
+      "bio": "Przed wojną Leski pracował w zespole budującym okręty podwodne „Orzeł” i „Sęp”. W czasie okupacji wytyczał trasy kurierskie w Europie. W 1944 roku walczył w Warszawie.",
+      "angle": "Zestaw tytuł „Ukryty w świetle” z trzema rolami Leskiego. Która z nich przychodzi ci na myśl jako pierwsza?",
+      "prompt": "Jakie ślady zostawia po sobie inżynier, a jakie osoba organizująca tajne trasy?",
+      "questions": [
+        [
+          "Kto nosił pseudonim „Bradl”?",
+          [
+            "Jan Karski",
+            "Witold Urbanowicz",
+            "Kazimierz Leski"
+          ],
+          2,
+          "Pseudonim podaje biogram w Muzeum Powstania Warszawskiego."
+        ],
+        [
+          "Przy jakich jednostkach pracował przed wojną?",
+          [
+            "Samolotach myśliwskich",
+            "Okrętach podwodnych",
+            "Czołgach"
+          ],
+          1,
+          "Muzeum wymienia okręty „Orzeł” i „Sęp”."
+        ],
+        [
+          "Czego szukać, badając trasę kurierską?",
+          [
+            "Planu okrętu",
+            "Relacji z podróży i map",
+            "Samego pseudonimu"
+          ],
+          1,
+          "Do odtworzenia drogi potrzeba informacji o miejscach i kolejności zdarzeń."
+        ]
+      ]
+    },
+    "en": {
+      "title": "Who was “Bradl”?",
+      "bio": "Before the war Leski worked on the submarines Orzeł and Sęp. During the occupation he established courier routes across Europe. He fought in Warsaw in 1944.",
+      "angle": "Compare the title “Hidden in the Light” with Leski’s three roles. Which comes to mind first?",
+      "prompt": "What traces would an engineer leave behind? How would they differ from those left by an organiser of clandestine routes?",
+      "questions": [
+        [
+          "Who used the alias “Bradl”?",
+          [
+            "Jan Karski",
+            "Witold Urbanowicz",
+            "Kazimierz Leski"
+          ],
+          2,
+          "The Warsaw Rising Museum records this alias in Leski’s biography."
+        ],
+        [
+          "What did he work on before the war?",
+          [
+            "Fighter aircraft",
+            "Submarines",
+            "Tanks"
+          ],
+          1,
+          "The museum names Orzeł and Sęp."
+        ],
+        [
+          "What could help reconstruct a courier route?",
+          [
+            "A submarine plan",
+            "Travel accounts and maps",
+            "The alias alone"
+          ],
+          1,
+          "A route needs places and a sequence of events."
+        ]
+      ]
+    }
+  },
+  "jozef-franczak": {
+    "id": "lesson-jozef-franczak",
+    "card": "jozef-franczak",
+    "no": 14,
+    "revision": 1,
+    "date": "2026-12-19",
+    "period": "1963",
+    "photo": "resistance",
+    "source": "https://przystanekhistoria.pl/pa2/tematy/zolnierze-wykleci/34360%2COstatni-Jozef-Franczak-Lalus-19181963.html",
+    "cite": "Przystanek Historia · Ostatni. Józef Franczak „Laluś”",
+    "pl": {
+      "title": "Dwa pseudonimy, jedna biografia",
+      "bio": "Franczak pozostawał w powojennym podziemiu. Według opracowania IPN konsultował z adwokatem możliwość ujawnienia się. Zginął w Majdanie Kozic Górnych na Lubelszczyźnie. W opracowaniach występuje jako „Lalek” i „Laluś”.",
+      "angle": "Pierwsza osoba w tytule przybliża perspektywę bohatera. Ustal, kto wypowiada słowa w nagraniu i co można potwierdzić w biogramie.",
+      "prompt": "Jak sprawdzić, czy dwie różnie zatytułowane publikacje opisują tę samą osobę?",
+      "questions": [
+        [
+          "W którym roku zginął Franczak?",
+          [
+            "1963",
+            "1956",
+            "1946"
+          ],
+          0,
+          "Biogram podaje dzień 21 października 1963 roku."
+        ],
+        [
+          "Jaki wariant pseudonimu znajdziesz w drugim opracowaniu?",
+          [
+            "Laluś",
+            "Bradl",
+            "Zo"
+          ],
+          0,
+          "Drugie opracowanie używa formy „Laluś”."
+        ],
+        [
+          "Co warto zestawić przed połączeniem dwóch biogramów?",
+          [
+            "Wyłącznie barwę głosu",
+            "Długość tytułów",
+            "Nazwisko, daty i miejsca"
+          ],
+          2,
+          "Kilka zgodnych cech pozwala rozpoznać tę samą osobę."
+        ]
+      ]
+    },
+    "en": {
+      "title": "Two aliases, one biography",
+      "bio": "Franczak remained in the post-war underground. According to the IPN account he consulted a lawyer about coming forward. He died in Majdan Kozic Górnych in the Lublin region. Accounts refer to him as both “Lalek” and “Laluś”.",
+      "angle": "The first-person title brings the listener close to the subject. Ask who speaks in the recording and which details the biography can establish.",
+      "prompt": "How would you check whether two publications with different titles describe the same person?",
+      "questions": [
+        [
+          "In which year did Franczak die?",
+          [
+            "1963",
+            "1956",
+            "1946"
+          ],
+          0,
+          "The biography gives the date as 21 October 1963."
+        ],
+        [
+          "Which alias appears in the second account?",
+          [
+            "Laluś",
+            "Bradl",
+            "Zo"
+          ],
+          0,
+          "The second account uses the form “Laluś”."
+        ],
+        [
+          "What should you compare before merging two biographies?",
+          [
+            "Only the singer’s tone",
+            "The length of the titles",
+            "Name, dates and places"
+          ],
+          2,
+          "Several matching details can help identify a person."
+        ]
+      ]
+    }
+  },
+  "emil-slatynski": {
+    "id": "lesson-emil-slatynski",
+    "card": "emil-slatynski",
+    "no": 15,
+    "revision": 1,
+    "date": "2026-12-19",
+    "period": "1939–1956",
+    "photo": "letter",
+    "source": "https://szlakinadziei.ipn.gov.pl/sn/wystawy/postacie/113769%2CEmil-Slatynski-1897-1956.html",
+    "cite": "IPN · Szlaki nadziei, Emil Słatyński (1897–1956)",
+    "pl": {
+      "title": "Jak daleko jest koniec świata?",
+      "bio": "16 września 1939 roku Słatyński objął dowództwo 10. Pułku Strzelców Konnych. Po wojnie zamieszkał w Argentynie, na Ziemi Ognistej. Pracował w elektrowni, a później prowadził tartak.",
+      "angle": "„List z końca świata” łączy czyjś głos z odległym miejscem. Zastanów się, jak odróżnić list bohatera od opowieści napisanej wiele lat później.",
+      "prompt": "Wyobraź sobie, że w ręku masz tylko opis książki. Które pytanie musisz zostawić do chwili, gdy przeczytasz list?",
+      "questions": [
+        [
+          "Z jakiego miejsca pochodziły opisywane listy?",
+          [
+            "Z Gibraltaru",
+            "Z Ziemi Ognistej",
+            "Z Londynu"
+          ],
+          1,
+          "Omówienie książki wskazuje Ziemię Ognistą."
+        ],
+        [
+          "Jakie dowództwo objął Słatyński we wrześniu 1939 roku?",
+          [
+            "10. Pułku Strzelców Konnych",
+            "2. Korpusu Polskiego",
+            "Dywizjonu 303"
+          ],
+          0,
+          "Biogram podaje datę 16 września 1939 roku."
+        ],
+        [
+          "Co pozwoli sprawdzić dokładne słowa autora listu?",
+          [
+            "Okładka płyty",
+            "Oryginał lub wiarygodna transkrypcja",
+            "Sam opis książki"
+          ],
+          1,
+          "Opis publikacji pomaga ją odnaleźć. Cytat trzeba porównać z tekstem."
+        ]
+      ]
+    },
+    "en": {
+      "title": "How far is the end of the world?",
+      "bio": "On 16 September 1939 Słatyński took command of the 10th Mounted Rifles Regiment. After the war he settled in Tierra del Fuego, Argentina. He worked at a power station and later ran a sawmill.",
+      "angle": "“Letter from the End of the World” connects a voice to a distant place. Consider what distinguishes the writer’s letter from a story written many years later.",
+      "prompt": "Imagine that all you have is a book description. Which question has to wait until you can read the letter?",
+      "questions": [
+        [
+          "Where did the letters come from?",
+          [
+            "Gibraltar",
+            "Tierra del Fuego",
+            "London"
+          ],
+          1,
+          "The book review identifies Tierra del Fuego."
+        ],
+        [
+          "Which command did Słatyński take in September 1939?",
+          [
+            "10th Mounted Rifles Regiment",
+            "Polish II Corps",
+            "No. 303 Squadron"
+          ],
+          0,
+          "The biography records 16 September 1939."
+        ],
+        [
+          "What would establish the writer’s exact words?",
+          [
+            "Album art",
+            "The original or a reliable transcription",
+            "A book description alone"
+          ],
+          1,
+          "A description helps locate the publication. A quotation must be checked against the text."
+        ]
+      ]
+    }
+  },
+  "ignacy-jan-paderewski": {
+    "id": "lesson-np-017-01",
+    "card": "ijp",
+    "no": 16,
+    "revision": 2,
+    "date": "2026-12-19",
+    "period": "1910–1919",
+    "photo": "memory",
+    "source": "https://www.gov.pl/web/dyplomacja/ignacy-jan-paderewski-16-i-1919-9-xii-1919",
+    "cite": "Ministerstwo Spraw Zagranicznych · Ignacy Jan Paderewski, 1919",
+    "pl": {
+      "title": "Co pamięta miasto?",
+      "bio": "Pianista i kompozytor działał również w polityce. W 1919 roku Paderewski był premierem i ministrem spraw zagranicznych. Reprezentował Polskę na konferencji pokojowej w Paryżu.",
+      "angle": "Porównaj krakowską uroczystość z 1910 roku i działalność dyplomatyczną z 1919 roku. Co w obu rolach mógł znaczyć publiczny głos artysty?",
+      "prompt": "Wybierz jeden szczegół z fotografii i jeden z przemówienia. Co udało się ustalić dzięki każdemu z nich?",
+      "questions": []
+    },
+    "en": {
+      "title": "What does a city remember?",
+      "bio": "The pianist and composer also entered politics. In 1919 Paderewski served as prime minister and foreign minister. He represented Poland at the Paris Peace Conference.",
+      "angle": "Compare the 1910 ceremony in Kraków with his diplomatic work in 1919. What could an artist’s public voice mean in each role?",
+      "prompt": "Choose one detail from a photo and one from the speech. What did each source help you establish?",
+      "questions": []
+    }
+  },
+  "jozef-cyrankiewicz": {
+    "id": "lesson-jozef-cyrankiewicz",
+    "card": "jozef-cyrankiewicz",
+    "no": 17,
+    "revision": 1,
+    "date": "2026-12-19",
+    "period": "1943–1956",
+    "photo": "witness",
+    "source": "https://www.auschwitz.org/muzeum/aktualnosci/oryginalne-obozowe-grypsy-wzbogacily-muzealne-archiwum%2C1389.html",
+    "cite": "Muzeum Auschwitz-Birkenau · Oryginalne obozowe grypsy",
+    "more": {
+      "source": "https://muzhp.pl/wiedza-on-line/poznanski-czerwiec-1956",
+      "cite": "Muzeum Historii Polski · Poznański Czerwiec 1956"
+    },
+    "pl": {
+      "title": "Co mówi gryps, a co przemówienie?",
+      "bio": "W maju 1943 roku Cyrankiewicz współtworzył konspiracyjną grupę Kampfgruppe Auschwitz. W muzealnym archiwum są grypsy z jego pseudonimami. Jako premier 29 czerwca 1956 roku w wystąpieniu radiowym groził przeciwnikom władzy po protestach w Poznaniu.",
+      "angle": "„Cena przetrwania” to pytanie o decyzje człowieka. Zestaw dwa okresy jego życia. Spróbuj odróżnić to, co wynika z dokumentów, od przypisywanych mu motywów.",
+      "prompt": "Kto był adresatem wiadomości w obozie, a kto słuchał radia w 1956 roku? Jak odbiorca wpływa na język wypowiedzi?",
+      "questions": [
+        [
+          "Komu przydzielono w Auschwitz numer 62933?",
+          [
+            "Witoldowi Pileckiemu",
+            "Maksymilianowi Kolbemu",
+            "Józefowi Cyrankiewiczowi"
+          ],
+          2,
+          "Numer znajduje się przy nazwisku Cyrankiewicza w opisie kartoteki."
+        ],
+        [
+          "Jakie materiały zawierają jego konspiracyjne pseudonimy?",
+          [
+            "Afisze koncertowe",
+            "Obozowe grypsy",
+            "Program konferencji pokojowej"
+          ],
+          1,
+          "Muzeum opisuje grypsy dotyczące obozowej konspiracji."
+        ],
+        [
+          "Czy sam tytuł utworu rozstrzyga o motywach człowieka?",
+          [
+            "Nie, to propozycja interpretacji",
+            "Tak, zastępuje relację świadka",
+            "Tak, jest stenogramem"
+          ],
+          0,
+          "Tytuł wyznacza temat. O motywy trzeba pytać, analizując wiele źródeł."
+        ]
+      ]
+    },
+    "en": {
+      "title": "A secret note and a public speech",
+      "bio": "In May 1943, Cyrankiewicz helped found the clandestine Kampfgruppe Auschwitz. Notes bearing his aliases survive in the museum archive. As prime minister, he threatened opponents of the government in a radio address on 29 June 1956 following protests in Poznań.",
+      "angle": "“The Price of Survival” raises a question about choices. Compare two periods of his life. Separate what the documents show from motives a listener might infer.",
+      "prompt": "Who was meant to read a message in the camp and who listened to the radio in 1956? How might the audience shape the language?",
+      "questions": [
+        [
+          "Who was registered as prisoner 62933 at Auschwitz?",
+          [
+            "Witold Pilecki",
+            "Maksymilian Kolbe",
+            "Józef Cyrankiewicz"
+          ],
+          2,
+          "The archive description lists that number alongside Cyrankiewicz’s name."
+        ],
+        [
+          "Which items bear his clandestine aliases?",
+          [
+            "Concert posters",
+            "Secret notes from the camp",
+            "A peace conference programme"
+          ],
+          1,
+          "The museum describes messages concerning the camp resistance."
+        ],
+        [
+          "Does a song title settle the question of a person’s motives?",
+          [
+            "No, it offers an interpretation",
+            "Yes, it replaces witness testimony",
+            "Yes, it is a transcript"
+          ],
+          0,
+          "A title frames a subject. Investigating motives requires several sources."
+        ]
+      ]
+    }
+  }
+}

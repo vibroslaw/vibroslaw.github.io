@@ -94,7 +94,7 @@
     "pl": "Danuta Siedzikówna, znana jako „Inka”, pełniła służbę sanitariuszki i łączniczki.",
     "en": "Danuta Siedzikówna, known as Inka, served as a medic and liaison officer.",
     "cite": "IPN · Biuro Poszukiwań i Identyfikacji · Danuta Siedzikówna",
-    "source": "https://poszukiwania.ipn.gov.pl/bbp/odnalezieni/500%2CDanuta-Siedzikowna.html"
+    "source": "https://www.poszukiwania.ipn.gov.pl/bbp/odnalezieni/500%2CDanuta-Siedzikowna.html"
   },
   {
     "key": "zygmunt-szendzielarz",
@@ -109,8 +109,8 @@
     "kind": "subject",
     "pl": "Zygmunt Szendzielarz, pseudonim „Łupaszka”, dowodził 5. Wileńską Brygadą Armii Krajowej.",
     "en": "Zygmunt Szendzielarz, code name Łupaszka, commanded the 5th Wilno Brigade of the Polish Home Army.",
-    "cite": "IPN · Katalog osób represjonowanych · Zygmunt Szendzielarz",
-    "source": "https://ipn.gov.pl/pl/dla-mediow/komunikaty/179812%2CLegendarny-dowodca-5-Brygady-Wilenskiej-AK-mjr-Zygmunt-Szendzielarz-i-dowodca-Zr.html"
+    "cite": "Dzieje.pl · Zygmunt Szendzielarz (1910–1951)",
+    "source": "https://dzieje.pl/postacie/zygmunt-szendzielarz"
   },
   {
     "key": "krystyna-skarbek",
@@ -213,7 +213,8 @@
     "key": "jozef-franczak",
     "name": "Józef Franczak",
     "aliases": [
-      "Lalek"
+      "Lalek",
+      "Laluś"
     ],
     "songs": [
       "trk-sz-022"
@@ -255,5 +256,22 @@
     "en": "Ignacy Jan Paderewski funded the Grunwald Monument in Kraków. It was unveiled on 15 July 1910.",
     "cite": "Archiwum Narodowe w Krakowie · Ignacy Jan Paderewski · Pomnik Grunwaldzki",
     "source": "https://ank.gov.pl/wystawy/ignacy-jan-paderewski/"
+  },
+  {
+    "key": "jozef-cyrankiewicz",
+    "name": "Józef Cyrankiewicz",
+    "aliases": [
+      "Cyrankiewicz",
+      "62933"
+    ],
+    "songs": [
+      "trk-ro-007",
+      "trk-ro-013"
+    ],
+    "kind": "subject",
+    "pl": "W Auschwitz Józef Cyrankiewicz nosił numer 62933. Jego nazwisko figuruje w opisie obozowej kartoteki zatrudnienia.",
+    "en": "Józef Cyrankiewicz was registered as prisoner 62933 at Auschwitz. His name appears in the museum’s description of the camp labour records.",
+    "cite": "Muzeum Auschwitz-Birkenau · Arbeitseinsatz",
+    "source": "https://www.auschwitz.org/muzeum/o-dostepnych-danych/kartoteki-i-wykazy/arbeitseinsatz/"
   }
 ]
