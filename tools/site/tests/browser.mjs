@@ -66,6 +66,69 @@ async function audit(page) {
   assert.deepEqual(result.violations.map(v => [v.id,v.nodes.map(n=>n.target)]), []);
 }
 try {
+  // Verify the actual motion lifecycle and bounded transfers when a listener browses rapidly.
+  for (const [route,width] of [['/swiaty/',1440],['/worlds/',390]]){
+    const {page:p,c,requests}=await open(route,width,{hasTouch:width<500});
+    await p.click('[data-pick=cinematic]');
+    await p.waitForSelector('.motes[data-quality]');
+    await p.waitForSelector('.panel-plate');
+    const menu=width<500?'.mast .compact':'.mast .worlds';
+    await p.click(menu+' summary');
+    await p.waitForSelector('html[data-hold]',{state:'attached'});
+    assert.equal(await p.locator(menu+' .directory:nth-child(3) a').count(),8);
+    assert.equal(await p.locator(menu+' .directory a[href="'+(width<500?'/classroom/':'/pracownia/')+'"]').count(),1);
+    await p.waitForTimeout(320);
+    await fit(p,route+' menu');
+    await audit(p);
+    assert.equal(await p.evaluate(()=>document.getAnimations().filter(a=>
+      a.effect?.getTiming().iterations===Infinity&&a.playState==='running').length),0);
+    await p.keyboard.press('Escape');
+    await p.waitForSelector('html[data-hold]',{state:'detached'});
+    await p.click('#find');
+    await p.waitForSelector('html[data-hold]',{state:'attached'});
+    await p.keyboard.press('Escape');
+    await p.waitForSelector('html[data-hold]',{state:'detached'});
+    const start=requests.length;
+    await p.evaluate(()=>[...document.querySelectorAll('[data-cut]')].slice(1).forEach(el=>el.click()));
+    await p.waitForSelector('.panel-plate[data-plate="assylum"]');
+    const backgrounds=requests.slice(start).filter(f=>/^\/vh\/film-/.test(f));
+    assert(backgrounds.every(f=>f==='/vh/film-assylum.webp'));
+    assert(backgrounds.length<=1);
+    assert(await p.locator('.motes').evaluate(n=>n.width*n.height<=(innerWidth<500?430000:920000)));
+    await p.click('[data-pick=lite]');
+    await p.waitForFunction(()=>document.querySelector('.still-frame').naturalWidth>0&&
+      document.querySelector('.still-frame').src.endsWith('frame-assylum.webp'));
+    assert.equal(await p.locator('canvas.motes,.panel-plate').count(),0);
+    await c.close();
+  }
+  {
+    const {page:p,c}=await open('/swiaty/',1440);
+    await p.route('**/vh/film-unbroken.webp',r=>r.abort());
+    await p.click('[data-pick=cinematic]');
+    await p.waitForSelector('.panel-plate');
+    await p.click('[data-cut="unbroken"]');
+    await p.waitForFunction(()=>!document.querySelector('.panel-plate')&&document.querySelector('.still-frame').src.endsWith('frame-unbroken.webp')&&document.querySelector('.still-frame').naturalWidth>0);
+    await p.click('[data-cut="sztab"]');
+    await p.waitForSelector('.panel-plate[data-plate="sztab"]');
+    await c.close();
+  }
+  {
+    const {page:p,c}=await open('/utwory/polsko-trwaj/',1440);
+    await p.route('https://open.spotify.com/embed/**',r=>r.fulfill({contentType:'text/html',body:'<title>Playback fixture</title>'}));
+    await p.click('[data-pick=cinematic]');
+    await p.waitForSelector('canvas[data-quality]');
+    await p.mouse.move(1310,260);
+    await p.waitForFunction(()=>parseFloat(document.querySelector('.scene').style.getPropertyValue('--camera-x'))<-1);
+    await p.click('[data-service=spotify]');
+    await p.waitForSelector('html[data-hold]',{state:'attached'});
+    await p.click('[data-pin]');
+    assert.equal(await p.locator('html[data-pinned-player][data-hold]').count(),1);
+    await p.click('[data-stop-stream]');
+    await p.waitForSelector('html[data-hold]',{state:'detached'});
+    assert.equal(await p.locator('html[data-motion=full] canvas.motes').count(),1);
+    await c.close();
+  }
+  console.log('13.7 directory, overlay pause, rapid selection, fallback, camera and playback checks passed');
   for (const url of pages) {
     const { c,page:p,requests,status } = await open(url, 1440, {permissions:['clipboard-read','clipboard-write']});
     assert.equal(status,200);

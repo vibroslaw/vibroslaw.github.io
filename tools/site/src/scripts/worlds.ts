@@ -38,8 +38,6 @@ function show(index:number,source:'tour'|'visit'|'manual',dir=1){
   });
   root.dataset.land=key;
   root.dataset.index=String(active);
-  const still=pick<HTMLImageElement>('.still-frame');
-  still.src='/vh/frame-'+key+'.webp';
   window.dispatchEvent(new Event('vh:land'));
   if(source!=='visit'){
     mark(key);
@@ -61,6 +59,7 @@ function setPlaying(value:boolean){
 }
 function stop(){
   clearTimeout(tick);
+  tour.classList.remove('running');
   if(playing)setPlaying(false);
 }
 function cue(){
@@ -78,7 +77,7 @@ function cue(){
 }
 function sync(){
   const allow=doc.dataset.motion==='full'&&doc.dataset.mode==='cinematic';
-  if(!allow)stop();
+  if(!allow||doc.dataset.live==='false'||document.querySelector('dialog[open],.mast details[open]'))stop();
   tour.hidden=!allow;
 }
 tour.onclick=()=>{
@@ -86,6 +85,7 @@ tour.onclick=()=>{
   setPlaying(true);cue();
 };
 setPlaying(false);
+document.addEventListener('toggle',e=>{if((e.target as Element).matches('dialog[open],.mast details[open]'))stop()},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 window.addEventListener('pagehide',stop);
 window.addEventListener('vh:mode',sync);

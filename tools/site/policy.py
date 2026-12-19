@@ -42,8 +42,14 @@ class Assets(HTMLParser):
             self.text = None
 
 
-def seal(raw):
+def seal(raw, legacy=False):
     html = raw.decode("utf-8")
+    # Keep the signed inputs intact and leave historical print templates untouched.
+    if legacy and not re.search(r'http-equiv="refresh"', html, re.I):
+        wrapping = ('<style media="screen">html body :is(h1,h2,h3){'
+                    'overflow-wrap:anywhere!important;hyphens:auto;min-width:0;'
+                    'white-space:normal!important;text-wrap:balance}</style>')
+        html = html.replace('</head>', wrapping + '</head>', 1)
     charset = re.search(r'<meta charset="utf-8"\s*/?>', html, re.I)
     if not charset or charset.end() > 700 or html[:charset.start()].split("<head>")[-1].strip() not in ("", '<meta name="referrer" content="no-referrer">'):
         raise ValueError("The charset must be the first element of the head")

@@ -13,6 +13,15 @@ const dust=Array.from({length:128},()=>({
   x:random(),y:random(),z:.19+random()**1.9*1.18,p:random()*tau,drift:random()-.5
 }));
 let canvas:HTMLCanvasElement|undefined;
+let ctx:CanvasRenderingContext2D|null=null;
+const forced=matchMedia('(forced-colors:active)');
+const painted=new Map<string,string>();
+function set(el:HTMLElement,k:string,v:string){
+  const id=(el===scene?'s':'a')+k;
+  if(painted.get(id)===v)return;
+  painted.set(id,v);
+  el.style.setProperty(k,v);
+}
 let frame=0,last=0,seconds=0,quality=1,slow=0,fast=0,width=0,height=0,small=false,cheap=false;
 let focusX=.5,focusY=.5,aimX=.5,aimY=.5;
 let light='#ffda92',land='',age=0;
@@ -20,24 +29,33 @@ let art:HTMLElement|null=null;
 const follow=matchMedia('(pointer:fine) and (hover:hover)');
 const bits=['--film-rx','--film-ry','--film-lift','--light-x','--camera-x','--camera-y'];
 function reset(){
+  painted.clear();
   for(const prop of bits){art?.style.removeProperty(prop);scene.style.removeProperty(prop)}
 }
 const muted=()=>document.hidden||html.dataset.mode!=='cinematic'||html.dataset.motion!=='full'||
-  html.dataset.live!=='true'||document.querySelector('dialog[open]')!==null||matchMedia('(forced-colors:active)').matches;
+  html.dataset.live!=='true'||forced.matches;
 function resize(){
   if(!canvas)return;
   width=max(1,scene.clientWidth);height=max(1,scene.clientHeight);small=width<755;
-  const pixels=(cheap?285000:small?540000:1150000)*quality;
+  // The budget covers dust and light only. Covers and photographs keep their own resolution.
+  const pixels=(cheap?214000:small?430000:920000)*quality;
   const scale=min(devicePixelRatio||1,small?1.65:1.2,Math.sqrt(pixels/(width*height)));
-  canvas.width=Math.ceil(width*scale);
-  canvas.height=Math.ceil(height*scale);
-  canvas.dataset.quality=cheap?'economy':quality<.8?'balanced':'full';
+  const w=max(1,Math.floor(width*scale)),h=max(1,Math.floor(height*scale));
+  if(canvas.width!==w)canvas.width=w;
+  if(canvas.height!==h)canvas.height=h;
+  const level=cheap?'economy':quality<.8?'balanced':'full';
+  if(canvas.dataset.quality!==level)canvas.dataset.quality=level;
 }
 function prepare(){
   const next=scene.querySelector<HTMLCanvasElement>('canvas.motes');
-  if(!next||muted()){
+  // Retain the exact pose under opaque controls. Do not disturb the user's pause choice.
+  const held=!!next&&!!document.querySelector('dialog[open],.mast details[open],[data-stream][data-provider]');
+  html.toggleAttribute('data-hold',held);
+  if(!next||muted()||held){
     if(frame)cancelAnimationFrame(frame);
-    frame=0;last=0;reset();canvas=undefined;return;
+    frame=0;last=0;
+    if(!held){reset();ctx=null;canvas=undefined}
+    return;
   }
   const id=stage?.dataset.land??'house';
   if(land!==id||canvas!==next){
@@ -47,11 +65,15 @@ function prepare(){
     aimX=focusX=aimY=focusY=.5;
   }
   cheap=html.dataset.render==='economy';
-  if(canvas!==next){canvas=next;resize()}
+  if(canvas!==next){
+    canvas=next;
+    ctx=canvas.getContext('2d',{alpha:true});
+    resize();
+  }
   if(!frame)frame=requestAnimationFrame(draw);
 }
 function pointer(e:PointerEvent){
-  if(!canvas||cheap||!follow.matches||e.pointerType!=='mouse')return;
+  if(!frame||!canvas||cheap||!follow.matches||e.pointerType!=='mouse')return;
   aimX=clamp(e.clientX/innerWidth);aimY=clamp(e.clientY/innerHeight);
 }
 function camera(t:number,dt:number){
@@ -60,14 +82,14 @@ function camera(t:number,dt:number){
   focusX+=(aimX-focusX)*s;
   focusY+=(aimY-focusY)*s;
   const x=focusX-.5,y=focusY-.5;
-  scene.style.setProperty('--camera-x',(-12*x).toFixed(2)+'px');
-  scene.style.setProperty('--camera-y',(-9*y).toFixed(2)+'px');
-  scene.style.setProperty('--light-x',(42+focusX*33).toFixed(1)+'%');
+  set(scene,'--camera-x',(-12*x).toFixed(2)+'px');
+  set(scene,'--camera-y',(-9*y).toFixed(2)+'px');
+  set(scene,'--light-x',(42+focusX*33).toFixed(1)+'%');
   if(!art)return;
-  art.style.setProperty('--film-rx',(-7*y+sin(t*.37)*.48).toFixed(2)+'deg');
-  art.style.setProperty('--film-ry',(10*x+sin(t*.29)*1.3).toFixed(2)+'deg');
-  art.style.setProperty('--film-lift',(cos(t*.62)*2.8).toFixed(1)+'px');
-  art.style.setProperty('--light-x',(42+focusX*33+sin(t*.38)*6).toFixed(1)+'%');
+  set(art,'--film-rx',(-7*y+sin(t*.37)*.48).toFixed(2)+'deg');
+  set(art,'--film-ry',(10*x+sin(t*.29)*1.3).toFixed(2)+'deg');
+  set(art,'--film-lift',(cos(t*.62)*2.8).toFixed(1)+'px');
+  set(art,'--light-x',(42+focusX*33+sin(t*.38)*6).toFixed(1)+'%');
 }
 type C=CanvasRenderingContext2D;
 function glow(c:C,x:number,y:number,r:number,colour:string,a:number){
@@ -217,7 +239,7 @@ function glass(c:C,t:number,w:number,h:number){
 function draw(now:number){
   frame=0;
   if(!canvas||!canvas.isConnected||document.hidden)return;
-  const fps=cheap?16:quality<.8?21:30;
+  const fps=cheap?16:quality<.8?21:small?24:30;
   const elapsed=last?now-last:1000/fps;
   if(elapsed<1000/fps-2){frame=requestAnimationFrame(draw);return}
   last=now;
@@ -225,7 +247,7 @@ function draw(now:number){
   if(!cheap&&slow>=8&&quality===1){quality=.58;resize();slow=0}
   if(!cheap&&fast>=150&&quality<1){quality=1;resize();fast=0}
   const dt=min(.095,elapsed*.001);seconds+=dt;age+=dt;
-  const c=canvas.getContext('2d',{alpha:true});
+  const c=ctx;
   if(!c)return;
   const w=width,h=height*(small&&stage?.classList.contains('reel')?.68:1);
   c.setTransform(canvas.width/w,0,0,canvas.height/height,0,0);
@@ -254,7 +276,9 @@ function draw(now:number){
   frame=requestAnimationFrame(draw);
 }
 const layers=new MutationObserver(prepare);
-document.querySelectorAll('dialog').forEach(d=>layers.observe(d,{attributes:true,attributeFilter:['open']}));
+document.querySelectorAll('dialog,.mast details,[data-stream]').forEach(d=>
+  layers.observe(d,{attributes:true,attributeFilter:['open','data-provider']}));
+forced.addEventListener('change',prepare);
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(resize).observe(scene);
 else window.addEventListener('resize',resize);
 window.addEventListener('vh:mode',prepare);

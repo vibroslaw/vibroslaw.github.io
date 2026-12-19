@@ -1,0 +1,26 @@
+---
+import {routes,primary,type Lang} from '../data/site';
+interface Props {lang:Lang;current:string;compact?:boolean}
+const {lang,current,compact=false}=Astro.props;
+const pl=lang==='pl';
+type Route=keyof typeof routes;
+const list=(keys:readonly Route[])=>keys.map(id=>({id,title:routes[id][lang][0],url:routes[id][lang][1]}));
+const rooms=[
+  [pl?'Odkrywaj':'Explore',list(['cinema','worlds','listening','film'])],
+  [pl?'Edukacja':'Learning',[...list(['education','archive','studio']),{id:'library',title:pl?'Moja biblioteka':'My library',url:routes.education[lang][1]+'#library'}]],
+  [pl?'Albumy i projekty':'Albums & projects',[
+    {id:'stone',title:'Niepodległa',url:'/niepodlegla/'+(pl?'pl/':'')},...list(['raport','sztab']),
+    {id:'sztab',title:'SZTAB II',url:routes.cinema[lang][1]+'#sztab-ii'},
+    {id:'atlas',title:'UNBROKEN',url:'/unbroken/'+(pl?'pl/':'')},
+    {id:'home-light',title:'Quod Manet',url:'/quod-manet/'+(pl?'pl/':'')},
+    {id:'between',title:routes.between[lang][0],url:routes.cinema[lang][1]+'#miedzy-wierszami'},
+    {id:'glass',title:'ASSYLUM',url:routes.cinema[lang][1]+'#assylum'}
+  ]],
+  ...(compact?[['Veritas Humanum',list(['home',...primary,'press'])] as const]:[])
+] as const;
+---
+{rooms.map(([title,items])=><div class="directory">
+  <b>{title}</b>
+  {items.map(item=><a href={item.url} data-world={item.id}
+    aria-current={current===item.url?'page':undefined}>{item.title}</a>)}
+</div>)}

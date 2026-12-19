@@ -15,11 +15,18 @@
 .worlds summary{gap:.44rem}
 .worlds[open] summary,.langs [aria-current]{color:var(--gold)}
 .worlds[open] svg{transform:rotate(180deg)}
-.popover{position:absolute;top:calc(100% + .5rem);left:-1.35rem;width:16rem;padding:.5rem;background:#181713;border:1px solid var(--line);box-shadow:0 1rem 3rem #0008;max-height:70dvh;overflow:auto}
-.popover a{min-height:2.9rem;display:flex;align-items:center;padding:.45rem .85rem;gap:.9rem}
-.popover a:before{content:'';width:.38rem;height:.38rem;background:var(--accent);transform:rotate(45deg);flex:none}
-.popover a:hover,.popover [aria-current]{color:var(--accent);background:#ffffff09}
+.popover{position:absolute;top:calc(100% + .55rem);left:-7rem;width:34.5rem;padding:1.32rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 1.6rem;background:radial-gradient(ellipse at top left,#35291888,transparent 70%),#141311fa;border:1px solid #dab87852;border-radius:1.4rem;box-shadow:0 1.3rem 4rem #000b,inset 0 1px #fff1;max-height:calc(100dvh - 6.5rem);overflow:auto;overscroll-behavior:contain;scrollbar-color:#84673e transparent}
+.mast details:not([open])>.popover{display:none}
+@media(scripting:none){.mast .directory a[data-world=library]{display:none}}
+.directory{min-width:0}
+.directory b{display:block;color:#e4c48d;font:500 .72rem/1.4 var(--body);text-transform:uppercase;letter-spacing:.165em;border-bottom:1px solid #e9cfa033;padding:.28rem .55rem .65rem;margin-bottom:.15rem}
+.directory:nth-child(n+3){grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:start}
+.directory:nth-child(n+3) b{grid-column:1/-1}
+.popover a{min-height:2.78rem;display:flex;align-items:center;padding:.42rem .6rem;gap:.77rem;border-radius:.72rem;line-height:1.19}
+.popover a:before{content:'';width:.34rem;height:.34rem;background:var(--accent);transform:rotate(45deg);flex:none;box-shadow:0 0 10px #ffcd732b}
+.popover :is(a:hover,a:focus-visible,[aria-current]){color:var(--accent);background:#ffffff0b}
 .popover a:focus-visible{outline-offset:-2px}
+.nav .popover [aria-current]::after{display:none}
 .tools{gap:1.2rem}
 .langs{color:#dad6cd;letter-spacing:.065em;font-weight:500;font-size:.86rem}
 .langs:before{content:"";order:1;width:1px;height:.85rem;background:#72644f;transform:rotate(18deg)}
@@ -30,7 +37,14 @@
 .compact{display:none}
 .compact summary{width:2.75rem;height:2.75rem;justify-content:center}
 .compact:not([open]) summary svg:last-child,.compact[open] summary svg:first-child{display:none}
-.compact .popover{inset:100% 0 auto auto;width:min(100%,26rem);max-height:calc(100dvh - 6rem - env(safe-area-inset-top));padding:1rem}
+.compact .popover{inset:100% 0 auto auto;width:min(100%,31rem);max-height:calc(100dvh - 5.3rem - env(safe-area-inset-top));padding:1.15rem max(1rem,env(safe-area-inset-right)) calc(1.15rem + env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left));border-radius:0 0 1.32rem 1.32rem;gap:.9rem .88rem;font-size:.95rem}
+.compact .popover a{padding:.45rem .3rem;gap:.57rem}
+.compact .directory b{padding-inline:.22rem}
+@supports not (grid-template-columns:subgrid){.directory:nth-child(n+3){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:24.9rem){.compact .popover{font-size:.89rem;column-gap:.55rem;padding-inline:.73rem}.compact .popover a{gap:.48rem;padding-inline:.2rem}}
+@media(max-width:21rem){.compact .popover{font-size:.86rem}.compact .popover a:before{display:none}}
+@media(prefers-reduced-motion:no-preference){[data-mode=cinematic][data-motion=full] .mast details[open] .popover{animation:directory-in .28s var(--ease) both;backdrop-filter:blur(15px)}}
+@keyframes directory-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 /* The writing desk is decorative. All text and actions work without it. */
 .hero{isolation:isolate;position:relative;background:#0f0e0c;border-bottom:1px solid #715a3c88}
 .stage,.stage:after,.light,.scene{position:absolute;inset:0}

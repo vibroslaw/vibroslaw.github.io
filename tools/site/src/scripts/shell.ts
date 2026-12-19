@@ -1,4 +1,3 @@
-import { initMeasurement } from './measurement';
 import { initSearch } from './search';
 import { initScene } from './scene';
 
@@ -54,4 +53,5 @@ function initCopy() {
 initCopy();
 initScene();
 initSearch();
-initMeasurement();
+if(location.hostname==='127.0.0.1'&&(window as Window & {vhLocalTrial?:boolean}).vhLocalTrial===true)
+  void import('./measurement').then(m=>m.initMeasurement());

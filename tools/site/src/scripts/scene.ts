@@ -24,7 +24,13 @@ export function initScene() {
   let script:HTMLScriptElement|undefined;
   let motes:HTMLCanvasElement|undefined;
   let picture:HTMLImageElement|undefined,pending:HTMLImageElement|undefined;
-  let requested='';
+  let requested='',wait=0;
+  const backdrop=stage?.querySelector<HTMLImageElement>('.still-frame');
+  function fallback(){
+    if(!backdrop)return;
+    const src='/vh/frame-'+key()+'.webp';
+    if(backdrop.getAttribute('src')!==src)backdrop.src=src;
+  }
   const notify=()=>window.dispatchEvent(new Event('vh:mode'));
   function read(k:string,fallback:boolean){
     try{return (localStorage.getItem(k)??String(fallback))==='true'}catch{return fallback}
@@ -41,8 +47,9 @@ export function initScene() {
   }
   function clear(){
     stop();
+    clearTimeout(wait);fallback();
     details?.remove();details=undefined;
-    if(pending)pending.onload=null;
+    if(pending)pending.onerror=pending.onload=null;
     pending=undefined;requested='';
     picture?.remove();picture=undefined;
     scene.querySelectorAll('.past-frame').forEach(el=>el.remove());
@@ -57,8 +64,16 @@ export function initScene() {
     const src=land==='rap-ort-prawda-sumienia'&&panel&&/^(0[1-9]|1[0-5])$/.test(panel)?
       '/vh/story-'+panel+(size==='frame'?'-s':'')+'.webp':'/vh/'+size+'-'+land+'.webp';
     if(src===requested)return;
-    if(pending)pending.onload=null;
+    if(pending)pending.onerror=pending.onload=null;
     requested=src;
+    clearTimeout(wait);pending=undefined;
+    if(picture?.getAttribute('src')===src)return;
+    // An uninterrupted key repeat should not fetch the intermediate full-size plates.
+    if(backdrop&&picture)wait=window.setTimeout(()=>load(src,land),86);
+    else load(src,land);
+  }
+  function load(src:string,land:string){
+    if(!film||src!==requested||key()!==land)return;
     const img=new Image();
     pending=img;
     img.alt='';img.decoding='async';
@@ -90,7 +105,11 @@ export function initScene() {
       scene.insertBefore(img,scene.querySelector('.light'));
       picture=img;pending=undefined;
     };
-    img.onerror=()=>{if(pending===img){pending=undefined;picture?.remove();picture=undefined;requested=''}};
+    img.onerror=()=>{
+      if(pending!==img)return;
+      pending=undefined;picture?.remove();picture=undefined;requested='';
+      fallback();
+    };
     img.src=src;
   }
   function update(){
@@ -111,10 +130,15 @@ export function initScene() {
     }
     const live=inView&&!document.hidden&&!retired;
     html.dataset.live=String(live);
-    if(!live){stop();return}
+    if(!live){
+      clearTimeout(wait);
+      if(!pending)requested=picture?.getAttribute('src')??'';
+      stop();return;
+    }
     if(!css){
       css=document.createElement('link');
       css.rel='stylesheet';css.href='/vh/cinematic.css';
+      css.onerror=()=>{film=false;update()};
       document.head.append(css);
     }
     if(!details&&contact&&!limited){

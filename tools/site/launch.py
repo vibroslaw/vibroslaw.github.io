@@ -7,6 +7,8 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
 import runpy
 import sys
 import zipfile
@@ -24,7 +26,11 @@ ENTRY = [
     '/vh/music.json', '/vh/portal-s.webp', '/vh/projector.js', '/albumy/niepodlegla/',
     '/archiwum/', '/archive/', '/pracownia/', '/classroom/',
     '/pracownia/witold-pilecki/', '/classroom/ignacy-jan-paderewski/',
-    '/vh-release-12-missing/'
+    '/authorial-profile/pl/', '/authorial-profile/', '/rap-ort/', '/sztab/', '/sztab/pl/',
+    '/rap-ort/prawda-sumienia/pl/', '/audio-stories/', '/osoby/witold-pilecki/',
+    '/people/witold-pilecki/', '/quod-manet/pl/', '/unbroken/pl/', '/tracks/operacja-witold/',
+    '/utwory/operacja-witold/', '/vh/cinematic.css', '/vh/crest-vh.webp',
+    '/swiaty/vh-13-7-missing/'
 ]
 
 
@@ -95,12 +101,42 @@ def probe(manifest, origin=DOMAIN, opener=None):
         raise ValueError(f'{len(failed)} URLs differ from the candidate or could not be verified')
 
 
+def rehearse(archive, manifest):
+    """Exercise the promotion checks directly against a verified archive over loopback."""
+    check_zip(archive, manifest)
+    with zipfile.ZipFile(archive) as z:
+        paths = {'/' + part.removesuffix('index.html'):part for part in manifest}
+        class Preview(BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+            def do_GET(self):
+                # Serve only the public probe paths, using a static-host 404 fallback.
+                name = paths.get(self.path) if self.path in ENTRY else None
+                data = z.read(name or '404.html')
+                self.send_response(200 if name else 404)
+                self.send_header('Content-Length', str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+
+        with ThreadingHTTPServer(('127.0.0.1', 0), Preview) as server:
+            thread = Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                probe(manifest, 'http://127.0.0.1:' + str(server.server_port))
+            finally:
+                server.shutdown()
+                thread.join()
+    print('Loopback rehearsal only. No production requests.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('site', type=Path)
     options = parser.add_mutually_exclusive_group()
     options.add_argument('--pack', type=Path)
     options.add_argument('--check-zip', type=Path)
+    options.add_argument('--rehearse', type=Path, help='Probe a checked ZIP on loopback only')
     options.add_argument('--live', action='store_true', help='Compare the live domain with this release after promotion')
     args = parser.parse_args()
     SOURCE['build'](argparse.Namespace(verify=args.site))
@@ -110,6 +146,8 @@ def main():
         pack(args.pack,root,manifest)
     if args.check_zip:
         check_zip(args.check_zip,manifest)
+    if args.rehearse:
+        rehearse(args.rehearse,manifest)
     if args.live:
         probe(manifest)
     print('Verified',len(manifest),'files. No changes made to the host.')

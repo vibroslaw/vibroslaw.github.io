@@ -407,7 +407,8 @@ def build(args):
             (ready / name).write_bytes(content)
         for name in protected:
             f = ready / name
-            f.write_bytes(POLICY["seal"](f.read_bytes()))
+            f.write_bytes(POLICY["seal"](f.read_bytes(), legacy=name not in rendered
+                                         and name.endswith("index.html") and name not in SHORTCUTS))
         (ready / ".nojekyll").touch()
         audit(ready, rows, release)
         if args.browser:

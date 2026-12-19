@@ -76,7 +76,10 @@
  [data-motion=full] .reel-mat:before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse,transparent 53%,#0003)}
  [data-motion=full] .folio:after{background:linear-gradient(90deg,#fff4 0,#0005 1%,#fff3 1.35%,transparent 1.65%),linear-gradient(125deg,transparent 27%,#fff4d71e 41%,transparent 55%);background-size:100% 100%,275% 100%;animation:shine 12s ease-in-out infinite}
 }
-[data-live=false] :is(.scene,.scene *,.wax-label,.sleeve *,.folio:after),html:has(dialog[open]) :is(.scene,.scene *,.wax-label,.sleeve *,.folio:after){animation-play-state:paused!important}
+:is([data-live=false],[data-hold]) :is(.scene,.scene *,.wax-label,.sleeve *,.disc div,.st-vinyl,.st-vinyl *),
+:is([data-live=false],[data-hold]) .folio::after{animation-play-state:paused!important}
+[data-render=economy] .folio::after{background-position:0 0,65% 0}
+@media(forced-colors:active){html .scene,html .disc div,html .wax-label,html .folio::after{animation:none!important}}
 [data-render=economy] :is(.scene,.scene>.panel-plate,.light,.folio:after){animation:none!important}
 @keyframes lamp{from{opacity:.62}to{opacity:.97}}
 @keyframes ink{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}

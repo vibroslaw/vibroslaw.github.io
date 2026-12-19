@@ -25,7 +25,6 @@ export const routes = {
   press: link(['Dla mediów', '/press-recognition/pl/'], ['Press', '/press-recognition/']),
   contact: link(['Kontakt', '/contact/pl/'], ['Contact', '/contact/'])
 };
-export const worlds = ['cinema','worlds', 'raport', 'film', 'listening', 'education', 'archive', 'sztab', 'between'] as const;
 export const primary = ['music', 'institutions', 'author', 'contact'] as const;
 export const links = [
   ['YouTube', 'https://www.youtube.com/@VIBROS%C5%81AW'],
