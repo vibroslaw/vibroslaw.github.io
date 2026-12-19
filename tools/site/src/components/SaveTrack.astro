@@ -1,0 +1,74 @@
+---
+import type {Track} from '../data/music';
+import {routes,type Lang} from '../data/site';
+import Icon from './Icon.astro';
+interface Props {lang:Lang;song:Track}
+const {lang,song}=Astro.props;
+const pl=lang==='pl';
+---
+<span class="ac-toggle" data-save-track={song.id} hidden>
+  <button type="button" aria-pressed="false" title={pl?'Zapisz w tej przeglądarce':'Save in this browser'}>
+    <Icon name="save" size={16}/><span>{pl?'Zapisz utwór':'Save track'}</span>
+  </button>
+  <a href={routes.education[lang][1]+'#recordings'}>{pl?'Biblioteka':'Library'}<Icon name="right" size={15}/></a>
+  <small role="status"></small>
+</span>
+<script>
+ const pin=document.querySelector<HTMLElement>('[data-save-track]');
+ if(pin){
+  const id=pin.dataset.saveTrack!;
+  const pl=document.documentElement.lang==='pl';
+  const button=pin.querySelector('button')!;
+  const status=pin.querySelector('small')!;
+  const key='vh:academy:track:'+id;
+  const message=pl?'Pamięć przeglądarki jest niedostępna.':'Browser storage unavailable.';
+  const refresh=()=>{
+   try{
+    const saved=localStorage.getItem(key)==='1';
+    button.setAttribute('aria-pressed',String(saved));
+    button.querySelector('span')!.textContent=saved?(pl?'Usuń z biblioteki':'Remove from library'):(pl?'Zapisz utwór':'Save track');
+    button.title=saved?(pl?'Usuń zakładkę utworu':'Remove track bookmark'):(pl?'Zapisz w tej przeglądarce':'Save in this browser');
+   }catch{/* keep the link available */}
+  };
+  pin.hidden=false;refresh();
+  button.onclick=()=>{
+   try{
+    const exists=localStorage.getItem(key)==='1';
+    if(exists)localStorage.removeItem(key);else localStorage.setItem(key,'1');
+    status.textContent=exists?(pl?'Usunięto.':'Removed.'):(pl?'Zapisano w tej przeglądarce.':'Saved in this browser.');
+    refresh();
+   }catch{status.textContent=message}
+  };
+  window.addEventListener('storage',()=>{status.textContent='';refresh()});
+  window.addEventListener('pageshow',refresh);
+  const mark=document.querySelector<HTMLElement>('[data-study]');
+  if(mark){
+   const k='vh:academy:note:'+mark.dataset.study!;
+   const note=mark.querySelector('textarea')!;
+   const save=mark.querySelector('button')!;
+   const response=mark.querySelector<HTMLElement>('[role=status]')!;
+   let dirty=false;
+   const sync=()=>{
+    if(dirty)return;
+    try{
+     const data=JSON.parse(localStorage.getItem(k)||'null');
+     note.value=Array.isArray(data)&&typeof data[2]==='string'?data[2].slice(0,1200):'';
+     save.textContent=data?(pl?'Uaktualnij zakładkę':'Update bookmark'):(pl?'Zapisz zakładkę':'Save bookmark');
+    }catch{response.textContent=message}
+   };
+   mark.hidden=false;
+   sync();
+   note.oninput=()=>{dirty=true;response.textContent=pl?'Zmiany do zapisania':'Unsaved changes'};
+   save.onclick=()=>{
+    try{
+     const index=Number(document.querySelector<HTMLElement>('[data-chronicle]')?.dataset.index||0);
+     localStorage.setItem(k,JSON.stringify([id,index,note.value]));
+     dirty=false;sync();
+     response.textContent=(pl?'Zapisano wydarzenie ':'Saved event ')+(index+1)+' / 3'+(note.value?(pl?' i notatkę.':' and note.') : '.');
+    }catch{response.textContent=message}
+   };
+   window.addEventListener('pageshow',sync);
+   window.addEventListener('storage',e=>{if(e.key===k||!e.key){sync();response.textContent=dirty?(pl?'Zapis zmienił się w innej karcie.':'Saved in another tab.'):''}});
+  }
+ }
+</script>

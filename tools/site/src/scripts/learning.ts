@@ -54,6 +54,7 @@ function library(el:HTMLElement){
     remove.onclick=()=>{
       try{
         localStorage.removeItem(key(item.dataset.badge!));draw();
+        window.dispatchEvent(new Event('vh:collection'));
         if(item.hidden)only.focus();
         else item.querySelector<HTMLAnchorElement>('.e-file-links a')!.focus();
       }catch{message.textContent=blocked}
@@ -62,6 +63,7 @@ function library(el:HTMLElement){
   draw();
   window.addEventListener('pageshow',draw);
   window.addEventListener('storage',draw);
+  window.addEventListener('vh:collection',draw);
 }
 
 function exercise(el:HTMLElement){
@@ -97,11 +99,12 @@ function exercise(el:HTMLElement){
   }
   function updateLanguages(hash:string){
     for(const a of document.querySelectorAll<HTMLAnchorElement>('.langs a')){
-      const fragment=['#lesson','#reward','#quiz','#source','#interpretation'].includes(hash)?hash:'';
+      const fragment=['#lesson','#reward','#quiz','#source','#interpretation','#timeline','#workshop','#archive','#event-1','#event-2','#event-3'].includes(hash)?hash:'';
       a.setAttribute('href',a.getAttribute('href')!.split('#')[0]+fragment);
     }
   }
   query('.e-submit').hidden=false;query('.e-rule').hidden=false;page.hidden=false;
+  document.querySelector<HTMLAnchorElement>('.lesson a[href="#quiz"]')!.onclick=()=>{quiz.open=true};
   form.onchange=e=>{
     const field=(e.target as Element).closest('fieldset');
     if(!field)return;
@@ -156,6 +159,8 @@ function exercise(el:HTMLElement){
   };
   let previous=false;
   function print(mode:string){
+    const target=query('[data-paper-code]');
+    if(mode==='print-study'&&!target.firstChild)target.append(query('.e-back svg').cloneNode(true));
     previous=quiz.open;
     quiz.open=true;
     document.body.classList.add(mode);
@@ -167,7 +172,10 @@ function exercise(el:HTMLElement){
     if(document.body.matches('.print-card,.print-study'))quiz.open=previous;
     document.body.classList.remove('print-card','print-study');
   });
-  reflect();route();
+  const photo=query<HTMLImageElement>('[data-memento]');
+  const develop=()=>{if(!reward.hidden&&!photo.hasAttribute('src'))photo.src=photo.dataset.memento!};
+  new MutationObserver(develop).observe(reward,{attributes:true,attributeFilter:['hidden']});
+  reflect();develop();route();
   window.addEventListener('hashchange',route);
   window.addEventListener('storage',reflect);
   window.addEventListener('pageshow',reflect);

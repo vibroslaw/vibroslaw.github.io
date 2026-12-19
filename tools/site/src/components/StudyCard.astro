@@ -2,20 +2,21 @@
 import type {Lang} from '../data/site';
 import {pad,type Person} from '../data/music';
 import {dossier,classroom} from '../data/learning';
+import {forTrack,plateUrl} from '../data/archive';
 import Icon from './Icon.astro';
 interface Props {lang:Lang;person:Person}
 const {lang,person:p}=Astro.props;
 const pl=lang==='pl';
 const {lesson:l,code,list}=dossier(p);
-const label=pl?'Karta źródłowa':'Source card';
+const plate=forTrack(list[0].id)!;
+const label=pl?'Karta pamięci':'Memory card';
 ---
 <div class="e-prize" data-prize>
-  <article data-card={l.card} data-revision={l.revision} class="e-card" aria-label={label+' · '+p.name}>
+  <article data-card={l.card} data-revision={l.revision} class="e-card ac-card" aria-label={label+' · '+p.name}>
     <div class="e-front">
-      <img src={'/vh/tile-'+l.photo+'.webp'} decoding="async" fetchpriority="low"  alt="" loading="lazy" width="480" height="240"/>
       <div class="e-frame"></div>
       <div class="e-insignia"><span>Veritas Humanum</span><b>№ {pad(l.no)}</b></div>
-      <div class="e-ribbon"><i></i>◆<i></i></div>
+      <figure><img data-memento={plateUrl(plate.key,true)} width={plate.width} height={plate.height} alt={plate[lang].alt}/></figure>
       <span>{l.period}</span><h3>{p.name}</h3>
       <p>{p[lang]}</p>
       <div class="e-ribbon"><i></i>VH<i></i></div>

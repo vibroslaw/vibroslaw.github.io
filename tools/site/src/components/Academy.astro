@@ -1,0 +1,95 @@
+---
+import {learning} from '../data/learning';
+import {forTrack,plateUrl} from '../data/archive';
+import {stations,moments as story} from '../data/chronicles';
+import {pad} from '../data/music';
+import {type Lang} from '../data/site';
+import Desk from './Desk.astro';
+import Icon from './Icon.astro';
+import '../styles/academy.css';
+interface Props {lang:Lang}
+const {lang}=Astro.props;
+const pl=lang==='pl';
+const moments=stations(lang);
+const fan=[2,15,1].map(no=>learning.find(row=>row.lesson.no===no)!);
+const start=learning.find(row=>row.lesson.card==='ijp')!;
+---
+<section class="record-hero e-hall ac-hall">
+ <Desk {lang} photo="reading"/>
+ <div class="wrap ac-lead">
+  <div class="e-intro">
+   <div class="overline cue"><i></i>{pl?'Historia w muzyce':'History in music'} · {learning.length} {pl?'lekcji':'lessons'}</div>
+   <h1>{pl?'Akademia':'Academy'} <em>Veritas Humanum</em></h1>
+   <p>{pl?'Posłuchaj utworu, przyjrzyj się fotografii i sprawdź, co mówią źródła. Każda lekcja prowadzi do karty, którą możesz zachować.':'Listen to a track, look closely at a photograph and check the evidence. Each lesson leads to a card you can keep.'}</p>
+   <div class="e-buttons">
+    <a class="action" href={start.list[0].path[lang]}><Icon name="play" size={16}/>{pl?'Zacznij od „Polsko, trwaj”':'Start with “Polsko, trwaj”'}</a>
+    <a class="text-link" href="#people">{pl?'Wszystkie lekcje':'All lessons'}<Icon name="chevron" size={16}/></a>
+   </div>
+  </div>
+  <div class="ac-hand">
+  <div class="ac-fan">
+   <div class="ac-sphere" aria-hidden="true"></div>
+   {fan.map(({person,lesson,list},i)=>{
+     const plate=forTrack(list[0].id)!;
+     return <a data-seat={['left','right','front'][i]} href={list[0].path[lang]+'#lesson'} title={(pl?'Lekcja · ':'Lesson · ')+person.name}>
+      <div><span>VH</span><i></i>№ {pad(lesson.no)}</div>
+      <img src={plateUrl(plate.key,true)} width={plate.width} height={plate.height} alt="" decoding="async"/>
+      <strong>{person.name}</strong><small>{lesson.period}</small>
+     </a>
+   })}
+  </div>
+  <div class="ac-choose" role="group" hidden aria-label={pl?'Wysuń kartę':'Bring a card forward'}>
+   {[0,2,1].map(i=><button type="button" data-fan={i} aria-pressed={i===2?'true':'false'}>{fan[i].person.name.split(' ').at(-1)}</button>)}
+  </div>
+  </div>
+ </div>
+ <nav class="wrap ac-menu" aria-label={pl?'Akademia':'Academy'}>
+  <a href="#timeline"><Icon name="orbit" size={19}/>{pl?'Oś czasu':'Timeline'}</a>
+  <a href="#library" data-owner hidden><Icon name="save" size={17}/>{pl?'Moja biblioteka':'My library'}</a>
+  <a href="#people"><Icon name="book" size={18}/>{pl?'Lekcje i karty':'Lessons and cards'}</a>
+  <a href="#archive"><Icon name="film" size={18}/>{pl?'Archiwum':'Archive'}</a>
+ </nav>
+</section>
+<section class="ac-exhibit" id="timeline" aria-labelledby="ac-years">
+ <div class="wrap">
+  <div class="ac-head">
+   <div>
+    <p class="overline">{pl?'Oś czasu':'Timeline'} · 1910 – 1963</p>
+    <h2 id="ac-years">{pl?'Historie, które się splatają':'Lives across time'}</h2>
+   </div>
+   <div class="ac-controls" hidden>
+    <button type="button" data-shift="-1" aria-label={pl?'Poprzednie wydarzenie':'Previous event'}><Icon name="previous"/></button>
+    <span data-at>01</span><i>/</i>{moments.length}
+    <button type="button" data-shift="1" aria-label={pl?'Następne wydarzenie':'Next event'}><Icon name="right"/></button>
+   </div>
+  </div>
+  <nav class="ac-rail" aria-label={pl?'Wybierz wydarzenie':'Choose an event'}>
+   {moments.map(({person,stop},i)=>
+    <a data-year={i} href={person.path[lang]+'#timeline'} title={stop.label+' · '+person.name}><strong>{stop.year}</strong><span>{person.name.split(' ').at(-1)}</span></a>)}
+  </nav>
+  <div class="ac-project" aria-live="polite" aria-atomic="true">
+   {moments.map(({person:p,stop,list,lesson},i)=>{
+    const plate=forTrack(list[0].id)!;
+    return <article data-station={p.key} hidden={i!==0} id={'station-'+p.key}>
+     <div class="ac-year" aria-hidden="true">{stop.year}</div>
+     <div class="ac-dossier">
+      <time datetime={stop.date}>{stop.label}</time>
+      <h3>{p.name}</h3>
+      <p>{stop.text}</p>
+      <a class="ac-cite" href={stop.ref.source} target="_blank" rel="noopener noreferrer"><Icon name="arrow" size={15}/>{stop.ref.cite}</a>
+      <div class="ac-go">
+        <a href={list[0].path[lang]+'#event-'+(1+story(p,lang).events.findIndex(t=>t.date===stop.date))} class="ac-begin"><Icon name="book" size={18}/>{pl?'Lekcja':'Lesson'} {pad(lesson.no)}</a>
+        <a href={list[0].path[lang]}><Icon name="play" size={15}/>{list[0].title}</a>
+      </div>
+     </div>
+     <a class="ac-fragment" href={p.path[lang]+'#archive'}>
+      <img alt="" width={plate.width} height={plate.height} data-exposure={plateUrl(plate.key,true)} data-large={plateUrl(plate.key)}/>
+      <noscript><img src={plateUrl(plate.key,true)} loading="lazy" alt={plate[lang].alt}/></noscript>
+      <span>{pl?'Archiwum':'Archive'} · {plate[lang].date}<Icon name="right" size={16}/></span>
+     </a>
+    </article>
+   })}
+  </div>
+ </div>
+</section>
+<script>import '../scripts/academy';</script>

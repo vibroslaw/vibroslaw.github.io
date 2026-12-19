@@ -6,6 +6,7 @@ import Archive from './Archive.astro';
 import {forTrack} from '../data/archive';
 import Desk from './Desk.astro';
 import TrackList from './TrackList.astro';
+import Chronicle from './Chronicle.astro';
 import Evidence from './Evidence.astro';
 import Icon from './Icon.astro';
 import '../styles/education.css';
@@ -22,6 +23,7 @@ const item=forTrack(list[0].id);
     <p class="overline cue"><i></i><a href={classroom[lang]}>{pl?'Ludzie i źródła':'People and sources'}</a> · {pad(l.no)}</p>
     <h1>{p.name}</h1><p class="bio">{p[lang]}</p>
     <div class="e-buttons"><a class="action" href={linked+'#lesson'}><Icon name="book"/>{pl?'Otwórz lekcję':'Open lesson'}</a>
+       <a class="text-link" href="#timeline">{pl?'Oś czasu':'Timeline'}</a>
        {item&&<a class="text-link" href="#archive"><Icon name="lens"/>{pl?'W archiwum':'In the archive'}</a>}
       <a class="text-link" href={linked}><Icon name="play"/>{list[0].title}</a></div>
   </div>
@@ -33,7 +35,7 @@ const item=forTrack(list[0].id);
       <a class="text-link" href={classroom[lang]+'#collection'}>{pl?'Moja kolekcja':'My collection'}<Icon name="right"/></a>
     </div>
     <div>
-      <p>{l[lang].bio}</p><Evidence {lang} person={p}/>
+      <Chronicle {lang} person={p}/><p>{l[lang].bio}</p><Evidence {lang} person={p}/>
       <div class="e-question"><h3>{l[lang].title}</h3><p>{l[lang].prompt}</p></div>
       <a class="text-link" href={linked+'#lesson'}>{pl?'Przejdź do lekcji i quizu':'Lesson and quiz'}<Icon name="right"/></a>
     </div>

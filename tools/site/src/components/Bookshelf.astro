@@ -1,0 +1,48 @@
+---
+import {learning} from '../data/learning';
+import {tracks,pad} from '../data/music';
+import {plateUrl,forTrack} from '../data/archive';
+import {moments} from '../data/chronicles';
+import {type Lang} from '../data/site';
+import Icon from './Icon.astro';
+import '../styles/shelf.css';
+interface Props {lang:Lang}
+const {lang}=Astro.props;
+const pl=lang==='pl',pick=(a:string,b:string)=>pl?a:b;
+const songs=tracks.map(s=>[s.id,s.title,s.path[lang],s.album.title,s.album.thumb,s.advisory??'']);
+const lessons=learning.map(({person:p,list,lesson:l})=>({
+ key:p.key,id:l.card,no:pad(l.no),rev:String(l.revision),name:p.name,topic:l[lang].title,
+ songs:p.songs,years:l.period,portrait:plateUrl(forTrack(list[0].id)!.key,true),
+ dates:moments(p,lang).events.map(e=>e.label)
+}));
+---
+<section class="ac-library" id="library" aria-labelledby="ac-title" data-catalogue={JSON.stringify({songs,lessons})} hidden>
+ <div class="wrap">
+  <div class="ac-head">
+   <div><p class="overline">{pick('Na tym urządzeniu','On this device')}</p><h2 id="ac-title">{pick('Moja biblioteka','My library')}</h2></div>
+   <details class="ac-copy">
+    <summary><Icon name="copy" size={17}/>{pick('Kopia biblioteki','Library backup')}<Icon name="chevron" size={15}/></summary>
+    <div>
+     <p>{pick('Plik JSON zawiera zakładki, treść Twoich notatek i numery zapisanych kart. Przechowuj go prywatnie. Wczytanie pliku dodaje brakujące pozycje i zachowuje obecne zapisy.','The JSON file includes bookmarks, your notes and saved card IDs. Keep it private. Import adds missing entries and keeps existing ones.')}</p>
+     <button data-export type="button">{pick('Pobierz kopię','Download backup')}</button>
+     <label>{pick('Wybierz plik JSON','Choose a JSON file')}<input type="file" accept=".json,application/json" data-import/></label>
+     <span data-check role="status"></span>
+     <button hidden data-confirm type="button">{pick('Dodaj do biblioteki','Add to library')}</button>
+    </div>
+   </details>
+  </div>
+  <p class="ac-local">{pick('Zapisy są dostępne w tej przeglądarce, także po zmianie języka. Wyczyszczenie danych witryny usuwa bibliotekę.','Entries stay in this browser across both languages. Clearing site data removes this library.')}</p>
+  <div class="ac-tabs" role="group" aria-label={pick('Półki biblioteki','Library shelves')}>
+   <button type="button" id="cards"><Icon name="book" size={18}/>{pick('Karty','Cards')}<span></span></button>
+   <button type="button" id="notes"><Icon name="save" size={18}/>{pick('Lekcje','Lessons')}<span></span></button>
+   <button type="button" id="recordings"><Icon name="disc" size={18}/>{pick('Utwory','Tracks')}<span></span></button>
+  </div>
+  <div class="ac-msg"><span role="status"></span><button data-undo hidden type="button">{pick('Cofnij','Undo')}</button></div>
+  <div class="ac-saved"></div>
+  <div class="ac-empty">
+    <h3></h3><p></p>
+    <a class="text-link" href="#people"><span></span><Icon name="right" size={17}/></a>
+  </div>
+ </div>
+</section>
+<script>import '../scripts/shelf';</script>

@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import Chronicle from './Chronicle.astro';
 import Evidence from './Evidence.astro';
 import StudyCard from './StudyCard.astro';
 import {classroom,dossier,notes,comparisons} from '../data/learning';
@@ -18,16 +19,36 @@ const copy=l[lang],facts=notes(person,lang);
     <h2>{copy.title}</h2>
     <a href={person.path[lang]} class="text-link">{person.name}<Icon name="right" size={17}/></a>
     <a href={classroom[lang]} class="text-link"><Icon name="book" size={17}/>{pl?'Wszystkie lekcje':'All lessons'}</a>
+    <a class="text-link" href="#timeline"><Icon name="orbit" size={17}/>{pl?'Oś czasu':'Timeline'}</a>
+    <a class="text-link" href="#quiz"><Icon name="disc" size={17}/>{pl?'Przejdź do quizu':'Go to quiz'}</a>
     <div class="e-print-track"><a href={song.listen.url}>VIBROSŁAW · {song.title} · Spotify</a></div>
     <button class="text-link" type="button" data-worksheet hidden><Icon name="press" size={17}/>{pl?'Drukuj arkusz lekcji':'Print worksheet'}</button>
   </div>
   <div class="lesson-body">
     <h3>{pl?'Co wiemy ze źródeł':'What the sources tell us'}</h3>
     <p>{person[lang]} {facts.body}</p>
+    <Chronicle {lang} {person} task/>
+    <div class="ac-mark" data-study={person.key} hidden>
+      <label for="study-note">{pl?'Moja notatka':'My note'}</label>
+      <textarea id="study-note" rows="3" maxlength="1200" autocomplete="off" placeholder={pl?'Zapisz własny wniosek lub pytanie…':'Add your observation or question…'}></textarea>
+      <small>{pl?'Zakładka zapamięta wybrane wydarzenie i opcjonalną notatkę w tej przeglądarce. Na wspólnym komputerze inni mogą je zobaczyć.':'The bookmark saves the selected event and optional note in this browser. Others may see them on a shared computer.'}</small>
+      <div><button type="button" data-mark>{pl?'Zapisz zakładkę':'Save bookmark'}</button>
+      <a href={classroom[lang]+'#notes'}>{pl?'Moje lekcje':'My lessons'}<Icon name="right" size={16}/></a></div>
+      <span role="status"></span>
+    </div>
     <Evidence {lang} {person}/>
     <h3 id="interpretation">{pl?'Interpretacja po odsłuchu':'After listening'}</h3><p>{comparisons[song.id]?.[lang]??facts.thought}</p>
     {song.id!==list[0].id&&<a class="text-link" href={list[0].path[lang]}>{pl?'Do porównania':'Compare with'} · {list[0].title}<Icon name="right" size={16}/></a>}
     <div class="e-question"><h3>{pl?'Do rozmowy':'For discussion'}</h3><p>{facts.prompt}</p></div>
+    <header class="ac-paper ac-heading">
+      <div>
+        <span class="overline">{pl?'Arkusz pracy':'Worksheet'} · {pad(l.no)}</span>
+        <h2>{person.name}</h2>
+        <p>{song.title} · VIBROSŁAW</p>
+        <p>{pl?'Zaznacz po jednej odpowiedzi. Kod QR prowadzi do pierwszego źródła z lekcji.':'Choose one answer per question. The QR code opens the first reference in the lesson.'}</p>
+      </div>
+      <div data-paper-code></div>
+    </header>
     <details id="quiz">
       <summary><Icon name="book"/>{pl?'Sprawdź się · 3 pytania':'Test yourself · 3 questions'}<Icon name="chevron" size={17}/></summary>
       <p class="e-rule" hidden>{pl?'Odpowiedz poprawnie na trzy pytania, aby otrzymać kartę. Możesz próbować ponownie. Odpowiedzi zostają w przeglądarce.':'Three correct answers unlock a card. Try again as often as you like. Answers stay in this browser.'}</p>
@@ -46,6 +67,14 @@ const copy=l[lang],facts=notes(person,lang);
       <noscript><details><summary>{pl?'Klucz odpowiedzi':'Answer key'}</summary>{copy.questions.map(([,opts,n,why],i)=><p>{i+1}. {opts[n]} — {why}</p>)}</details></noscript>
       <div id="reward" hidden><StudyCard {lang} {person}/></div>
     </details>
+    <section class="ac-paper ac-answer">
+      <h3>{pl?'Co wynika ze źródeł?':'What does the evidence show?'}</h3>
+      <p>{pl?'Opisz jeden fakt, podaj numer źródła i wskaż szczegół, który go potwierdza.':'Describe one fact, give the source number and identify the detail that supports it.'}</p>
+      <div></div>
+      <h3>{pl?'Co słyszysz w muzyce?':'What do you hear in the music?'}</h3>
+      <p>{pl?'Wybierz jeden moment utworu. Co zmienia w Twoim rozumieniu tej historii?':'Choose a moment in the recording. How does it change your understanding of this story?'}</p>
+      <div></div>
+    </section>
   </div>
 </section>
 <script>import '../scripts/learning';</script>

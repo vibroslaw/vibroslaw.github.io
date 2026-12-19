@@ -435,6 +435,56 @@ try {
     await plain.c.close();
   }
 
+  // Registration-free study: one track, one point on a timeline and a private note.
+  {
+    const {page:p,c}=await open('/edukacja/',390,{hasTouch:true,reducedMotion:'reduce'});
+    assert.equal(await p.locator('[data-year]').count(),17);
+    assert.equal(await p.evaluate(()=>localStorage.length),0);
+    await p.click('.ac-choose [data-fan="0"]');
+    assert.match(await p.innerText('[data-seat=front] strong'),/Zawacka/);
+    await p.click('[data-shift="1"]');
+    assert.equal(await p.innerText('[data-at]'),'02');
+    await p.focus('.ac-rail [aria-current=true]');
+    await p.keyboard.press('End');
+    assert.equal(await p.innerText('[data-at]'),'17');
+    await p.keyboard.press('Home');
+    await p.click('.ac-project article:visible .ac-begin');
+    await p.waitForURL(base+'/utwory/polsko-trwaj/#event-1');
+    await p.click('[data-point="1"]');
+    await p.keyboard.press('ArrowRight');
+    assert.equal(await p.locator('[data-chronicle]').getAttribute('data-index'),'2');
+    assert.equal(await p.locator('#event-3 a').isVisible(),true);
+    const note='1919 · <b>Warszawa</b>';
+    await p.fill('#study-note',note);
+    assert.equal(await p.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith('vh:academy:')).length),0);
+    await p.click('[data-mark]');
+    await p.click('[data-save-track] button');
+    await p.click('[data-save-track] a');
+    await p.waitForSelector('[data-shelf=recordings] article');
+    await fit(p,'Academy library');
+    assert.match(await p.innerText('.ac-saved strong'),/Polsko, trwaj/);
+    await p.click('#notes');
+    assert.equal(await p.innerText('.ac-saved em'),note);
+    assert.equal(await p.locator('.ac-saved em b').count(),0);
+    await audit(p);
+    await p.click('.ac-saved article button');
+    assert.equal(await p.innerText('#notes span'),'0');
+    await p.click('[data-undo]');
+    await p.click('.ac-saved a');
+    await p.waitForURL(base+'/utwory/polsko-trwaj/#event-3');
+    assert.equal(await p.locator('[data-chronicle]').getAttribute('data-index'),'2');
+    assert.equal(await p.inputValue('#study-note'),note);
+    assert.equal(await p.locator('iframe').count(),0);
+    await c.close();
+    const bare=await open('/education/',320,{javaScriptEnabled:false});
+    await fit(bare.page,'Static academy');
+    assert.equal(await bare.page.locator('.e-file:visible').count(),17);
+    assert.equal(await bare.page.locator('.ac-library:visible').count(),0);
+    await bare.c.close();
+    console.log('Academy chronology, bookmarks, note rendering, undo and static lesson index OK');
+  }
+
+
   {
     const {page:p,c}=await open('/edukacja/',390,{reducedMotion:'reduce'});
     await fit(p,'Education');

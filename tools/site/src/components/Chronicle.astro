@@ -1,0 +1,64 @@
+---
+import {type Person,pad} from '../data/music';
+import type {Lang} from '../data/site';
+import {moments} from '../data/chronicles';
+import Icon from './Icon.astro';
+import '../styles/chronicle.css';
+interface Props {lang:Lang;person:Person;task?:boolean}
+const {lang,person,task=false}=Astro.props;
+const pl=lang==='pl';
+const story=moments(person,lang);
+---
+<section class="ac-line" id="timeline" aria-labelledby="ac-heading" data-chronicle>
+  <h3 id="ac-heading">{pl?'Oś czasu':'Timeline'}</h3>
+  <nav hidden aria-label={pl?'Wybierz wydarzenie':'Choose an event'}>
+   {story.events.map((step,i)=><button type="button" aria-controls={'event-'+(i+1)} data-point={i}>
+    <span>{pad(i+1)}</span>{step.year}</button>)}
+  </nav>
+  <div aria-live="polite" aria-atomic="true">
+   {story.events.map((step,i)=><article id={'event-'+(i+1)}>
+    <time datetime={step.date}>{step.label}</time><p>{step.text}</p>
+    <a href={step.ref.source} target="_blank" rel="noopener noreferrer"><Icon name="arrow" size={15}/>{step.ref.cite}</a>
+   </article>)}
+  </div>
+  {task&&<div class="ac-lab" id="workshop">
+   <h3>{pl?'Praca ze źródłem':'Working with evidence'}</h3>
+   <p>{story.task}</p>
+   <details><summary>{pl?'Porównaj swój wniosek':'Compare your reading'}<Icon name="chevron" size={16}/></summary>
+    <p>{story.reading}</p>
+   </details>
+  </div>}
+</section>
+<script>
+ for(const line of document.querySelectorAll<HTMLElement>('[data-chronicle]')){
+   const keys=Array.from(line.querySelectorAll<HTMLButtonElement>('[data-point]'));
+   const slides=line.querySelectorAll<HTMLElement>('article');
+   const select=(index:number)=>{
+     keys.forEach((key,j)=>{
+       key.setAttribute('aria-pressed',String(index===j));
+       slides[j].hidden=index!==j;
+     });
+     line.dataset.index=String(index);
+     for(const a of line.ownerDocument.querySelectorAll<HTMLAnchorElement>('.langs a')){
+       if(a.hash.startsWith('#event-'))a.setAttribute('href',a.getAttribute('href')!.split('#')[0]+'#event-'+(index+1));
+     }
+   };
+   keys.forEach((k,i)=>{
+     k.onclick=()=>select(i);
+     k.onkeydown=ev=>{
+       const delta=['ArrowLeft','ArrowRight'].indexOf(ev.key);
+       if(delta===-1)return;
+       ev.preventDefault();
+       const n=(i+(delta?1:-1)+keys.length)%keys.length;
+       keys[n].focus();select(n);
+     };
+   });
+   const route=()=>{
+     const n=Array.from(slides).findIndex(e=>'#'+e.id===location.hash);
+     if(n>=0){select(n);line.scrollIntoView({block:'start'})}
+   };
+   line.querySelector('nav')!.hidden=false;
+   select(0);route();
+   window.addEventListener('hashchange',route);
+ }
+</script>

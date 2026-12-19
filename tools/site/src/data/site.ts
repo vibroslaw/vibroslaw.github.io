@@ -15,7 +15,7 @@ export const routes = {
   film: link(['Prawda Sumienia', '/rap-ort/prawda-sumienia/pl/'], ['Truth of Conscience', '/rap-ort/prawda-sumienia/']),
   sztab: link(['SZTAB', '/sztab/pl/'], ['SZTAB', '/sztab/']),
   between: link(['Między Wierszami', '/miedzy-wierszami/'], ['Between the Lines', '/between-the-lines/']),
-  education: link(['Edukacja','/edukacja/'],['Education','/education/']),
+  education: link(['Akademia','/edukacja/'],['Academy','/education/']),
   listening: link(['Słuchowiska','/sluchowiska/'],['Audio stories','/audio-stories/']),
   music: link(['Muzyka', '/music/pl/'], ['Music', '/music/']),
   institutions: link(['Dla instytucji', '/for-institutions/pl/'], ['For institutions', '/for-institutions/']),

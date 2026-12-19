@@ -8,7 +8,7 @@
 .vh-reel-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.65rem 1.4rem}
 .vh-print{display:flex;flex-direction:column;align-items:stretch;gap:.43rem}
 .vh-proof{position:relative;display:grid;place-items:center;aspect-ratio:1.13;padding:1.25rem;border-radius:1rem;background:radial-gradient(ellipse at 42% 27%,#5b514441,transparent 85%),#110f0d;box-shadow:inset 0 0 0 1px #ecd5b637,inset 0 .12rem #fff1,0 .4rem 1.5rem #0002}
-.vh-proof img{position:absolute;max-width:85%;max-height:84%;width:auto;height:auto;box-shadow:0 0 0 3px #d8cbb4,0 .63rem 1rem #000a}
+.vh-proof img{position:absolute;inset:0;margin:auto;max-width:85%;max-height:84%;width:auto;height:auto;box-shadow:0 0 0 3px #d8cbb4,0 .63rem 1rem #000a}
 .vh-print:hover .vh-proof{box-shadow:inset 0 0 0 1px var(--gold),0 .5rem 2rem #0005}
 .vh-id{display:flex;align-items:center;gap:.7rem;margin-top:.46rem;font-size:.77rem;text-transform:uppercase;letter-spacing:.075em;color:var(--gold)}
 .vh-id i{font-style:normal;border-right:1px solid #fcf0ca66;padding-right:.7rem}

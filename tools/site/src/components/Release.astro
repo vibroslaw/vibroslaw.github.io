@@ -12,6 +12,7 @@ import Archive from './Archive.astro';
 import Pathway from './Pathway.astro';
 import '../styles/track.css';
 import Player from './Player.astro';
+import SaveTrack from './SaveTrack.astro';
 import Lesson from './Lesson.astro';
 interface Props {lang:Lang;song?:Track;album:Album}
 const {lang,song,album:a}=Astro.props;
@@ -54,7 +55,8 @@ const story=!song&&a.path?guide(a.key):undefined;
     {person&&<a href="#story">{pl?'Postać':'History'}</a>}
     {selected?.lyrics&&<a href="#lyrics">{pl?'Tekst':'Lyrics'}</a>}
     {selected?.film&&<a href="#film">{pl?'Film':'Video'}</a>}
-    {lesson&&<a href="#lesson">{pl?'Krótka lekcja':'Mini lesson'}</a>}
+      {lesson&&<a href="#lesson">{pl?'Lekcja i oś czasu':'Lesson and timeline'}</a>}
+    {song&&<SaveTrack {lang} {song}/>}
     {a.path?<a href="#tracks">{pl?'Lista utworów':'Track list'}</a>:<a href={catalogue[lang]+'#singles'}>{pl?'Wszystkie single':'All singles'}</a>}
     <a class="other-services" href={a.source} target="_blank" rel="noopener noreferrer">{pl?'Inne serwisy':'Other platforms'}<Icon name="arrow" size={14}/></a>
   </nav>

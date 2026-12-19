@@ -1,0 +1,580 @@
+{
+  "witold-pilecki": {
+    "feature": 1,
+    "events": [
+      {
+        "date": "1940-09-21",
+        "season": "",
+        "ref": 1,
+        "pl": "Nocą z 21 na 22 września Pilecki trafił do Auschwitz. W obozie współtworzył konspirację więźniów.",
+        "en": "Pilecki arrived at Auschwitz on the night of 21–22 September. He helped organise resistance among the prisoners."
+      },
+      {
+        "date": "1942-04",
+        "season": "",
+        "ref": 2,
+        "pl": "Stefan Bielecki dostarczył Komendzie Głównej AK raport Pileckiego. Autor wciąż był w obozie.",
+        "en": "Stefan Bielecki delivered a report by Pilecki to Home Army headquarters. Its author was still in the camp."
+      },
+      {
+        "date": "1943-04",
+        "season": "",
+        "ref": 2,
+        "pl": "Pilecki, Jan Redzej i Edward Ciesielski uciekli z Auschwitz. Każdy z nich sporządził oddzielną relację.",
+        "en": "Pilecki, Jan Redzej and Edward Ciesielski escaped from Auschwitz. Each wrote a separate account."
+      }
+    ],
+    "task": {
+      "pl": "Kto napisał raport, kto go dostarczył i kto miał go przeczytać? Zapisz drogę dokumentu w jednym zdaniu.",
+      "en": "Who wrote the report, who carried it and who was meant to read it? Trace the document in one sentence."
+    },
+    "reading": {
+      "pl": "W kwietniu 1942 roku za drutami pozostał autor. Do Komendy Głównej AK dotarł jego tekst, który wyniósł Bielecki. Rok później uciekł sam Pilecki.",
+      "en": "In April 1942 the author remained behind the wire. Bielecki brought his words to Home Army headquarters. Pilecki escaped a year later."
+    }
+  },
+  "elzbieta-zawacka": {
+    "feature": 0,
+    "events": [
+      {
+        "date": "1943-02",
+        "season": "",
+        "ref": 2,
+        "pl": "Elżbieta Zawacka wyruszyła do Londynu. Miała m.in. przedstawić sprawę uprawnień kobiet pełniących służbę wojskową.",
+        "en": "Elżbieta Zawacka set out for London. Her tasks included raising the issue of the rights of women in military service."
+      },
+      {
+        "date": "1943-09",
+        "season": "",
+        "ref": 2,
+        "pl": "Po misji w Londynie Zawacka wróciła do okupowanej Polski. W biogramie fundacji można prześledzić trasę jej podróży.",
+        "en": "After her London mission Zawacka returned to occupied Poland. Her foundation’s biography traces the route of her journey."
+      },
+      {
+        "date": "1944",
+        "season": "",
+        "ref": 2,
+        "pl": "W czasie Powstania Warszawskiego służyła w Wojskowej Służbie Kobiet.",
+        "en": "During the Warsaw Uprising she served in the Women’s Military Service."
+      }
+    ],
+    "task": {
+      "pl": "Jak zmieni się opis podróży „Zo”, jeśli do nazw państw dodasz cel powierzonej jej misji?",
+      "en": "How does the journey of “Zo” change when you add her assignment to the list of countries she crossed?"
+    },
+    "reading": {
+      "pl": "Szlak przez Gibraltar mówi o warunkach podróży. Sprawy łączności z Londynem i praw kobiet w wojsku wyjaśniają, po co ją podjęła.",
+      "en": "The route via Gibraltar tells us about the journey. Communications with London and women’s military rights explain why she made it."
+    }
+  },
+  "wladyslaw-raginis": {
+    "feature": 2,
+    "events": [
+      {
+        "date": "1939-09-07",
+        "season": "",
+        "ref": 2,
+        "pl": "Od strony Jedwabnego pod pozycje w rejonie Wizny podeszły oddziały niemieckie.",
+        "en": "German forces approached the positions around Wizna from the direction of Jedwabne."
+      },
+      {
+        "date": "1939-09-09",
+        "season": "",
+        "ref": 2,
+        "pl": "Wieczorem Niemcy zdobyli schrony w rejonie Maliszewa. Obrona pozostałych stanowisk trwała.",
+        "en": "That evening German troops took bunkers near Maliszewo. The defence of other positions continued."
+      },
+      {
+        "date": "1939-09-10",
+        "season": "",
+        "ref": 1,
+        "pl": "Zakończyły się walki pod Wizną. Na odcinku, którym dowodził, zginął kapitan Władysław Raginis.",
+        "en": "The fighting at Wizna ended. Captain Władysław Raginis died in the sector he commanded."
+      }
+    ],
+    "task": {
+      "pl": "Przeczytaj dwa opisy obrony. Który szczegół z opisu terenu pomaga zrozumieć, dlaczego walki trwały po utracie części schronów?",
+      "en": "Read both accounts. Which feature of the terrain helps explain why fighting continued after some bunkers fell?"
+    },
+    "reading": {
+      "pl": "Odcinek rozciągał się na około dziewięć kilometrów. Utrata stanowiska pod Maliszewem i koniec obrony pod Wizną to dwa różne momenty.",
+      "en": "The sector stretched for about nine kilometres. The loss of a position near Maliszewo and the end of the defence of Wizna happened at different times."
+    }
+  },
+  "jan-karski": {
+    "feature": 1,
+    "events": [
+      {
+        "date": "1939-09",
+        "season": "",
+        "ref": 2,
+        "pl": "Wybuch wojny przerwał karierę dyplomatyczną Jana Karskiego. Wkrótce miał zostać kurierem podziemia.",
+        "en": "War interrupted Jan Karski’s diplomatic career. He would soon become an underground courier."
+      },
+      {
+        "date": "1942",
+        "season": "",
+        "ref": 2,
+        "pl": "Karski wszedł do getta warszawskiego. Widział warunki, w jakich Niemcy zmusili Żydów do życia.",
+        "en": "Karski entered the Warsaw ghetto. He saw the conditions in which the Germans forced Jews to live."
+      },
+      {
+        "date": "1943-07",
+        "season": "",
+        "ref": 2,
+        "pl": "W Waszyngtonie Karski rozmawiał z prezydentem USA Franklinem D. Rooseveltem. Przekazał mu informacje o Zagładzie.",
+        "en": "Karski met US President Franklin D. Roosevelt in Washington and reported on the Holocaust."
+      }
+    ],
+    "task": {
+      "pl": "Porównaj fotografię ze spotkania z Colinem Powellem z opisem misji Karskiego. Które słowa w podpisie pozwolą uniknąć pomyłki?",
+      "en": "Compare the photograph with Colin Powell to the account of Karski’s mission. Which words would prevent a misleading caption?"
+    },
+    "reading": {
+      "pl": "Podpis powinien wymienić obu rozmówców. Spotkanie z Rooseveltem w 1943 roku znamy z biografii. To odrębne wydarzenie.",
+      "en": "Name both people in the photograph. The biography documents a separate meeting with Roosevelt in 1943."
+    }
+  },
+  "wladyslaw-anders": {
+    "feature": 1,
+    "events": [
+      {
+        "date": "1941-08",
+        "season": "",
+        "ref": 2,
+        "pl": "W Związku Sowieckim zaczęto tworzyć polskie wojsko pod dowództwem Władysława Andersa.",
+        "en": "A Polish army under Władysław Anders began to take shape in the Soviet Union."
+      },
+      {
+        "date": "1942-03-24",
+        "season": "",
+        "ref": 2,
+        "pl": "Rozpoczął się pierwszy etap ewakuacji do Iranu. W drogę wraz z żołnierzami ruszyły rodziny z dziećmi.",
+        "en": "The first phase of evacuation to Iran began. Families with children travelled alongside the soldiers."
+      },
+      {
+        "date": "1943-07-21",
+        "season": "",
+        "ref": 1,
+        "pl": "W Iraku powstał 2. Korpus Polski. Dowództwo objął generał Anders.",
+        "en": "The Polish II Corps was formed in Iraq under General Anders."
+      }
+    ],
+    "task": {
+      "pl": "Opisz drogę armii w dwóch zdaniach. W pierwszym uwzględnij cywilów, w drugim wyjaśnij, gdzie powstał korpus.",
+      "en": "Describe the army’s journey in two sentences. Include civilians in the first and the place where the corps was formed in the second."
+    },
+    "reading": {
+      "pl": "Iran był celem ewakuacji żołnierzy i ludności cywilnej. Utworzenie korpusu w Iraku nastąpiło ponad rok później.",
+      "en": "Iran was the destination of the evacuation of troops and civilians. The formation of the corps in Iraq came more than a year later."
+    }
+  },
+  "danuta-siedzikowna": {
+    "feature": 0,
+    "events": [
+      {
+        "date": "1944",
+        "season": "spring",
+        "ref": 2,
+        "pl": "Wiosną 1944 roku Danuta Siedzikówna pełniła już obowiązki sanitariuszki. Zajmowała się także kolportażem prasy.",
+        "en": "By spring 1944 Danuta Siedzikówna was serving as a medic. She also distributed underground newspapers."
+      },
+      {
+        "date": "1946-07",
+        "season": "",
+        "ref": 2,
+        "pl": "W Gdańsku aresztowano Danutę Siedzikównę, posługującą się pseudonimem „Inka”.",
+        "en": "Danuta Siedzikówna, who used the alias “Inka”, was arrested in Gdańsk."
+      },
+      {
+        "date": "1946-08-28",
+        "season": "",
+        "ref": 1,
+        "pl": "Danuta Siedzikówna została stracona w gdańskim więzieniu. Miała siedemnaście lat.",
+        "en": "Danuta Siedzikówna was executed in a prison in Gdańsk. She was seventeen."
+      }
+    ],
+    "task": {
+      "pl": "Jak opowiedzieć o życiu „Inki” osobie, która słyszała tylko o jej śmierci? Wybierz dwie czynności z biogramu.",
+      "en": "How would you describe Inka’s life to someone who has heard only of her death? Choose two actions from her biography."
+    },
+    "reading": {
+      "pl": "Służba sanitarna i roznoszenie podziemnej prasy pokazują dwie różne formy pomocy. Obie można opisać bez dopowiadania jej myśli.",
+      "en": "Medical work and the distribution of underground newspapers show two forms of service. Both can be described without inventing her thoughts."
+    }
+  },
+  "zygmunt-szendzielarz": {
+    "feature": 2,
+    "events": [
+      {
+        "date": "1939-09",
+        "season": "",
+        "ref": 1,
+        "pl": "Pod koniec września Zygmunt Szendzielarz dostał się do niewoli sowieckiej. Po kilku dniach zdołał uciec.",
+        "en": "Zygmunt Szendzielarz fell into Soviet captivity in late September and escaped a few days later."
+      },
+      {
+        "date": "1941",
+        "season": "",
+        "ref": 1,
+        "pl": "Pod koniec roku Szendzielarz rozpoczął organizowanie sieci wywiadowczej na szlakach z Wilna.",
+        "en": "Late in the year Szendzielarz began organising an intelligence network on routes out of Vilnius."
+      },
+      {
+        "date": "1944-06-23",
+        "season": "",
+        "ref": 1,
+        "pl": "Żołnierze 5. Wileńskiej Brygady AK zaatakowali Dubinki w odwecie za zbrodnię w Glinciszkach. Zginęli cywile, w tym kobiety i dzieci.",
+        "en": "Soldiers of the Home Army’s 5th Vilnius Brigade attacked Dubingiai in reprisal for the killings at Glitiškės. Civilians died, including women and children."
+      }
+    ],
+    "task": {
+      "pl": "Zapisz osobno ustalenie dotyczące ofiar w Dubinkach i pytanie o odpowiedzialność dowódcy. Jakich dowodów wymagałaby odpowiedź?",
+      "en": "Separate a finding about the victims at Dubingiai from a question about command responsibility. What evidence would an answer require?"
+    },
+    "reading": {
+      "pl": "Śmierć cywilów jest udokumentowana. Ocena zakresu odpowiedzialności dowódcy wymaga porównania rozkazów, relacji i ustaleń historyków. Sprawdź także opis badań Pawła Rokickiego.",
+      "en": "Civilian deaths are documented. Assessing command responsibility requires comparing orders, testimonies and historical research. Consult the overview of Paweł Rokicki’s study as well."
+    }
+  },
+  "krystyna-skarbek": {
+    "feature": 2,
+    "events": [
+      {
+        "date": "1939",
+        "season": "",
+        "ref": 2,
+        "pl": "Po niemieckiej napaści na Polskę Krystyna Skarbek zgłosiła się do pracy dla brytyjskiego wywiadu.",
+        "en": "After Germany invaded Poland, Krystyna Skarbek volunteered for British intelligence."
+      },
+      {
+        "date": "1941-01",
+        "season": "",
+        "ref": 2,
+        "pl": "Gestapo aresztowało na Węgrzech Skarbek i Andrzeja Kowerskiego. Oboje odzyskali wolność.",
+        "en": "The Gestapo arrested Skarbek and Andrzej Kowerski in Hungary. Both regained their freedom."
+      },
+      {
+        "date": "1944-07-07",
+        "season": "",
+        "ref": 2,
+        "pl": "Skarbek dotarła ze spadochronem do południowej Francji jako kurierka sieci Francisa Cammaertsa.",
+        "en": "Skarbek parachuted into southern France as a courier for Francis Cammaerts’s network."
+      }
+    ],
+    "task": {
+      "pl": "Jak sprawdzisz, że nazwiska Christine Granville i Krystyna Skarbek odnoszą się do jednej osoby? Znajdź dwa wspólne szczegóły.",
+      "en": "How would you establish that Christine Granville and Krystyna Skarbek were the same person? Find two shared details."
+    },
+    "reading": {
+      "pl": "Zacznij od biogramu English Heritage. Zestaw nazwisko używane w Wielkiej Brytanii z imieniem i nazwiskiem z Polski, a potem sprawdź datę oraz miejsce misji we Francji.",
+      "en": "Start with the English Heritage biography. Pair the British name with the Polish birth name, then check the date and location of the mission in France."
+    }
+  },
+  "maksymilian-kolbe": {
+    "feature": 1,
+    "events": [
+      {
+        "date": "1941-05-28",
+        "season": "",
+        "ref": 1,
+        "pl": "Maksymilian Kolbe przybył do Auschwitz w transporcie z Warszawy. W obozie otrzymał numer 16670.",
+        "en": "Maksymilian Kolbe arrived at Auschwitz on a transport from Warsaw. He was registered as prisoner 16670."
+      },
+      {
+        "date": "1941-07",
+        "season": "",
+        "ref": 1,
+        "pl": "Po ucieczce więźnia władze obozowe wybrały mężczyzn na śmierć głodową. Kolbe zgłosił się w miejsce Franciszka Gajowniczka.",
+        "en": "After a prisoner escaped, the camp authorities selected men to die of starvation. Kolbe volunteered to take the place of Franciszek Gajowniczek."
+      },
+      {
+        "date": "1941-08-14",
+        "season": "",
+        "ref": 1,
+        "pl": "Maksymilian Kolbe został zamordowany w Auschwitz. Franciszek Gajowniczek przeżył obóz.",
+        "en": "Maksymilian Kolbe was murdered at Auschwitz. Franciszek Gajowniczek survived the camp."
+      }
+    ],
+    "task": {
+      "pl": "Napisz podpis zawierający oba nazwiska. Który moment tej historii można datować dokładniej niż portret w archiwum?",
+      "en": "Write a caption including both names. Which part of the story can you date more precisely than the archive portrait?"
+    },
+    "reading": {
+      "pl": "Zapis muzealny podaje dzień przybycia Kolbego. Dla portretu zachowaj rozbieżność między latami 1939 i 1940. Niepewność daty zdjęcia nie zmienia daty transportu.",
+      "en": "The museum gives the day Kolbe arrived. Keep both possible years for the portrait, 1939 and 1940. Uncertainty about the photograph does not affect the transport date."
+    }
+  },
+  "stanislaw-maczek": {
+    "feature": 1,
+    "events": [
+      {
+        "date": "1944-08-08",
+        "season": "",
+        "ref": 1,
+        "pl": "W Normandii 1. Dywizja Pancerna generała Maczka weszła do walki u boku aliantów.",
+        "en": "General Maczek’s Polish 1st Armoured Division joined the fighting alongside the Allies in Normandy."
+      },
+      {
+        "date": "1944-10-29",
+        "season": "",
+        "ref": 2,
+        "pl": "Żołnierze dywizji wyzwolili Bredę w południowej Holandii. Wcześniej podeszli do miasta od wschodu.",
+        "en": "The division liberated Breda in the southern Netherlands after approaching the city from the east."
+      },
+      {
+        "date": "1944-10-30",
+        "season": "",
+        "ref": 2,
+        "pl": "Ulicami wyzwolonego miasta przeszła defilada polskich oddziałów. Witali je mieszkańcy Bredy.",
+        "en": "Polish troops paraded through the liberated city. Residents of Breda turned out to welcome them."
+      }
+    ],
+    "task": {
+      "pl": "Podpisujesz fotografię defilady w Bredzie. Jak unikniesz pomylenia dnia uroczystości z dniem wyzwolenia miasta?",
+      "en": "You are captioning a photograph of the parade in Breda. How will you distinguish the parade from the liberation?"
+    },
+    "reading": {
+      "pl": "W opisie muzeum oba zdarzenia dzieli doba. Wyzwolenie przypada na 29 października, a defilada na 30 października. Datę konkretnego ujęcia sprawdź jeszcze w jego metryce.",
+      "en": "The museum places the events a day apart. Liberation came on 29 October and the parade on 30 October. Check the date of a particular image against its own record."
+    }
+  },
+  "witold-urbanowicz": {
+    "feature": 1,
+    "events": [
+      {
+        "date": "1940-08-21",
+        "season": "",
+        "ref": 2,
+        "pl": "W Dywizjonie 303 Witold Urbanowicz objął funkcję polskiego dowódcy eskadry „A”.",
+        "en": "Witold Urbanowicz became the Polish commander of A Flight in No. 303 Squadron."
+      },
+      {
+        "date": "1940-09-07",
+        "season": "",
+        "ref": 1,
+        "pl": "Urbanowicz objął dowództwo Dywizjonu 303. Zmienił się zakres jego odpowiedzialności.",
+        "en": "Urbanowicz took command of No. 303 Squadron. His responsibilities now extended beyond a single flight."
+      },
+      {
+        "date": "1941",
+        "season": "",
+        "ref": 2,
+        "pl": "Urbanowicz wyjechał do Stanów Zjednoczonych z misją pozyskania żołnierzy do polskiego wojska.",
+        "en": "Urbanowicz travelled to the United States to recruit personnel for the Polish armed forces."
+      }
+    ],
+    "task": {
+      "pl": "W kronice pod datą 5 września 1940 roku widnieje wpis Urbanowicza. Jaką funkcję pełnił tego dnia?",
+      "en": "The squadron chronicle has an entry by Urbanowicz dated 5 September 1940. What was his role that day?"
+    },
+    "reading": {
+      "pl": "Wpis powstał między dwiema nominacjami. 5 września Urbanowicz dowodził eskadrą „A”. Do objęcia dowództwa dywizjonu pozostawały dwa dni.",
+      "en": "The entry lies between two appointments. On 5 September he commanded A Flight. He would take command of the squadron two days later."
+    }
+  },
+  "rodzina-ulmow": {
+    "feature": 2,
+    "events": [
+      {
+        "date": "1941-10-15",
+        "season": "",
+        "ref": 2,
+        "pl": "W Generalnym Gubernatorstwie niemieckie rozporządzenie przewidywało karę śmierci za udzielanie schronienia Żydom, którzy opuścili getto bez zezwolenia.",
+        "en": "In the General Government a German decree prescribed death for sheltering Jews who had left a ghetto without permission."
+      },
+      {
+        "date": "1942",
+        "season": "autumn",
+        "ref": 2,
+        "pl": "Jesienią w domu Ulmów w Markowej znaleźli schronienie Saul Goldman i jego synowie, Lea Didner z córką Reszlą oraz Genia Grünfeld.",
+        "en": "That autumn the Ulmas gave shelter in Markowa to Saul Goldman and his sons, Lea Didner and her daughter Reszla, and Genia Grünfeld."
+      },
+      {
+        "date": "1944-03-24",
+        "season": "",
+        "ref": 2,
+        "pl": "Niemieccy żandarmi zamordowali w Markowej ośmioro ukrywanych Żydów, Józefa i Wiktorię Ulmów oraz ich dzieci.",
+        "en": "German gendarmes murdered the eight Jews in hiding, Józef and Wiktoria Ulma and their children in Markowa."
+      }
+    ],
+    "task": {
+      "pl": "Przeczytaj zestawienie muzeum POLIN. Które więzi rodzinne znikają, gdy w opowieści zostaje sama liczba osób?",
+      "en": "Read the POLIN Museum account. Which family relationships disappear when an account gives only a number?"
+    },
+    "reading": {
+      "pl": "Wśród ukrywanych byli ojciec i czterej synowie oraz matka i córka. Wymień też Genię Grünfeld. Przy różnej pisowni nazwisk zanotuj, za którym źródłem ją przyjmujesz.",
+      "en": "Those in hiding included a father and four sons, and a mother and daughter. Remember Genia Grünfeld too. Where spellings differ, record which source you followed."
+    }
+  },
+  "kazimierz-leski": {
+    "feature": 2,
+    "events": [
+      {
+        "date": "1942",
+        "season": "",
+        "ref": 1,
+        "pl": "Na początku roku Kazimierz Leski zaczął wytyczać szlaki dla kurierów podróżujących na Zachód.",
+        "en": "Early in the year Kazimierz Leski began preparing routes for couriers heading west."
+      },
+      {
+        "date": "1943",
+        "season": "",
+        "ref": 1,
+        "pl": "W czasie podróży konspiracyjnych Leski posługiwał się m.in. tożsamością niemieckiego generała Karla Leopolda Jansena.",
+        "en": "On clandestine journeys Leski used the assumed identity of German General Karl Leopold Jansen, among others."
+      },
+      {
+        "date": "1944",
+        "season": "",
+        "ref": 1,
+        "pl": "W Powstaniu Warszawskim Leski dowodził kompanią. W powstańczym biogramie odnajdziesz go pod pseudonimem „Bradl”.",
+        "en": "Leski commanded a company during the Warsaw Uprising. His insurgent biography lists the alias “Bradl”."
+      }
+    ],
+    "task": {
+      "pl": "Jak uporządkować w katalogu nazwisko Leski, pseudonim „Bradl” i nazwisko Jansen? Zaproponuj jeden główny wpis i dwa odsyłacze.",
+      "en": "How would you catalogue Leski, “Bradl” and Jansen? Propose one main entry and two cross-references."
+    },
+    "reading": {
+      "pl": "Nazwisko Leski prowadzi do biografii. „Bradl” to pseudonim, a nazwisko Jansen było elementem przybranej tożsamości używanej w podróży.",
+      "en": "File the biography under Leski. “Bradl” was an alias and Jansen belonged to a cover identity used for travel."
+    }
+  },
+  "jozef-franczak": {
+    "feature": 2,
+    "events": [
+      {
+        "date": "1946-06",
+        "season": "",
+        "ref": 1,
+        "pl": "Józef Franczak został zatrzymany podczas obławy na Lubelszczyźnie. Uciekł w czasie transportu.",
+        "en": "Józef Franczak was detained in a roundup in the Lublin region. He escaped in transit."
+      },
+      {
+        "date": "1947",
+        "season": "",
+        "ref": 1,
+        "pl": "Na początku roku Franczak zgłosił się do oddziału Zdzisława Brońskiego, pseudonim „Uskok”.",
+        "en": "Early in the year Franczak joined the unit led by Zdzisław Broński, known as “Uskok”."
+      },
+      {
+        "date": "1963-10-21",
+        "season": "",
+        "ref": 1,
+        "pl": "Franczak zginął podczas obławy w Majdanie Kozic Górnych na Lubelszczyźnie.",
+        "en": "Franczak died during a manhunt in Majdan Kozic Górnych in the Lublin region."
+      }
+    ],
+    "task": {
+      "pl": "Porównaj nagłówki dwóch opracowań. Jak sprawdzić, czy „Lalek” i „Laluś” to ten sam człowiek?",
+      "en": "Compare the two article headings. How could you check whether “Lalek” and “Laluś” were the same person?"
+    },
+    "reading": {
+      "pl": "Porównaj imię, nazwisko, miejsce i dzień śmierci. Zapisz oba warianty pseudonimu. Różne słowa w tytułach mogą prowadzić do tej samej biografii.",
+      "en": "Compare the full name, place and date of death. Record both versions of the alias. Different words in a title can lead to the same biography."
+    }
+  },
+  "emil-slatynski": {
+    "feature": 0,
+    "events": [
+      {
+        "date": "1939-09-16",
+        "season": "",
+        "ref": 2,
+        "pl": "Emil Słatyński objął dowództwo 10. Pułku Strzelców Konnych. Pełnił je również w czasie internowania na Węgrzech.",
+        "en": "Emil Słatyński took command of the 10th Mounted Rifles Regiment. He remained in command during internment in Hungary."
+      },
+      {
+        "date": "1940-07-19",
+        "season": "",
+        "ref": 2,
+        "pl": "Po ewakuacji do Wielkiej Brytanii Słatyński został zastępcą dowódcy 10. Pułku Strzelców Konnych.",
+        "en": "After evacuation to Britain, Słatyński became deputy commander of the 10th Mounted Rifles Regiment."
+      },
+      {
+        "date": "1956",
+        "season": "",
+        "ref": 2,
+        "pl": "Słatyński zmarł w Argentynie. Swoją posiadłość na Ziemi Ognistej nazwał Slatyna.",
+        "en": "Słatyński died in Argentina. He had named his property in Tierra del Fuego Slatyna."
+      }
+    ],
+    "task": {
+      "pl": "Które informacje o listach znajdziesz w bibliografii wojskowej, a których trzeba szukać w samym wydaniu?",
+      "en": "What can a military bibliography tell you about the letters? What requires opening the published volume?"
+    },
+    "reading": {
+      "pl": "Bibliografia pozwala wskazać autorów opracowania i rok wydania książki. Brzmienie pojedynczego listu sprawdzisz w jego tekście. Oddziel rok publikacji od czasu życia autora listów.",
+      "en": "The bibliography identifies the authors of the study and its publication year. Consult the letters themselves to verify wording. Keep the publication date separate from the writer’s lifetime."
+    }
+  },
+  "ignacy-jan-paderewski": {
+    "feature": 0,
+    "events": [
+      {
+        "date": "1910-07-15",
+        "season": "",
+        "ref": 1,
+        "pl": "W Krakowie odsłonięto Pomnik Grunwaldzki ufundowany przez Ignacego Jana Paderewskiego. Zachowały się fotografie uroczystości i tekst przemówienia.",
+        "en": "Kraków unveiled the Grunwald Monument funded by Ignacy Jan Paderewski. Photographs of the ceremony and the text of his speech survive."
+      },
+      {
+        "date": "1917-08-28",
+        "season": "",
+        "ref": 2,
+        "pl": "Paderewski wszedł w skład Komitetu Narodowego Polskiego w Paryżu. Reprezentował komitet w Stanach Zjednoczonych.",
+        "en": "Paderewski joined the Polish National Committee in Paris and represented it in the United States."
+      },
+      {
+        "date": "1919-01-16",
+        "season": "",
+        "ref": 2,
+        "pl": "W Warszawie Paderewski otrzymał misję utworzenia rządu. Jako premier i minister spraw zagranicznych reprezentował Polskę w Paryżu.",
+        "en": "In Warsaw Paderewski was asked to form a government. As prime minister and minister of foreign affairs he represented Poland in Paris."
+      }
+    ],
+    "task": {
+      "pl": "Masz fotografię z Krakowa, tekst przemówienia i przepustkę z Paryża. Które źródło wybierzesz, by sprawdzić słowa fundatora pomnika?",
+      "en": "You have a photograph from Kraków, the text of a speech and a pass from Paris. Which source would you use to check the benefactor’s words?"
+    },
+    "reading": {
+      "pl": "Zacznij od tekstu przemówienia z 1910 roku. Fotografia pokazuje zgromadzenie. Przepustka pochodzi z konferencji pokojowej dziewięć lat później.",
+      "en": "Begin with the text of the 1910 speech. The photograph shows the gathering. The pass belongs to the peace conference nine years later."
+    }
+  },
+  "jozef-cyrankiewicz": {
+    "feature": 2,
+    "events": [
+      {
+        "date": "1943-05",
+        "season": "",
+        "ref": 2,
+        "pl": "W Auschwitz Józef Cyrankiewicz współtworzył konspiracyjną grupę Kampfgruppe Auschwitz.",
+        "en": "In Auschwitz Józef Cyrankiewicz helped establish the clandestine Kampfgruppe Auschwitz."
+      },
+      {
+        "date": "1944",
+        "season": "autumn",
+        "ref": 2,
+        "pl": "Jesienią władze Okręgu Śląskiego AK wyznaczyły Cyrankiewicza do objęcia kierownictwa wojskowego w Radzie Wojskowej Obozu.",
+        "en": "That autumn the Silesian District of the Home Army designated Cyrankiewicz to assume military leadership in the camp’s Military Council."
+      },
+      {
+        "date": "1956-06-29",
+        "season": "",
+        "ref": 3,
+        "pl": "Po protestach robotniczych w Poznaniu premier Cyrankiewicz wygłosił przez radio przemówienie, w którym groził przeciwnikom władzy.",
+        "en": "After the workers’ protests in Poznań, Prime Minister Cyrankiewicz delivered a radio address threatening opponents of the government."
+      }
+    ],
+    "task": {
+      "pl": "Porównaj adresata grypsu i odbiorców przemówienia radiowego. Jak zmieniła się pozycja człowieka, który mówił?",
+      "en": "Compare the intended reader of a clandestine message with the audience for the radio speech. How had the speaker’s position changed?"
+    },
+    "reading": {
+      "pl": "W Auschwitz więzień korzystał z tajnej łączności. W czerwcu 1956 roku premier przemawiał publicznie w imieniu władzy. Przy każdej wypowiedzi podaj datę, rolę autora i odbiorcę.",
+      "en": "In Auschwitz a prisoner used clandestine communications. In June 1956 the prime minister spoke publicly on behalf of the government. Give the date, the author’s role and the audience for each statement."
+    }
+  }
+}
