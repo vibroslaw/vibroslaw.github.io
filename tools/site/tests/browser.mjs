@@ -596,6 +596,34 @@ try {
   }
 
 
+  // Deliver a delayed native fullscreenchange after the second click.
+  // A rejected native request still uses the accessible layout fallback.
+  {
+    const {page,c}=await open('/worlds/', 1440);
+    const mode=await page.evaluate(async()=>{
+      const doc=document.documentElement;
+      const button=document.querySelector('[data-immersive]');
+      let el=null, finish;
+      Object.defineProperty(document,'fullscreenEnabled',{configurable:true,get:()=>true});
+      Object.defineProperty(document,'fullscreenElement',{configurable:true,get:()=>el});
+      doc.requestFullscreen=()=>new Promise(resolve=>{finish=()=>{
+        el=doc; document.dispatchEvent(new Event('fullscreenchange'));resolve();
+      }});
+      document.exitFullscreen=async()=>{el=null;document.dispatchEvent(new Event('fullscreenchange'))};
+      button.click();button.click();
+      finish();
+      await new Promise(requestAnimationFrame);
+      const double=[!!el,doc.classList.contains('wide-screen'),button.getAttribute('aria-pressed')];
+      doc.requestFullscreen=async()=>{throw Error('Not available')};
+      button.click();await new Promise(requestAnimationFrame);
+      const css=doc.classList.contains('wide-screen');
+      button.click();
+      return [double,css,button.getAttribute('aria-pressed')];
+    });
+    assert.deepEqual(mode,[[false,false,'false'],true,'false']);
+    await c.close();
+    console.log('Late fullscreen change, rapid cancel and CSS fallback OK');
+  }
   const missing = await open('/a/b/z/', 360);
   assert.equal(missing.status,404);
   await fit(missing.page,'404');

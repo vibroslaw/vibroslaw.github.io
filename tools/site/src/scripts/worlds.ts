@@ -147,16 +147,38 @@ function wide(value:boolean){
   window.scrollTo(0,value?0:oldScroll);
   recentre();
 }
-async function expand(value:boolean){
+// Fullscreen changes finish asynchronously. Respect the last click, including a
+// second click before the browser has committed the native transition.
+let requestedWide=false,transitioning=false;
+function expand(value:boolean){
+  requestedWide=value;
   wide(value);
+  void syncFullscreen();
+}
+async function syncFullscreen(){
+  if(transitioning)return;
+  const next=requestedWide;
+  transitioning=true;
   try{
-    if(value&&document.fullscreenEnabled&&!document.fullscreenElement)await doc.requestFullscreen();
-    else if(!value&&document.fullscreenElement)await document.exitFullscreen();
-  }catch{/* CSS fallback also works in an embedded document or on mobile. */}
+    if(next&&document.fullscreenEnabled&&!document.fullscreenElement)await doc.requestFullscreen();
+    else if(!next&&document.fullscreenElement===doc)await document.exitFullscreen();
+  }catch{/* Keep the CSS fallback when the browser denies native fullscreen. */}
+  finally{
+    transitioning=false;
+    if(next!==requestedWide)void syncFullscreen();
+  }
 }
 screen.hidden=false;
-screen.onclick=()=>void expand(!doc.classList.contains('wide-screen'));
-document.addEventListener('fullscreenchange',()=>wide(!!document.fullscreenElement));
+screen.onclick=()=>expand(!requestedWide);
+document.addEventListener('fullscreenchange',()=>{
+  if(document.fullscreenElement===doc){
+    if(!requestedWide)void syncFullscreen();
+  }else if(!transitioning){
+    // Browser Escape or the system back gesture.
+    requestedWide=false;
+    wide(false);
+  }
+});
 function enlarge(on:boolean){
   zoom.setAttribute('aria-pressed',String(on));
   zoom.setAttribute('aria-label',on?(pl?'Pomniejsz':'Zoom out'):(pl?'Powiększ obraz':'Zoom in'));

@@ -203,7 +203,7 @@
   .foyer .backdrop{height:100%}
   .foyer .backdrop img{object-position:74% 53%}
   .foyer .backdrop:after{background:linear-gradient(90deg,#0c0a09e8,#0a0908ae 45%,transparent 72%)}
-  .foyer .screen-link{order:0;align-self:center;justify-self:end;margin:4rem 0 0;max-width:100%;padding:.6rem;gap:.6rem}
+  .foyer .screen-link{order:0;align-self:start;justify-self:end;margin:.7rem 0 0;background:#100d09ed;max-width:100%;padding:.6rem;gap:.6rem}
   .foyer .screen-link i{width:2.35rem}
   .foyer .screen-link span{font-size:1.2rem}
   .foyer .opening{padding-top:0}
