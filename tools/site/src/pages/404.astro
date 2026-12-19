@@ -1,16 +1,39 @@
 ---
 import Site from '../layouts/Site.astro';
 import {routes} from '../data/site';
+import Icon from '../components/Icon.astro';
 ---
-<Site page="missing" lang="pl" title="404 — Veritas Humanum">
-  <section class="wrap missing">
-    <p class="overline">Veritas Humanum</p>
-    <h1>404</h1>
-    <h2>Nie znaleziono strony</h2>
-    <p lang="en">Page not found</p>
-    <div class="write">
-      <a class="action" href={routes.home.pl[1]}>Strona główna</a>
-      <a lang="en" class="action" href={routes.home.en[1]}>Home</a>
+<Site page="missing" lang="pl" title="404 · Nie znaleziono strony / Page not found · Veritas Humanum">
+  <section class="lost">
+    <div class="wrap">
+      <p class="overline">404 &nbsp; / &nbsp; Veritas Humanum</p>
+      <h1>Nie znaleziono strony</h1>
+      <p lang="en" class="translation">Page not found</p>
+      <div class="return">
+        <a class="action" href="/szukaj/"><Icon name="search"/> Znajdź utwór</a>
+        <a class="action" lang="en" href="/search/"><Icon name="search"/> Find a track</a>
+      </div>
+      <div class="home">
+        <a href={routes.home.pl[1]}>Strona główna <Icon name="right" size={16}/></a>
+        <a lang="en" href={routes.home.en[1]}>Home <Icon name="right" size={16}/></a>
+      </div>
     </div>
   </section>
 </Site>
+<style>
+  .lost{background:linear-gradient(90deg,#090908fa 6%,#0f0d0bcf 48%,#0f0d0b20 85%),url('/vh/portal.webp') 75% center/cover;min-height:62svh;display:grid;align-items:center;padding:clamp(3rem,9vw,9rem) 0}
+  .lost h1{font:400 clamp(3.25rem,6.1vw,6.8rem)/.96 var(--display);max-width:11em;letter-spacing:-.04em;margin:1.9rem 0 .75rem;text-wrap:balance}
+  .translation{font:italic 400 clamp(1.8rem,3vw,3rem)/1.12 var(--display);color:var(--gold)}
+  .return,.home{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem}
+  .return{margin-top:2rem}
+  .return a{min-height:3.35rem}
+  .return a[lang]{background:#120f0bd6;color:var(--gold);border:1px solid #d8b275}
+  .home{margin-top:1rem;gap:.4rem 1.7rem}
+  .home a{min-height:2.9rem;display:flex;gap:.3rem;align-items:center}
+  .home a:hover,.home a:focus-visible{color:var(--gold);text-decoration:underline}
+  @media(max-width:48rem){
+    .lost{background:linear-gradient(#09080717 1%,#0f0d0bf9 41%,#0e0c09 99%),url('/vh/portal-s.webp') 89% top/auto 21rem no-repeat;padding:12rem 0 2rem}
+    .lost h1{font-size:min(11.6vw,4.2rem);margin-top:1.25rem}
+    .return a{padding:.7rem 1rem;flex:1 1 11rem;justify-content:center}
+  }
+</style>

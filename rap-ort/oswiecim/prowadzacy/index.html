@@ -36,6 +36,6 @@
     </div>
   </main>
   <p class="footer">Strona ukryta / robocza. Nie do publicznej promocji. Nie zawiera danych uczestników.</p>
-  <div class="print"><button type="button" onclick="window.print()">Druk / zapis panelu</button></div>
-</body>
+  <div class="print"><button type="button" data-vh-print>Druk / zapis panelu</button></div>
+<script>document.querySelector('[data-vh-print]').addEventListener('click',function(){window.print()})</script></body>
 </html>

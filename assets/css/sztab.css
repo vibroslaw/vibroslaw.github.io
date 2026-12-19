@@ -77,7 +77,7 @@
   background-image:
     linear-gradient(180deg, rgba(8,8,8,.14) 0%, rgba(8,8,8,.34) 40%, rgba(8,8,8,.90) 100%),
     radial-gradient(circle at 72% 22%, rgba(212,169,92,.18), transparent 28%),
-    url('https://images.unsplash.com/photo-1508615070457-7baeba4003ab?auto=format&fit=crop&w=2200&q=80');
+    url('/public/assets/heroes/sztab-hero.webp');
   background-repeat:no-repeat;
   background-size:cover;
   background-position:var(--sztab-hero-pos-desktop);
@@ -284,7 +284,7 @@
   background:
     linear-gradient(180deg, rgba(0,0,0,.12), rgba(0,0,0,.54)),
     radial-gradient(circle at center, rgba(212,169,92,.12), transparent 46%),
-    url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+    url('/public/assets/heroes/sztab-battles-hero.webp') center/cover no-repeat;
   filter:saturate(.70);
   transition:
     transform .45s var(--ease),
@@ -399,15 +399,15 @@
 }
 
 .categories-grid > .category-card:nth-child(1) .category-image{
-  background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80');
+  background-image:url('/public/assets/heroes/sztab-battles-hero.webp');
 }
 
 .categories-grid > .category-card:nth-child(2) .category-image{
-  background-image:url('https://images.unsplash.com/photo-1520975928318-3b5c3b3f38d6?auto=format&fit=crop&w=1600&q=80');
+  background-image:url('/public/assets/heroes/sztab-forgotten-hero.webp');
 }
 
 .categories-grid > .category-card:nth-child(3) .category-image{
-  background-image:url('https://images.unsplash.com/photo-1508615070457-7baeba4003ab?auto=format&fit=crop&w=1600&q=80');
+  background-image:url('/public/assets/heroes/sztab-hero.webp');
 }
 
 .category-card:hover .category-image{
@@ -711,7 +711,7 @@ body.reduced-motion.cinematic-arrival-active #featured .featured-body{
     background-image:
       linear-gradient(180deg, rgba(8,8,8,.12) 0%, rgba(8,8,8,.26) 36%, rgba(8,8,8,.82) 100%),
       radial-gradient(circle at 50% 16%, rgba(212,169,92,.10), transparent 26%),
-      url('https://images.unsplash.com/photo-1508615070457-7baeba4003ab?auto=format&fit=crop&w=2200&q=80');
+      url('/public/assets/heroes/sztab-hero.webp');
     background-repeat:no-repeat;
     background-size:cover;
     background-position:var(--sztab-hero-pos-mobile);

@@ -10,9 +10,9 @@ Use an unmodified checkout, Python 3.10+, Node 24 and npm 11. The reference buil
 python3 -B tools/test-release.py
 python3 -B tools/catalog/test.py
 python3 -B tools/test-site.py
-python3 -B tools/build-site.py --out ../veritas-11 --browser /absolute/path/to/chromium
-python3 -B tools/build-site.py --verify ../veritas-11
-python3 -m http.server 8000 --bind 127.0.0.1 --directory ../veritas-11
+python3 -B tools/build-site.py --out ../veritas-12 --browser /absolute/path/to/chromium
+python3 -B tools/build-site.py --verify ../veritas-12
+python3 -m http.server 8000 --bind 127.0.0.1 --directory ../veritas-12
 ```
 
 Start at /pl/ or /. Explore /music/pl/, /music/, /for-institutions/pl/ and /for-institutions/. Open /szukaj/, /search/, /utwory/polsko-trwaj/, /tracks/polsko-trwaj/, /contact/pl/ and /contact/. A local static server can serve /404.html directly. The browser suite also simulates a nested missing address with an HTTP 404 response. A generic Python server uses its built-in response at arbitrary missing addresses. Check the real server after a separately approved deployment.
@@ -114,7 +114,7 @@ Before accepting new public material, review the empty-index test and publicatio
 ## Stage 10 · Cinematic and Lite
 
 - The two stable routes are /swiaty/ and /worlds/. Direct links preserve the world in the fragment. Every card has a permanent key. The section uses the same six cover images and the reviewed recording IDs. The last two entries are editorial prologues for future work, with no fabricated audio or release dates. Their illustrations are symbolic. Sources and teaching content remain separate.
-- The circulated site defaults to Lite. Only a listener's explicit choice stores siteCinematicMode or siteReducedMotion. In the static review file the first screen demonstrates Cinematic. The motion button, system setting and Lite still work. A refused storage permission affects persistence only. Never trigger audio or video on entry, when the tour advances, or when opening the cover.
+- The circulated site defaults to Lite. Only a listener's explicit choice stores siteCinematicMode or siteReducedMotion. In the static review file the first screen now opens in Lite. The motion button, system setting and Lite still work. A refused storage permission affects persistence only. Never trigger audio or video on entry, when the tour advances, or when opening the cover.
 - assets.mjs derives small covers, stills and large scenes only from approved repository images. src/scripts/scene.ts controls loading. TypeScript compiles projector.ts to a self-contained browser module. The renderer is requested on demand, has one animation loop and no runtime dependencies. Lite never requests the projector, the Cinematic stylesheet or the large scene on its own. Changing back removes active layers. Reduced motion keeps the selected finish with no moving effects. Small or constrained devices have a reduced drawing budget. When visible, frame timing adjusts the canvas resolution and cadence. These settings are targets and do not guarantee a frame rate.
 - Use the frame strip, left and right buttons, horizontal swipe or arrow keys. Home and End work inside the strip. The 12-second tour is optional. Moving away, changing slides, opening a dialog or hiding the tab stops the tour. Fullscreen uses a dedicated page layout if native fullscreen is unavailable. Escape exits the artwork detail view or the full-screen layout. The browser may consume the first Escape in native full screen.
 - The gallery has direct links for the five track lists, the Quod Manet release, and the previously published literary project. Artwork detail zoom uses the clicked or tapped point. The listening controls belong to the linked recording pages. Do not merge music editions or map unreleased videos to the animation layer.

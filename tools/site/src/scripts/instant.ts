@@ -17,11 +17,16 @@ export function instant(
   let revision=0;
   function hide(){pane.hidden=true;revision++}
   function fitting(){
-    const below=window.innerHeight-form!.getBoundingClientRect().bottom-16;
-    const above=form!.getBoundingClientRect().top-16;
-    const up=below<225&&above>below;
+    // On a phone the keyboard shrinks the visual viewport without resizing the layout.
+    const viewport=window.visualViewport;
+    const top=viewport?.offsetTop??0;
+    const height=viewport?.height??window.innerHeight;
+    const rect=form!.getBoundingClientRect();
+    const below=top+height-rect.bottom-12;
+    const above=rect.top-top-12;
+    const up=below<Math.min(pane.scrollHeight+2,288)&&above>below;
     pane.classList.toggle('above',up);
-    pane.style.maxHeight=Math.max(145,up?above:below)+'px';
+    pane.style.maxHeight=Math.max(96,Math.floor(up?above:below))+'px';
   }
   async function suggest(){
     delete pane.dataset.total;
@@ -57,7 +62,15 @@ export function instant(
   field.addEventListener('click',suggest);
   root.addEventListener('focusout',e=>{if(!root.contains(e.relatedTarget as Node))hide()});
   document.addEventListener('pointerdown',e=>{if(!root.contains(e.target as Node))hide()});
-  window.addEventListener('resize',()=>{if(!pane.hidden)fitting()});
+  let frame=0;
+  function refit(){
+    if(frame||pane.hidden)return;
+    frame=requestAnimationFrame(()=>{frame=0;if(!pane.hidden)fitting()});
+  }
+  window.addEventListener('resize',refit);
+  window.addEventListener('scroll',refit,{passive:true});
+  window.visualViewport?.addEventListener('resize',refit);
+  window.visualViewport?.addEventListener('scroll',refit);
   window.addEventListener('pagehide',hide);
   function all(){hide();show(field.value,field)}
   expand.addEventListener('click',all);

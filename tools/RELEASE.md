@@ -1,31 +1,46 @@
-# Reviewed static build
+# Veritas Humanum 2027 · candidate 12
 
-Use a clean checkout and Python 3.10 or newer. No deployment runs here. The current Pages job is separate. Keep sensitive material outside this public repository, including drafts and consent evidence.
+## Which tree goes where
 
-## Local review
+The development branch is **codex/veritas-2027-etap-12**. It contains tools and source material. Never publish the root of that branch. The static build has its own CNAME, .nojekyll, localized pages and legacy files. Its only deployment candidate is the exact checked output of the commands below. None of them publish.
 
-Run from the repository root. Choose a new destination outside the checkout.
+Use a fresh checkout, Python 3.10+, Linux x64, Node 24.24.0 and npm 11.21.3. The pinned npm packages are installed in a temporary directory. Check any changed inventory or rendered digest before accepting it. Do not build into this repository.
 
-```sh
-python3 tools/test-release.py
-python3 tools/prepare-release.py
-python3 tools/prepare-release.py --out ../veritas-candidate
-python3 tools/prepare-release.py --verify ../veritas-candidate
-```
+~~~sh
+python3 -B tools/test-release.py
+python3 -B tools/catalog/test.py
+python3 -B tools/test-site.py
+python3 -B tools/build-site.py --out ../vh12 --browser /absolute/path/to/chromium
+python3 -B tools/build-site.py --verify ../vh12
+python3 -B tools/site/launch.py ../vh12 --pack ../Veritas_2027_Release_12.zip
+python3 -B tools/site/launch.py ../vh12 --check-zip ../Veritas_2027_Release_12.zip
+~~~
 
-The last command compares all output names and bytes with the reviewed manifest. Run it again after any handoff and before an approved deployment. Never upload the repository root as the new artifact. Existing directories are never overwritten.
+The ZIP opens at the web root. Preserve the hidden .nojekyll file. A fresh extraction can be verified with the same --verify argument. Archive compression may differ across zlib versions. Compare extracted files against the reviewed manifest even when a trusted archive hash matches.
 
-## Changing the inventory
+The compiled pages have two integrity checks. The first pins the renderer and original pages before the per-document policy is applied. The second covers delivery bytes, including the policy and the eight static HTML shortcuts. All other files retain the reviewed digests. The no-referrer setting is preserved on isolated documents. Live analytics stays off. Do not activate an endpoint without reviewing the consent UI, coverage and the connection policy together.
 
-Each row of `tools/release-files.tsv` is a role, SHA-256 and a relative path, separated by tabs. The initial baseline is commit be3372949f648a5fa6d3ab02e1a898731703cd99 with the stage 2 cleanup.
+## Promotion rehearsal
 
-- `carry` keeps an existing public file at its existing address. It records continuity only. It grants no new license or endorsement.
-- `source` keeps an engineering file out of the candidate. Nothing sensitive belongs in the source repository.
-- `reviewed` is for individually reviewed additions and replacements. Record source, authorization, permitted uses, languages and expiry privately. Review the actual file before changing a row. Remove a withdrawn file and its references from every generated surface.
-- The four release control files are excluded by the program. Review changes to the program and manifest as code. Do not regenerate the entire list to silence a failure. Check one file with `sha256sum path/to/file` or `shasum -a 256 path/to/file`.
+1. Record the serving source, directory, current successful deployment SHA, custom domain and HTTPS setting in Settings → Pages. The preparation baseline was main at 40757214647ea4376bc525c54cb42f079b7786f3. Recheck before switching. If it has moved, review the differences and capture a new backup first.
+2. Test the exact artifact on an isolated HTTPS preview if available. Check a physical iPhone with Safari and Android with Chrome. On desktop, check keyboard navigation and 200% zoom. Test PL and EN search, one album, both modes, the lesson, one document and a nested missing URL. Confirm no sound until asked. Check play, elapsed time, pause, switch, close and external playback for YouTube and Spotify. Record whether Spotify offers a preview. A thumbnail, frame load event or service metadata is insufficient. Keep an owner present for the final origin check.
+3. Only after an explicit launch decision, use the verified artifact as the publishing source. For branch publishing select the static release branch at /(root) in Settings → Pages. For a workflow use the validated output as the Pages artifact. Keep the previous method and source recorded. Never merge a tools checkout onto the public root. Keep DNS and the custom domain unchanged.
+4. After a successful deployment run the read-only comparison below using the same candidate directory. It requests only a list of known public URLs over HTTPS, checks the exact response and status, including 404, and never follows redirects. Check media on the real origin. Open the new site in a fresh browser and in a returning session. A mixed version during cache propagation requires a fresh check after Pages has completed the update.
 
-An unknown path, changed digest, prohibited file type, missing dependency or symbolic link stops this build. Audio, video and new archives require a separate policy review. The two legacy ZIP addresses retain their original bytes only for compatibility. No download button points to them.
+~~~sh
+python3 -B tools/site/launch.py ../vh12 --live
+~~~
 
-## Reverting
+5. If routes, playback or the origin remain broken or any unauthorized content appears, pause the announcement. Restore the previously recorded serving source and directory. For a workflow restore the last successful artifact. Use the preserved branch backup/przed-modernizacja-2027-4075721 only when it still matches the recorded serving baseline. The backup ZIP contains original project files and is for restoration of that source. Do not overlay it on the new output. Verify both home pages, contact, music, sitemap, robots, HTTPS and the previously working listening route. No force push, DNS edit or deletion is needed.
+6. After approval check Search Console, the sitemap, canonical addresses and real traffic. Never route the public sitemap to a preview.
 
-Restore a selected path from the baseline on a separate review branch using `git restore --source=be3372949f648a5fa6d3ab02e1a898731703cd99 -- path/to/file`. Review the specific manifest row and repeat the route, QR, browser and print checks before accepting it. Keep the existing Pages configuration and DNS unchanged until the reviewed build is adopted.
+Official references
+- [Publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+- [Pages artifacts](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+- [Document policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP)
+- [YouTube](https://developers.google.com/youtube/terms/required-minimum-functionality)
+- [Spotify](https://developer.spotify.com/documentation/embeds)
+
+## Fallback builder
+
+tools/prepare-release.py checks the earlier static input tree only. It is called internally. It does not produce the 2027 release. Keep archival downloads and private materials under their existing review rules.

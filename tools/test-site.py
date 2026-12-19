@@ -113,5 +113,60 @@ class PilotTests(unittest.TestCase):
         self.assertRaisesRegex(blocked, "structured data", site["discoverability"], pages, urls)
 
 
+class DeliveryTests(unittest.TestCase):
+    def test_frame_list_and_local_requests(self):
+        seal = site['POLICY']['seal']
+        data = seal(b'<head><meta charset="utf-8"></head>').decode()
+        self.assertIn("frame-src https://www.youtube-nocookie.com https://open.spotify.com", data)
+        self.assertIn("connect-src 'self'", data)
+        self.assertIn("form-action 'none'", data)
+        self.assertNotIn("'unsafe-eval'", data)
+
+    def test_script_hash_depends_on_reviewed_bytes(self):
+        seal = site['POLICY']['seal']
+        template = b'<head><meta charset="utf-8"></head><script type="module">let sample=1</script>'
+        a = seal(template).split(b'</head>')[0]
+        b = seal(template.replace(b'1',b'2')).split(b'</head>')[0]
+        self.assertNotEqual(a,b)
+        self.assertIn(b"'sha256-",a)
+        self.assertNotIn(b"script-src 'self' 'unsafe-inline'",a)
+
+    def test_preserve_document_isolation(self):
+        page = b'<head><meta charset="utf-8"><meta name="referrer" content="no-referrer"></head>'
+        data = site['POLICY']['seal'](page)
+        self.assertEqual(data.count(b'name="referrer"'),1)
+        self.assertIn(b'no-referrer', data)
+
+    def test_duplicate_policy_is_refused(self):
+        seal = site['POLICY']['seal']
+        page = seal(b'<head><meta charset="utf-8"></head>')
+        self.assertRaises(ValueError, seal, page)
+
+    def test_shortcuts_do_not_replace_originals(self):
+        self.assertEqual(len(site['SHORTCUTS']),8)
+        self.assertFalse(site['SHORTCUTS'].keys() & (old.keys() | rendered.keys()))
+        for raw in site['SHORTCUTS'].values():
+            self.assertIn(b'noindex,follow',raw)
+            self.assertIn(b'http-equiv="refresh"',raw)
+
+    def test_unique_paths_and_final_bytes(self):
+        public = json.loads((migration/'published.json').read_text())
+        originals = combine(old, taken, rendered)
+        self.assertEqual(set(public), {f for f in originals if f.endswith('.html')} | set(site['SHORTCUTS']))
+        self.assertTrue(all(public[n]!=originals.get(n) for n in public))
+
+    def test_archives_are_checked_without_extracting(self):
+        from tempfile import TemporaryDirectory
+        import zipfile
+        launch = runpy.run_path(str(root/'tools/site/launch.py'))
+        with TemporaryDirectory() as d:
+            z = Path(d)/'sample.zip'
+            with zipfile.ZipFile(z,'w') as w:
+                w.writestr('index.html',b'test')
+            self.assertRaises(ValueError,launch['check_zip'],z,{'index.html':launch['sha'](b'new')})
+            self.assertRaises(ValueError,launch['check_zip'],z,{})
+
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

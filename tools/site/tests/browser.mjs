@@ -599,7 +599,8 @@ try {
   const missing = await open('/a/b/z/', 360);
   assert.equal(missing.status,404);
   await fit(missing.page,'404');
-  assert.equal(await missing.page.locator('main a').count(),2);
+  assert.deepEqual(await missing.page.locator('main a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),
+                   ['/szukaj/','/search/','/pl/','/']);
   await missing.c.close();
   assert.deepEqual(errors,[]);
   console.log('404 and request policy OK');

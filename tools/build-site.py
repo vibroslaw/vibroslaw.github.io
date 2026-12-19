@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the bilingual pilot in isolation. No changes to DNS, Pages or the working tree."""
+"""Build the bilingual release in isolation. No changes to DNS, Pages or the working tree."""
 from __future__ import annotations
 
 import argparse
@@ -19,6 +19,8 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "tools/site"
+POLICY = runpy.run_path(str(SITE / "policy.py"))
+SHORTCUTS = POLICY["shortcuts"]()
 GATE = runpy.run_path(str(ROOT / "tools/prepare-release.py"))
 Blocked, digest = GATE["Blocked"], GATE["digest"]
 DOMAIN = "https://piotrlichwala.com"
@@ -167,6 +169,11 @@ def audit(root, rows, expected, source=ROOT):
     GATE["verify_output"](root, expected)
     require((root / "CNAME").read_text().strip() == urlsplit(DOMAIN).netloc, "Unexpected CNAME")
     pages = {route(k): Document(root / k) for k in expected if k.endswith(".html")}
+    for name, content in SHORTCUTS.items():
+        alias = pages[route(name)]
+        require(len(alias.refresh) == 1 and alias.refresh[0] in pages and not pages[alias.refresh[0]].refresh
+                and alias.canonical == [DOMAIN + alias.refresh[0]] and (root / name).read_bytes() == POLICY["seal"](content),
+                "Incorrect shortcut: " + name)
     canonical = Counter()
     checks = 0
     for row in rows:
@@ -193,7 +200,7 @@ def audit(root, rows, expected, source=ROOT):
     for url in ("/events/sydney-2026/", "/events/sydney-2026/screen/", "/events/sydney-2026/after/", "/events/sydney-2026/qr-pack/"):
         require("/assets/sydney-qr.svg" in pages[url].refs and
                 not any("api.qrserver.com" in ref for ref in pages[url].refs), "Sydney QR dependency: " + url)
-    new_pages = {route(name) for name in expected if MUSIC.fullmatch(name)}
+    new_pages = {route(name) for name in expected if MUSIC.fullmatch(name) and name not in SHORTCUTS}
     for url, lang in LANDINGS.items():
         old, current = Document(source / path(url)), pages[url]
         en = url.removesuffix("pl/") if lang == "pl" else url
@@ -283,7 +290,7 @@ def audit(root, rows, expected, source=ROOT):
     for item in sitemap:
         require(item.startswith(DOMAIN + "/") and pages[urlsplit(item).path].canonical == [item], "Non-canonical sitemap entry")
     discoverability(pages, sitemap)
-    print(f"Verified {len(rows)} existing + {len(new_pages)} new routes plus 404, {len(sitemap)} sitemap URLs, {checks} internal references, {len(expected)} files.")
+    print(f"Verified {len(rows)} existing + {len(new_pages)} new routes, {len(SHORTCUTS)} shortcuts plus 404, {len(sitemap)} sitemap URLs, {checks} internal references, {len(expected)} files.")
 
 
 def prepare_music(catalog):
@@ -321,8 +328,13 @@ def build(args):
     taken = ownership(rows, old)
     rendered = json.loads((SITE / "migration/rendered.json").read_text())
     expected = combine(old, taken, rendered)
+    require(not (SHORTCUTS.keys() & expected.keys()), "Shortcut collision")
+    protected = json.loads((SITE / "migration/published.json").read_text())
+    require(set(protected) == {p for p in expected if p.endswith(".html")} | set(SHORTCUTS),
+            "Published HTML inventory mismatch")
+    release = {**expected, **protected, ".nojekyll": digest(b"")}
     if args.verify:
-        audit(args.verify, rows, expected)
+        audit(args.verify, rows, release)
         return
     dest = args.out
     require(not dest.exists() and not dest.is_symlink() and ROOT not in dest.resolve().parents, "Choose a new path outside the checkout")
@@ -341,11 +353,20 @@ def build(args):
             target = ready / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile((output if name in rendered else legacy) / name, target)
-        audit(ready, rows, expected)
+        # Verify raw bytes before generating hashes for executable pages.
+        GATE["verify_output"](ready, expected)
+        for name, content in SHORTCUTS.items():
+            (ready / name).parent.mkdir(exist_ok=True, parents=True)
+            (ready / name).write_bytes(content)
+        for name in protected:
+            f = ready / name
+            f.write_bytes(POLICY["seal"](f.read_bytes()))
+        (ready / ".nojekyll").touch()
+        audit(ready, rows, release)
         if args.browser:
             subprocess.run(["node", "tests/browser.mjs", str(ready), str(args.browser.resolve())],
                            cwd=job / "renderer", check=True)
-            GATE["verify_output"](ready, expected)
+            GATE["verify_output"](ready, release)
         require(not dest.exists() and not dest.is_symlink(), "Destination exists")
         ready.rename(dest)
 

@@ -79,6 +79,6 @@
       </div>
     </section>
   </main>
-  <div class="no-print"><button class="print-btn" type="button" onclick="window.print()">Drukuj A4</button></div>
-</body>
+  <div class="no-print"><button class="print-btn" type="button" data-vh-print>Drukuj A4</button></div>
+<script>document.querySelector('[data-vh-print]').addEventListener('click',function(){window.print()})</script></body>
 </html>

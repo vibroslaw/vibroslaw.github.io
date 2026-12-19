@@ -196,3 +196,26 @@
   .top-line .modes button,.base-line .modes button{padding:.35rem .53rem}
 }
 .album-entry{position:absolute;top:-6rem}
+
+/* Keep the search field within reach on short, horizontal touch screens. */
+@media (orientation:landscape) and (min-width:35rem) and (max-width:64rem) and (max-height:33rem){
+  .foyer .entrance{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);align-items:center;gap:1rem;min-height:0;padding:1.35rem 0 1rem}
+  .foyer .backdrop{height:100%}
+  .foyer .backdrop img{object-position:74% 53%}
+  .foyer .backdrop:after{background:linear-gradient(90deg,#0c0a09e8,#0a0908ae 45%,transparent 72%)}
+  .foyer .screen-link{order:0;align-self:center;justify-self:end;margin:4rem 0 0;max-width:100%;padding:.6rem;gap:.6rem}
+  .foyer .screen-link i{width:2.35rem}
+  .foyer .screen-link span{font-size:1.2rem}
+  .foyer .opening{padding-top:0}
+  .foyer .opening h1{font-size:min(6.3vw,3.4rem);margin:.2em 0;line-height:.96}
+  .foyer .promise{font-size:.96rem;line-height:1.38}
+  .foyer .engraved{font-size:.65rem;letter-spacing:.14em;gap:.5rem}
+  .foyer .instant{margin-top:.85rem}
+  .foyer #instant{padding:.22rem .25rem .22rem .58rem;gap:.48rem}
+  .foyer #instant input{font-size:1rem;height:2.75rem}
+  .foyer #instant button{width:2.75rem;height:2.75rem}
+  .foyer .foyer-door{margin-top:.24rem}
+  .foyer .entry-links{margin-top:.15rem}
+}
+#suggestions{scroll-padding:.5rem;scrollbar-color:var(--gold) #17130f}
+@media(pointer:coarse){#suggestions a,#suggestions button{min-height:2.75rem}}
