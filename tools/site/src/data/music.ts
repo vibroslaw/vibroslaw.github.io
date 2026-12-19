@@ -83,6 +83,13 @@ if(new Set(urls).size!==urls.length)throw Error('Duplicate URL');
 const pair=(s:string)=>({pl:s,en:s});
 export const finalEn='“Polsko, trwaj” closes the fourth act, “Generations”, and the album “Niepodległa. Pamięć ma imiona”. After “Przekazanie”, one question returns. What will the next generation do with the memories it inherits?';
 export const index:Entry[]=[
+  {kind:'page',title:{pl:'Światy albumów',en:'Album worlds'},
+   aliases:['cinematic','swiaty albumow','worlds'],
+   path:{pl:routes.cinema.pl[1],en:routes.cinema.en[1]},info:{pl:'Osiem światów',en:'Eight worlds'}},
+  {kind:'page',title:pair('ASSYLUM'),aliases:['asylum'],path:{pl:'/swiaty/#assylum',en:'/worlds/#assylum'},
+   info:{pl:'Światy albumów · Prolog',en:'Album worlds · Prologue'}},
+  {kind:'page',title:{pl:'Między Wierszami',en:'Between the Lines'},aliases:['miedzy wierszami','between the lines'],
+   path:{pl:'/swiaty/#miedzy-wierszami',en:'/worlds/#miedzy-wierszami'},info:{pl:'Światy albumów · Prolog',en:'Album worlds · Prologue'}},
   {kind:'page',title:{pl:'Edukacja · Ludzie i źródła',en:'Education · People and sources'},
    aliases:['bohaterowie','postacie','biografie','lekcje','karty','quiz','historia','lessons','people','cards','sources','biographies'],
    path:{pl:routes.education.pl[1],en:routes.education.en[1]},info:{pl:'Lekcje i karty',en:'Lessons and cards'}},

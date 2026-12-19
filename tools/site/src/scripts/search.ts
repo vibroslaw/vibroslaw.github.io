@@ -6,7 +6,7 @@ const kind=pl?{series:'Seria',track:'Utwór',album:'Album',person:'Historia',pag
   {series:'Series',track:'Track',album:'Album',person:'History',page:'Page'};
 const safePath=(s:string)=>typeof s==='string'&&/^\/(?:[a-z0-9-]+\/)+$/.test(s);
 const valid=(s:Entry)=>!!s && typeof s.title?.[lang]==='string' && typeof s.info?.[lang]==='string'
-  && safePath(s.path?.[lang]) && Array.isArray(s.aliases) && s.aliases.every(v=>typeof v==='string')
+  && (safePath(s.path?.[lang])||(s.kind==='page'&&/^\/(?:worlds|swiaty)\/#(?:assylum|miedzy-wierszami)$/.test(s.path?.[lang]))) && Array.isArray(s.aliases) && s.aliases.every(v=>typeof v==='string')
   && (s.related??[]).every(v=>typeof v==='string') && (!s.cover||/^[a-z0-9-]+$/.test(s.cover)) && Object.hasOwn(kind,s.kind);
 export function initSearch(){
   const dialog=document.querySelector<HTMLDialogElement>('#search')!;

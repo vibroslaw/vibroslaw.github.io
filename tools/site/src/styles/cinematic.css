@@ -1,43 +1,113 @@
-/* Fetched only on an explicit Cinematic choice when the scene is on screen. */
-[data-mode="cinematic"] .stage{background:#110d09}
-[data-mode="cinematic"] .fine{filter:contrast(1.04) saturate(1.12)}
-[data-mode="cinematic"] .light{background:radial-gradient(ellipse at 68% 46%,#ffc35b22,transparent 48%);mix-blend-mode:screen}
-@media (prefers-reduced-motion:no-preference){
-  [data-motion="full"] .light{animation:lamp 10s ease-in-out infinite alternate}
-  [data-motion="full"] .fine{animation:resolve-frame .45s var(--ease) both}
-  [data-motion="full"] .scene{animation:approach 19s ease-in-out infinite alternate}
-  [data-motion="full"] .signature{animation:ink .65s var(--ease) both}
-  .motes{position:absolute;inset:0}
-  .motes i{position:absolute;display:block;width:2px;height:2px;border-radius:50%;background:#ffe7ac;box-shadow:0 0 6px 1px #ffc56c77;animation:float-up 11s ease-in-out infinite}
-  .motes i:nth-child(3n){height:3px;width:3px;filter:blur(1px)}
-  [data-mode="cinematic"][data-motion="full"] .choice img{transition:transform .65s var(--ease)}
-  [data-mode="cinematic"][data-motion="full"] .choice:is(:focus-visible,:hover) img{transform:scale(1.055)}
+/* This sheet is requested only after selecting Cinematic. */
+:root[data-mode=cinematic]{--film-ease:cubic-bezier(.18,.73,.23,1);--camera-x:0px;--camera-y:0px;--light-x:54%;--film-rx:0deg;--film-ry:0deg;--film-lift:0px}
+[data-mode=cinematic] .stage{background:#110d09}
+[data-mode=cinematic] .fine{filter:contrast(1.04) saturate(1.12)}
+[data-mode=cinematic] .light{background:radial-gradient(ellipse at var(--light-x) 34%,#ffd09739,transparent 54%);mix-blend-mode:screen}
+[data-mode=cinematic] .foyer .light{background:radial-gradient(ellipse at 74% 50%,#ffd68b50,transparent 37%)}
+[data-mode=cinematic] .screen-link i{box-shadow:0 0 1.25rem #f5b45b40,inset 0 0 1rem #ffc57240}
+[data-mode=cinematic] .scene .motes{position:absolute;inset:0;display:block;pointer-events:none;width:100%;height:100%;z-index:2}
+[data-mode=cinematic] .scene .panel-plate{display:block;position:absolute;inset:0 auto 0 0;height:100%;width:100%;min-width:0;object-position:var(--film-crop);object-fit:cover;pointer-events:none;z-index:0;opacity:.85;mask-image:linear-gradient(90deg,transparent 6%,#000 45%,#000 60%,transparent 100%)}
+[data-mode=cinematic] .reel .scene .panel-plate{left:10%;width:80%;opacity:.93}
+[data-mode=cinematic] .scene:has(.panel-plate)>.still-frame,[data-mode=cinematic] .scene:has(.panel-plate)>[data-photo],[data-mode=cinematic] .music-scene[data-art]:has(.panel-plate)>img:not(.panel-plate){opacity:0}
+[data-mode=cinematic] .record-hero[data-land] .music-scene,[data-mode=cinematic] .record-room .scene{background:radial-gradient(ellipse at 68% 33%,var(--film-dye),transparent 73%),var(--film-ink);background-blend-mode:normal}
+[data-mode=cinematic] .record-hero[data-land] .soundstage:after,[data-mode=cinematic] .record-room .backdrop:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--film-ink),rgba(var(--film-ink-rgb),.83) 33%,transparent 72%),linear-gradient(0deg,var(--film-ink),transparent 40%,rgba(var(--film-ink-rgb),.42))}
+[data-mode=cinematic] .record-hero[data-land] .music-scene[data-art]:after{display:none}
+[data-mode=cinematic] .record-hero[data-land] :is(.album-title,.text-link,.stamp),[data-mode=cinematic] .record-hero[data-land] .record-info h1{text-shadow:0 2px 19px #000b}
+[data-mode=cinematic] [data-land] :is(.chapters,.stamp,.deck,.top-line,.take-copy,.art-label){text-shadow:0 1px 8px #000,0 3px 24px #000b}
+[data-mode=cinematic] .reel .take-actions .open-album{text-shadow:none}
+[data-mode=cinematic] [data-land] .light{background:radial-gradient(ellipse at var(--light-x) 27%,color-mix(in srgb,var(--film-glow,#f3bf75) 24%,transparent),transparent 39%);opacity:.85}
+[data-mode=cinematic] [data-land=sztab] .panel-plate{filter:grayscale(.27) sepia(.22)}
+[data-mode=cinematic] [data-land=sztab-ii] .panel-plate,[data-mode=cinematic] [data-land=assylum] .panel-plate,[data-mode=cinematic] [data-land=unbroken] .panel-plate{mix-blend-mode:luminosity}
+[data-mode=cinematic] [data-land=quod-manet] .panel-plate{filter:sepia(.3) saturate(1.4)}
+[data-mode=cinematic] .take[data-key=rap-ort-prawda-sumienia] h2{letter-spacing:-.023em}
+[data-mode=cinematic] .take:is([data-key=sztab],[data-key=sztab-ii],[data-key=unbroken]) h2{font-family:var(--brand);letter-spacing:.03em}
+[data-mode=cinematic] .take[data-key=unbroken] h2{font-size:min(6.13vw,6.68rem);letter-spacing:.025em}
+[data-mode=cinematic] .take[data-key=assylum] h2{font-family:var(--body);font-weight:300;letter-spacing:.104em}
+[data-mode=cinematic] .take[data-key=miedzy-wierszami] h2{font-style:italic}
+[data-mode=cinematic] .reel .modes [aria-pressed=true],[data-mode=cinematic] [data-land] .modes [aria-pressed=true]{background:var(--film-gold,#ebcc92);color:#21190f;text-shadow:none}
+[data-mode=cinematic] .reel .modes{border-color:color-mix(in srgb,var(--film-gold) 55%,transparent)}
+[data-mode=cinematic] .reel .reel-sleeve,[data-mode=cinematic] .reel .book-art{transform-origin:45% 56%;transform:translateY(var(--film-lift)) rotateX(calc(2deg + var(--film-rx))) rotateY(calc(-10deg + var(--film-ry))) rotateZ(-1.4deg)}
+[data-mode=cinematic] .reel .folio{transform-style:preserve-3d;transform:translateZ(5px);box-shadow:-.14rem 0 #8a755c,-.38rem .07rem #17120d,2px 5px #0d0c0b,1rem .5rem 1.8rem #0009,0 1rem 3.2rem #0006}
+[data-mode=cinematic] .exhibit-object:after{height:22%;bottom:-21%;transform:rotate(-1deg);background:radial-gradient(ellipse,#000 18%,#0006 48%,transparent 70%)}
+[data-mode=cinematic] .reel .folio:before,[data-mode=cinematic] .sleeve .cover:before,[data-mode=cinematic] .jacket:before{position:absolute;content:"";inset:0;background:linear-gradient(115deg,transparent calc(var(--light-x) - 35%),#fff4d226 calc(var(--light-x) - 15%),#fff6eb10 calc(var(--light-x) - 7%),transparent calc(var(--light-x) + 3%));mix-blend-mode:screen;z-index:2;pointer-events:none}
+[data-mode=cinematic] .reel .book-art{transform:translateY(var(--film-lift)) rotateX(var(--film-rx)) rotateY(calc(-11deg + var(--film-ry))) rotateZ(-2deg)}
+[data-mode=cinematic] .reel .exhibit-object:focus-visible{outline-offset:8px}
+[data-mode=cinematic] .sleeve,[data-mode=cinematic] .jacket{transform:perspective(82rem) rotateY(calc(-6deg + var(--film-ry))) rotateX(var(--film-rx)) translateY(var(--film-lift));filter:drop-shadow(0 1.6rem 1.2rem #000b)}
+[data-mode=cinematic] .cover{overflow:hidden}
+[data-mode=cinematic] [data-land] .disc div{background:radial-gradient(circle,#12110e 3%,#dcc389 4%,var(--film-dye) 6% 55%,#cab88e 56% 58%,var(--film-dye) 59%)}
+[data-mode=cinematic] .disc div:after{content:"VH";position:absolute;inset:13% 0 auto;color:var(--film-gold,#f7deb4);font:1.2rem var(--brand);text-align:center}
+[data-mode=cinematic] [data-land] .chapters a:hover,[data-mode=cinematic] [data-land] .record-info .album-title,[data-mode=cinematic] [data-land] .stream-head span{color:var(--film-gold)}
+[data-mode=cinematic] [data-land] .stream-services [data-service=youtube]{background:var(--film-gold);border-color:var(--film-gold)}
+[data-mode=cinematic] [data-land] .stream-services [data-service=youtube] path{fill:var(--film-gold)}
+[data-mode=cinematic] .reel .art-label{color:#f7ecdf}
+[data-mode=cinematic] .reel .wax{right:-2%}
+[data-mode=cinematic] .reel .take-actions .open-album{box-shadow:0 6px 28px #0003,inset 0 1px 0 #fff8}
+[data-mode=cinematic] .reel .take-actions .open-album:hover{background:#fff3d7}
+[data-mode=cinematic] .art-room[open]{background:linear-gradient(120deg,var(--film-ink),#100f0d 70%)}
+[data-mode=cinematic] .art-panel{background:radial-gradient(ellipse at 25% 30%,var(--film-dye),transparent 85%)}
+[data-mode=cinematic] .reel .art-panel img{box-shadow:0 1rem 3rem #0009}
+@media(prefers-reduced-motion:no-preference){
+ [data-mode=cinematic][data-motion=full] .light{animation:lamp 12s ease-in-out infinite alternate}
+ [data-motion=full] .fine{animation:resolve-frame .45s var(--ease) both}
+ [data-motion=full] .scene>.panel-plate{animation:plate-in .88s var(--film-ease) both,slow-pan 28s ease-in-out infinite alternate}
+ [data-motion=full] .scene>.past-frame{animation:plate-out .67s ease-in both}
+ [data-motion=full] .scene:not(:has(.panel-plate)):not(.reel .scene){animation:approach 23s ease-in-out infinite alternate}
+ [data-motion=full] .signature{animation:ink .76s var(--ease) both}
+ [data-motion=full] :is(.choice img,.panel img,.cuts img,.shelf a img){transition:transform .72s var(--ease),opacity .35s ease,filter .45s ease}
+ [data-motion=full] :is(.choice,.panel,.cuts a,.shelf a):is(:focus-visible,:hover) img{transform:scale(1.052)}
+ [data-motion=full] .disc,[data-motion=full] .reel .wax{animation:record-out 1.45s var(--ease) both}
+ [data-motion=full] .disc div,[data-motion=full] .wax-label{animation:turn 23s linear infinite}
+ [data-motion=full] .spotlight:not([hidden]) .jacket,[data-motion=full] .record .sleeve{animation:sleeve-in .92s var(--film-ease) backwards}
+ [data-motion=full] .spotlight:not([hidden]) .promise,[data-motion=full] .record-info h1{animation:dialogue .84s var(--ease) backwards}
+ [data-motion=full] .foyer .opening{animation:dialogue .65s var(--ease) backwards}
+ [data-motion=full] .foyer .scene{animation:through 27s ease-in-out infinite alternate}
+ [data-motion=full] .reel{transition:background-color .75s;--sense:1}
+ [data-motion=full] .reel[data-direction="-1"]{--sense:-1}
+ [data-motion=full] .take:not([hidden]) .exhibit-object{animation:arrive .94s var(--film-ease) both}
+ [data-motion=full] .take:not([hidden]) .take-copy>*{animation:dialogue .72s var(--film-ease) backwards}
+ [data-motion=full] .take:not([hidden]) h2{animation-delay:.035s}
+ [data-motion=full] .take:not([hidden]) .take-sub{animation-delay:.085s}
+ [data-motion=full] .take:not([hidden]) .take-story{animation-delay:.125s}
+ [data-motion=full] .take:not([hidden]) .take-actions{animation-delay:.18s}
+ [data-motion=full] .art-room[open]{animation:art-in .44s var(--film-ease) backwards}
+ [data-motion=full] .art-panel img{transition:transform .38s var(--ease)}
+ [data-motion=full] .open-album svg{transition:translate .3s var(--ease)}
+ [data-motion=full] .open-album:hover svg{translate:3px}
+ [data-motion=full] .reel-mat:before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse,transparent 53%,#0003)}
+ [data-motion=full] .folio:after{background:linear-gradient(90deg,#fff4 0,#0005 1%,#fff3 1.35%,transparent 1.65%),linear-gradient(125deg,transparent 27%,#fff4d71e 41%,transparent 55%);background-size:100% 100%,275% 100%;animation:shine 12s ease-in-out infinite}
 }
-@keyframes lamp{from{opacity:.5;transform:translateX(-2%)}to{opacity:1;transform:translateX(2%)}}
+[data-live=false] :is(.scene,.scene *,.wax-label,.sleeve *,.folio:after),html:has(dialog[open]) :is(.scene,.scene *,.wax-label,.sleeve *,.folio:after){animation-play-state:paused!important}
+[data-render=economy] :is(.scene,.scene>.panel-plate,.light,.folio:after){animation:none!important}
+@keyframes lamp{from{opacity:.62}to{opacity:.97}}
 @keyframes ink{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes approach{from{scale:1}to{scale:1.037}}
-@keyframes resolve-frame{from{opacity:0}to{opacity:1}}
-@keyframes float-up{0%{transform:translate3d(-8px,2rem,0);opacity:0}35%{opacity:.66}100%{transform:translate3d(18px,-4rem,0);opacity:0}}
-[data-mode="cinematic"] .sleeve{filter:drop-shadow(0 1.6rem 1.2rem #000b) drop-shadow(-.1rem .1rem 1.7rem #e28c342c)}
-[data-mode="cinematic"] .disc{translate:2% 0}
-[data-mode="cinematic"] .cover{overflow:hidden}
-@media(prefers-reduced-motion:no-preference){
- [data-motion="full"] .disc{animation:record-out 1.5s var(--ease) both}
- [data-motion="full"] .disc div{animation:turn 14s linear infinite}
- [data-motion="full"] .cover:before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 34%,#ffda851c,transparent 62%);animation:shine 11s ease-in-out infinite}
-}
-@keyframes record-out{from{translate:-22% 0}to{translate:2% 0}}
-@keyframes shine{0%,50%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
+@keyframes through{from{scale:1;translate:0}to{scale:1.078;translate:-.7% 1%}}
+@keyframes resolve-frame{from{opacity:0}}
+@keyframes plate-in{from{opacity:.2;scale:1.052;translate:calc(var(--sense,1)*1.45%) 0}}
+@keyframes plate-out{to{opacity:0;scale:1.08;translate:calc(var(--sense,1)*-1.65%) 0}}
+@keyframes slow-pan{from{transform:translate(var(--camera-x),var(--camera-y)) scale(1.03)}to{transform:translate(var(--camera-x),var(--camera-y)) scale(1.095)}}
+@keyframes record-out{from{translate:-27% 0}to{translate:1.2% 0}}
 @keyframes turn{to{rotate:1turn}}
-[data-mode="cinematic"] .backdrop img{filter:saturate(1.1) contrast(1.045)}
-[data-mode="cinematic"] .foyer .light{background:radial-gradient(ellipse at 74% 50%,#ffcf7e42,transparent 37%)}
-[data-mode="cinematic"] .screen-link i{box-shadow:0 0 1.25rem #f5b45b40,inset 0 0 1rem #ffc57240}
-@media(prefers-reduced-motion:no-preference){
- [data-motion="full"] .foyer .scene{animation:through 23s ease-in-out infinite alternate}
- [data-motion="full"] .panel img{transition:transform .95s var(--ease)}
- [data-motion="full"] .panel:is(:focus-visible,:hover) img{transform:scale(1.06)}
- [data-motion="full"] .spotlight:not([hidden]) .jacket{animation:reveal .85s var(--ease) both}
- [data-motion="full"] .backdrop img:not([hidden]){animation:resolve-frame .7s ease-out}
+@keyframes shine{0%,30%{background-position:0 0,120% 0}78%,100%{background-position:0 0,-32% 0}}
+@keyframes dialogue{from{opacity:.12;translate:0 15px}}
+@keyframes sleeve-in{from{opacity:.42;translate:4% 0;rotate:1.8deg}}
+@keyframes arrive{from{opacity:.18;translate:calc(var(--sense,1)*9%) 0;rotate:calc(var(--sense,1)*2.5deg);scale:.94}}
+@keyframes art-in{from{opacity:0;translate:0 1.2rem;scale:.99}}
+@media(max-width:47rem){
+ [data-mode=cinematic] .reel .scene .panel-plate,[data-mode=cinematic] .record-hero .scene .panel-plate,[data-mode=cinematic] .record-room .scene .panel-plate{left:0;width:100%;height:68%;mask-image:linear-gradient(black 35%,transparent 99%)}
+ [data-mode=cinematic] .take[data-key=unbroken] h2{font-size:clamp(2rem,10.7vw,4.5rem)}
+ [data-mode=cinematic] .take[data-key=assylum] h2{font-size:clamp(2rem,10.7vw,4.5rem)}
+ [data-mode=cinematic] .record-hero[data-land] .soundstage:after,[data-mode=cinematic] .record-room .backdrop:after{background:linear-gradient(0deg,var(--film-ink) 0%,rgba(var(--film-ink-rgb),.88) 42%,transparent 75%,rgba(var(--film-ink-rgb),.52))}
+ [data-mode=cinematic] .exhibit-object:after{height:11%;bottom:-9%}
+ [data-mode=cinematic] .reel .reel-sleeve{transform:translateY(var(--film-lift)) rotateX(2deg) rotateY(-7deg) rotateZ(-1deg)}
 }
-@keyframes through{from{scale:1;translate:0}to{scale:1.09;translate:-.7% 1%}}
-@keyframes reveal{from{opacity:.55;transform:perspective(60rem) rotateY(-10deg) translateX(2%)}to{opacity:1;transform:none}}
+@media(forced-colors:active){.scene .motes,.scene .panel-plate{display:none!important}}
+/* Independent entry animation. Does not require the previous document to participate. */
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ [data-mode=cinematic][data-motion=full][data-render=adaptive] main:before{
+   content:"";position:fixed;pointer-events:none;z-index:8;inset:0;opacity:0;
+   background:linear-gradient(90deg,#100c08,#211810,#100c08);
+   animation:open-gate .64s cubic-bezier(.22,.79,.21,1) backwards
+ }
+}
+@keyframes open-gate{0%{clip-path:inset(0);opacity:.83}46%{opacity:.44}100%{clip-path:inset(50% 0);opacity:0}}

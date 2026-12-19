@@ -1,97 +1,157 @@
-// Share explicit preferences with existing pages, without writing on a first visit.
+// Lite loads no film engine. All playback, search and teaching features remain independent.
+type Device=Navigator & {deviceMemory?:number;connection?:{saveData?:boolean;effectiveType?:string}};
 export function initScene() {
-  const scene = document.querySelector<HTMLElement>('.scene');
-  if (!scene) return;
-  const root = document.documentElement;
-  const controls = document.querySelector<HTMLElement>('.mode')!;
-  const choices = controls.querySelectorAll<HTMLButtonElement>('button[data-pick]');
-  const quiet = document.querySelector<HTMLInputElement>('#quiet')!;
-  const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const visible = 'IntersectionObserver' in window;
-  let inView = !visible;
-  let film = false;
-  let reduce = false;
-  let style: HTMLLinkElement | undefined;
-  let hi: HTMLImageElement | undefined;
-  let specks: HTMLDivElement | undefined;
-
-  function read(key: string, fallback: boolean) {
-    try { return (localStorage.getItem(key) ?? String(fallback)) === 'true'; }
-    catch { return fallback; }
+  const surface=document.querySelector<HTMLElement>('.scene');
+  if(!surface)return;
+  const scene=surface;
+  const html=document.documentElement;
+  const controls=document.querySelector<HTMLElement>('.mode')!;
+  const choices=controls.querySelectorAll<HTMLButtonElement>('[data-pick]');
+  const quiet=document.querySelector<HTMLInputElement>('#quiet')!;
+  const pause=controls.querySelector<HTMLButtonElement>('[data-freeze]')!;
+  const media=matchMedia('(prefers-reduced-motion: reduce)');
+  const pl=html.lang==='pl';
+  const cap=navigator as Device;
+  const limited=!!(cap.connection?.saveData||cap.connection?.effectiveType?.includes('2g'));
+  const low=limited||(cap.deviceMemory??8)<4||(cap.hardwareConcurrency??8)<4;
+  const stage=scene.closest<HTMLElement>('[data-land]');
+  const key=()=>stage?.dataset.land??'';
+  const contact=!scene.classList.contains('music-scene');
+  let inView=!('IntersectionObserver' in window);
+  let film=html.dataset.mode==='cinematic',reduce=false,retired=false;
+  let css:HTMLLinkElement|undefined;
+  let details:HTMLImageElement|undefined;
+  let script:HTMLScriptElement|undefined;
+  let motes:HTMLCanvasElement|undefined;
+  let picture:HTMLImageElement|undefined,pending:HTMLImageElement|undefined;
+  let requested='';
+  const notify=()=>window.dispatchEvent(new Event('vh:mode'));
+  function read(k:string,fallback:boolean){
+    try{return (localStorage.getItem(k)??String(fallback))==='true'}catch{return fallback}
   }
-  function save(key: string, value: boolean) {
-    try { localStorage.setItem(key, String(value)); } catch { /* current page only */ }
+  function save(k:string,v:boolean){
+    try{localStorage.setItem(k,String(v))}catch{/* stay local to this document */}
   }
-  function release() {
-    hi?.remove(); hi = undefined;
-    specks?.remove(); specks = undefined;
-    style?.remove(); style = undefined;
+  function stop(){
+    motes?.remove();motes=undefined;
+    scene.style.removeProperty('--lens');
+    notify();
   }
-  function update() {
-    const still = reduce || media.matches;
-    quiet.checked = still;
-    quiet.disabled = media.matches;
-    document.getElementById('motion-note')!.hidden = !media.matches;
-    root.dataset.motion = still ? 'still' : 'full';
-    root.dataset.mode = film ? 'cinematic' : 'lite';
-    for (const b of choices) b.setAttribute('aria-pressed', String(root.dataset.mode === b.dataset.pick));
-    if (!film || !inView || document.hidden) return release();
-
-    if (!style) {
-      style = document.createElement('link');
-      style.rel = 'stylesheet';
-      style.href = '/vh/cinematic.css';
-      document.head.append(style);
-    }
-    if (!hi && !scene!.classList.contains('music-scene')) {
-      const photo = new Image();
-      hi = photo;
-      photo.className = 'fine';
-      photo.alt = '';
-      photo.decoding = 'async';
-      photo.onload = () => {
-        if (hi === photo) scene!.insertBefore(photo, scene!.querySelector('.signature'));
-      };
-      photo.src = window.innerWidth > 800 ? '/public/assets/heroes/contact-hero.webp' : '/vh/letter.webp';
-    }
-    if (still) { specks?.remove(); specks = undefined; }
-    else if (!specks) {
-      specks = document.createElement('div');
-      specks.className = 'motes';
-      for (let i = 0; i < (window.innerWidth > 800 ? 22 : 12); i++) {
-        const fleck = document.createElement('i');
-        fleck.style.cssText = 'left:' + (20 + (i*29)%72) + '%;top:' + (8 + (i*31)%74)
-          + '%;animation-delay:-' + (i*1.7)%11 + 's;animation-duration:' + (8+i%6) + 's';
-        specks.append(fleck);
+  function clear(){
+    stop();
+    details?.remove();details=undefined;
+    if(pending)pending.onload=null;
+    pending=undefined;requested='';
+    picture?.remove();picture=undefined;
+    scene.querySelectorAll('.past-frame').forEach(el=>el.remove());
+  }
+  function paint(){
+    const land=key();
+    if(!land||land==='portal')return;
+    // Only named project images. No query string is ever used as a file path.
+    if(!/^(niepodlegla|rap-ort-prawda-sumienia|sztab|sztab-ii|unbroken|quod-manet|miedzy-wierszami|assylum)$/.test(land))return;
+    const size=low||innerWidth<=600?'frame':'film';
+    const src='/vh/'+size+'-'+land+'.webp';
+    if(src===requested)return;
+    if(pending)pending.onload=null;
+    requested=src;
+    const img=new Image();
+    pending=img;
+    img.alt='';img.decoding='async';
+    img.className='panel-plate';
+    img.onload=()=>{
+      if(img!==pending||!film)return;
+      const old=picture;
+      scene.querySelectorAll('.past-frame').forEach(el=>el.remove());
+      if(old){
+        if(html.dataset.motion==='full'){
+          old.classList.add('past-frame');
+          window.setTimeout(()=>old.remove(),790);
+        }else old.remove();
       }
-      scene!.append(specks);
+      scene.insertBefore(img,scene.querySelector('.light'));
+      picture=img;pending=undefined;
+    };
+    img.onerror=()=>{if(pending===img){pending=undefined;picture?.remove();picture=undefined;requested=''}};
+    img.src=src;
+  }
+  function update(){
+    const still=media.matches||reduce;
+    quiet.checked=still;quiet.disabled=media.matches;
+    pause.hidden=!film||media.matches;
+    pause.title=still?(pl?'Wznów ruch':'Resume motion'):(pl?'Wstrzymaj ruch':'Pause motion');
+    pause.setAttribute('aria-label',pause.title);
+    document.getElementById('motion-note')!.hidden=!media.matches;
+    html.dataset.motion=still?'still':'full';
+    html.dataset.mode=film?'cinematic':'lite';
+    html.dataset.render=film?(low?'economy':'adaptive'):'off';
+    for(const b of choices)b.setAttribute('aria-pressed',String(html.dataset.mode===b.dataset.pick));
+    if(!film){
+      clear();css?.remove();css=undefined;
+      html.removeAttribute('data-live');
+      return;
     }
+    const live=inView&&!document.hidden&&!retired;
+    html.dataset.live=String(live);
+    if(!live){stop();return}
+    if(!css){
+      css=document.createElement('link');
+      css.rel='stylesheet';css.href='/vh/cinematic.css';
+      document.head.append(css);
+    }
+    if(!details&&contact&&!limited){
+      const hi=new Image();details=hi;
+      hi.className='fine';hi.alt='';hi.decoding='async';
+      hi.onload=()=>{if(details===hi)scene.insertBefore(hi,scene.querySelector('.signature'))};
+      hi.src=innerWidth>800&&!low?'/public/assets/heroes/contact-hero.webp':'/vh/letter.webp';
+    }
+    paint();
+    if(still){
+      scene.querySelectorAll('.past-frame').forEach(el=>el.remove());
+      stop();return;
+    }
+    if(!motes){
+      motes=document.createElement('canvas');
+      motes.className='motes';
+      motes.setAttribute('aria-hidden','true');
+      scene.append(motes);
+    }
+    if(!script){
+      const engine=document.createElement('script');script=engine;
+      engine.type='module';engine.src='/vh/projector.js';
+      engine.onload=notify;
+      engine.onerror=()=>{engine.remove();script=undefined};
+      document.head.append(engine);
+    }
+    notify();
   }
-  function refresh() {
-    film = read('siteCinematicMode', film);
-    reduce = read('siteReducedMotion', reduce);
+  function refresh(){
+    film=read('siteCinematicMode',film);reduce=read('siteReducedMotion',reduce);
     update();
   }
-  choices.forEach(b => b.addEventListener('click', () => {
-    film = b.dataset.pick === 'cinematic';
-    save('siteCinematicMode', film);
-    update();
-  }));
-  quiet.addEventListener('change', () => {
-    reduce = quiet.checked;
-    save('siteReducedMotion', reduce);
-    update();
-  });
-  if (visible) new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting;
-    update();
+  for(const button of choices)button.onclick=()=>{
+    film=button.dataset.pick==='cinematic';save('siteCinematicMode',film);update();
+  };
+  pause.onclick=()=>{reduce=!reduce;save('siteReducedMotion',reduce);update()};
+  quiet.onchange=()=>{reduce=quiet.checked;save('siteReducedMotion',reduce);update()};
+  if('IntersectionObserver' in window)new IntersectionObserver(([row])=>{
+    inView=row.isIntersecting;update();
   }).observe(scene.parentElement!);
-  document.addEventListener('visibilitychange', update);
-  window.addEventListener('pagehide', release);
-  window.addEventListener('pageshow', refresh);
-  window.addEventListener('storage', refresh);
-  media.addEventListener('change', update);
+  let change=0;
+  window.addEventListener('resize',()=>{
+    clearTimeout(change);
+    change=window.setTimeout(()=>{if(film&&inView&&!document.hidden)paint()},190);
+  });
+  window.addEventListener('vh:land',update);
+  document.addEventListener('visibilitychange',update);
+  window.addEventListener('pagehide',()=>{retired=true;update()});
+  window.addEventListener('pageshow',()=>{retired=false;refresh()});
+  window.addEventListener('storage',e=>{
+    if(e.key===null){film=false;reduce=false}
+    if(!e.key||['siteCinematicMode','siteReducedMotion'].includes(e.key))refresh();
+  });
+  media.addEventListener('change',update);
   refresh();
-  controls.hidden = false;
-  document.querySelector<HTMLElement>('.preferences')!.hidden = false;
+  controls.hidden=false;
+  document.querySelector<HTMLElement>('.preferences')!.hidden=false;
 }

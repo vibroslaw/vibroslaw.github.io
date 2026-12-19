@@ -491,6 +491,61 @@ try {
     console.log('Player opt-in, isolated embeds, source cards, PL/EN save, reset and filters OK');
   }
 
+  for(const [path,width] of [['/swiaty/',390],['/worlds/',1440]]){
+    const {page:p,c,requests}=await open(path,width,{hasTouch:true});
+    await fit(p,path);
+    await audit(p);
+    const all=await p.locator('[data-cut]').evaluateAll(links=>links.map(a=>a.dataset.cut));
+    assert.equal(new Set(all).size,8);
+    assert.equal(await p.locator('.art-notes li a').count(),87);
+    assert.equal(await p.locator('iframe,video,audio').count(),0);
+    assert(!requests.some(r=>/projector\.js|cinematic\.css|\/vh\/film-/.test(r)));
+    assert.equal(await p.evaluate(()=>localStorage.length),0);
+    await p.click('[data-pick=cinematic]');
+    await p.waitForSelector('.motes[data-quality]');
+    await p.waitForSelector('.panel-plate');
+    await p.click('[data-tour]');
+    assert.equal(await p.getAttribute('[data-tour]','aria-pressed'),'true');
+    await p.keyboard.press('ArrowRight');
+    assert.equal(await p.getAttribute('[data-tour]','aria-pressed'),'false');
+    assert.equal(await p.getAttribute('.take:visible','id'),all[1]);
+    for(const id of all){
+      await p.click('[data-cut="'+id+'"]');
+      assert.equal(await p.getAttribute('.take:visible','id'),id);
+      assert.equal(await p.locator('canvas.motes').count(),1);
+      assert.equal(await p.getAttribute('.reel','data-land'),id);
+      assert((await p.getAttribute('.langs a:not([aria-current])','href')).endsWith('#'+id));
+      await fit(p,path+id);
+    }
+    await p.click('[data-turn="1"]');
+    assert.equal(await p.getAttribute('.take:visible','id'),all[0]);
+    await p.click('[data-freeze]');
+    assert.equal(await p.locator('canvas').count(),0);
+    await p.waitForTimeout(160);
+    await audit(p);
+    await p.click('.take:visible [data-inspect]');
+    assert.equal(await p.locator('.art-room li:visible').count(),17);
+    await p.click('[data-zoom]');
+    await p.waitForSelector('.magnify');
+    await p.keyboard.press('Escape');
+    await p.waitForSelector('.art-room',{state:'hidden'});
+    assert.equal(await p.locator('[data-inspect]:focus').count(),1);
+    await p.click('[data-freeze]');
+    await p.waitForSelector('canvas[data-quality]');
+    await p.emulateMedia({reducedMotion:'reduce'});
+    await p.waitForSelector('[data-motion=still]');
+    assert.equal(await p.locator('canvas,[data-tour]:visible').count(),0);
+    await p.click('[data-pick=lite]');
+    assert.equal(await p.locator('canvas,.panel-plate,link[href*="cinematic.css"]').count(),0);
+    await c.close();
+    const plain=await open(path,320,{javaScriptEnabled:false});
+    assert.equal(await plain.page.locator('.take:visible').count(),8);
+    await fit(plain.page,path+' no scripts');
+    await plain.c.close();
+    console.log(path,'cinema, lite, motion, deep links, covers and keyboard OK');
+  }
+
+
   const missing = await open('/a/b/z/', 360);
   assert.equal(missing.status,404);
   await fit(missing.page,'404');

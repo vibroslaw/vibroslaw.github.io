@@ -24,12 +24,12 @@ const world=a.world==='raport'?routes.raport:a.world==='sztab'?routes.sztab:unde
 const selected=song?.media;
 const story=!song&&a.path?guide(a.key):undefined;
 ---
-<section class="record-hero" aria-labelledby="name">
+<section class="record-hero" data-land={a.path?a.key:undefined} aria-labelledby="name">
   <Desk {lang} photo={story?.photo}/>
   <div class="wrap record">
     <div class="sleeve" aria-hidden="true">
       <div class="disc"><div></div></div>
-      <div class="cover"><img alt="" fetchpriority="high" width="640" height="640" src={a.cover}/></div>
+      <div class="cover"><picture><source media="(max-width: 600px)" srcset={a.cover.replace('/vh/c-','/vh/lite-')}/><img alt="" fetchpriority="high" width="640" height="640" src={a.cover}/></picture></div>
     </div>
     <div class="record-info">
       <p class="overline cue"><i></i>{format}{song?.act&&<><b>◆</b>{actLabel(song.act,lang)}</>}</p>
@@ -42,6 +42,7 @@ const story=!song&&a.path?guide(a.key):undefined;
   </div>
   <nav class="wrap chapters" aria-label={pl?'Na tej stronie':'On this page'}>
     {a.world==='raport'&&<a href={routes.listening[lang][1]+(song?'#rap-ort-'+pad(song.position):'')}><Icon name="book" size={16}/>{pl?'Przewodnik po albumie':'Listening guide'}</a>}
+    {a.path&&<a class="cinema-door" href={routes.cinema[lang][1]+'#'+a.key}><Icon name="orbit" size={18}/>{pl?'Światy albumów':'Album worlds'}</a>}
     {story&&<a href="#listen-guide">{pl?'Od czego zacząć':'Where to start'}</a>}
     {intro&&<a href="#about">{pl?'O utworze':'About this track'}</a>}
     {person&&<a href="#story">{pl?'Postać':'History'}</a>}

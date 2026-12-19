@@ -1,0 +1,110 @@
+---
+import Site from './Site.astro';
+import {worldsFor} from '../data/worlds';
+import {labels,routes,type Lang} from '../data/site';
+import {time,pad} from '../data/music';
+import Mode from '../components/Mode.astro';
+import Icon from '../components/Icon.astro';
+import '../styles/worlds.css';
+interface Props {lang:Lang}
+const {lang}=Astro.props;
+const pl=lang==='pl', t=labels[lang];
+const pair={pl:routes.cinema.pl[1],en:routes.cinema.en[1]};
+const worlds=worldsFor(lang);
+const title=routes.cinema[lang][0];
+const description=pl?'Sześć okładek, dwa prologi. Odkryj muzyczne światy VIBROSŁAWA, zajrzyj do środka albumu i przejdź prosto do utworu.':'Six covers and two prologues. Explore VIBROSŁAW’s musical worlds, look inside an album and choose a track.';
+const entity={'@type':'ItemList',name:title,numberOfItems:worlds.length,itemListElement:worlds.map((w,i)=>({
+  '@type':'ListItem',position:i+1,name:w.name,url:new URL(pair[lang]+'#'+w.key,Astro.site).href
+}))};
+---
+<Site {lang} page="music" title={title+' — VIBROSŁAW · Veritas Humanum'} {description} {pair} cover="/vh/portal.webp" {entity}>
+  <section class="reel" aria-labelledby="reel-title" data-land={worlds[0].key} data-direction="1">
+    <div class="reel-mat" aria-hidden="true">
+      <div class="scene music-scene">
+        <img class="still-frame" fetchpriority="high" src={'/vh/frame-'+worlds[0].key+'.webp'} alt=""/>
+        <div class="light"></div>
+      </div>
+    </div>
+    <div class="reel-wrap">
+      <div class="reel-bar">
+        <h1 id="reel-title"><Icon name="orbit" size={23}/>{title}</h1>
+        <div class="reel-tools">
+          <Mode {lang}/>
+          <button type="button" data-tour aria-pressed="false" hidden>
+            <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="16" cy="16" r="14" opacity=".34"/><circle cx="16" cy="16" r="14" pathLength="1" stroke-width="1.75" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-90,16,16)"/><path fill="currentColor" stroke="none" d="M13 10l9 6-9 6z"/><path stroke-width="2.6" d="M13.7 11v10m5-10v10"/></svg>
+            <span>{pl?'Pokaz':'Tour'}</span>
+          </button>
+          <button type="button" data-immersive hidden aria-pressed="false" title={pl?'Pełny ekran':'Full screen'} aria-label={pl?'Pełny ekran':'Full screen'}><Icon name="expand" size={21}/><Icon name="minimize" size={21}/></button>
+        </div>
+      </div>
+      <div class="reel-stage">
+        {worlds.map((w,i)=>
+          <article class="take" data-key={w.key} id={w.key} aria-labelledby={'title-'+w.key} hidden={i!==0}>
+            <div class="take-copy">
+              <p class="take-label"><span>VIBROSŁAW</span><i></i>{w.label}</p>
+              <h2 id={'title-'+w.key}>{w.name}</h2>
+              <p class="take-sub">{w.subtitle}</p>
+              <p class="take-story">{w.story}</p>
+              <div class="take-actions">
+                {w.to&&<a class="open-album" href={w.to}>{w.action}<Icon name="right" size={18}/></a>}
+                {w.sample?<a class="take-sample" href={w.sample}><Icon name="disc" size={20}/><span>{w.listen}{w.recordings.find(s=>s.path[lang]===w.sample)?.advisory&&<small>Explicit</small>}</span></a>:
+                 <button hidden type="button" data-read-art class={w.to?'take-sample':'open-album'}><Icon name="book" size={18}/>{w.cover?(pl?'O okładce':'Cover notes'):(pl?'Czytaj prolog':'Read prologue')}</button>}
+              </div>
+            </div>
+            <div class:list={['exhibit-art',{'art-concept':!w.cover}]}>
+              <button type="button" class="exhibit-object" data-inspect disabled aria-label={w.cover?(pl?'Obejrzyj okładkę · ':'View cover · ')+w.name:'VIBROSŁAW '+w.name+(pl?' PROLOG':' PROLOGUE')}>
+                {w.cover?<div class="reel-sleeve">
+                  <div class="wax" aria-hidden="true"><div class="wax-label"><span></span><i></i></div></div>
+                  <div class="folio"><picture><source media="(max-width: 600px)" srcset={w.cover.replace('/vh/c-','/vh/lite-')}/><img alt="" width="640" height="640" loading={i===0?'eager':'lazy'} fetchpriority={i===0?'high':'auto'} src={w.cover}/></picture></div>
+                </div>:<div class="folio book-art">
+                  <img alt="" loading="lazy" src={'/vh/frame-'+w.key+'.webp'}/>
+                  <div><small>VIBROSŁAW</small><strong>{w.name}</strong><i></i><small>{pl?'PROLOG':'PROLOGUE'}</small></div>
+                </div>}
+                <span class="loupe"><Icon name={w.cover?'lens':'book'} size={18}/></span>
+              </button>
+              <button type="button" class="art-label" data-read-art hidden>
+                {w.recordings.length?(pl?'Okładka i utwory':'Cover and tracks'):(w.cover?(pl?'Obejrzyj okładkę':'View cover'):(pl?'Czytaj prolog':'Read prologue'))}<Icon name="plus" size={15}/>
+              </button>
+            </div>
+          </article>)}
+      </div>
+      <div class="reel-foot">
+        <div class="counter" aria-hidden="true"><span data-no>01</span><i></i>{pad(worlds.length)}</div>
+        <button type="button" data-turn="-1" hidden aria-label={pl?'Poprzedni świat':'Previous world'}><Icon name="previous" size={21}/></button>
+        <nav class="cuts" aria-label={pl?'Wybierz świat':'Select world'}>
+          {worlds.map((w,i)=>
+            <a href={'#'+w.key} data-cut={w.key} aria-current={i===0?'true':undefined} aria-label={w.name}>
+              <span><img src={w.thumb} alt="" width="104" height="104"/><i></i></span>
+              <b>{w.name}</b>
+            </a>)}
+        </nav>
+        <button type="button" data-turn="1" hidden aria-label={pl?'Następny świat':'Next world'}><Icon name="right" size={21}/></button>
+      </div>
+    </div>
+    <div class="reel-announce" role="status" aria-atomic="true"></div>
+    <dialog class="art-room" aria-labelledby="room-caption">
+      <div class="art-bar"><h2 id="room-caption">{pl?'Zbliżenie':'Close-up'}</h2><button type="button" data-leave autofocus>{pl?'Zamknij':'Close'}<Icon name="close" size={18}/></button></div>
+      <div class="art-body">
+        <div class="art-panel"><button type="button" data-zoom aria-pressed="false" aria-label={pl?'Powiększ obraz':'Zoom in'}><img alt=""/><Icon name="lens" size={24}/></button></div>
+        <div class="art-notes">
+        {worlds.map(w=><section data-insert={w.key} hidden>
+          <p class="overline">{w.recordings.length?(pl?'Lista utworów':'Track list'):w.label}</p>
+          <h3>{w.name}</h3>
+          <p class="art-summary">{w.story}</p>
+          {w.recordings.length?<ol>{w.recordings.map(s=><li><a href={s.path[lang]}>
+            <span>{pad(s.position)}</span><span>{s.title}{s.advisory&&<small>Explicit</small>}</span><span>{time(s.durationMs)}</span>
+          </a></li>)}</ol>:<p class="art-verse">{w.after}</p>}
+          {w.to&&<a class="open-album" href={w.to}>{w.action}<Icon name="right" size={18}/></a>}
+        </section>)}
+        </div>
+      </div>
+    </dialog>
+  </section>
+  <noscript><style is:inline>.take[hidden]{display:grid!important}.reel-foot{display:none!important}.reel-stage{display:block!important}.exhibit-object .loupe{display:none}</style></noscript>
+  <div class="wrap reel-note">
+    <a href={routes.music[lang][1]}>{pl?'Wszystkie wydania':'All releases'} <Icon name="right" size={17}/></a>
+    <p>{pl?'Scenerie są ilustracjami artystycznymi. Prologi przedstawiają koncepcje przyszłych projektów.':'Scenes are artistic illustrations. Prologues introduce future projects.'}</p>
+  </div>
+  <div class="wrap preferences" hidden><label><input id="quiet" type="checkbox"/>{t.quiet}</label><p id="motion-note" hidden>{t.noMotion}</p></div>
+  <script>import '../scripts/worlds';</script>
+</Site>

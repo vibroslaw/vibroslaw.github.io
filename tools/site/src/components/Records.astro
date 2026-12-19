@@ -22,7 +22,7 @@ const musicEnquiry=mail()+'?subject='+(pl?'Zapytanie%20o%20muzykę%20/%20współ
 const list=single?releases.slice(first):releases;
 const singles=tracks.filter(t=>!t.album.path).length;
 ---
-<section class="record-room" aria-labelledby="page-title">
+<section class="record-room" data-land={list[0].key} aria-labelledby="page-title">
   {!single&&releases.map(item=><span id={item.key} class="album-entry" aria-hidden="true"></span>)}
   <div class="backdrop" aria-hidden="true"><div class="scene music-scene">
     {list.map((item,i)=><img data-photo={item.key} hidden={i!==0} loading={i===0?'eager':'lazy'} alt="" src={'/vh/'+item.photo+'.webp'}/>)}
@@ -32,12 +32,13 @@ const singles=tracks.filter(t=>!t.album.path).length;
     <div class="top-line">
       {single?<a class="inline-link" href={routes.music[lang][1]}><Icon name="previous"/>{pl?'Albumy':'Albums'}</a>:
         <h1 class="overline engraved" id="page-title">{pl?'Albumy':'Albums'} · Vibrosław</h1>}
+      <a class="cinema-door" data-room-link href={routes.cinema[lang][1]+'#'+list[0].key}><Icon name="orbit" size={19}/>{pl?'Światy albumów':'Album worlds'}</a>
       <Mode {lang}/>
     </div>
     <div aria-live="polite" aria-atomic="true">
       {list.map((item,i)=>
        <div class="spotlight" hidden={i!==0} data-feature={item.key} data-world={item.world}>
-         <div class="jacket"><img width="640" height="640" alt="" src={item.cover} loading={i===0?'eager':'lazy'}/></div>
+         <div class="jacket"><picture><source media="(max-width: 600px)" srcset={item.cover.replace('/vh/c-','/vh/lite-')}/><img width="640" height="640" alt="" src={item.cover} loading={i===0?'eager':'lazy'}/></picture></div>
          <div>
            <p class="overline">{item.label}</p>
            {single?<h1 id="page-title">{item.title}</h1>:<h2>{item.title}</h2>}
@@ -85,7 +86,12 @@ const singles=tracks.filter(t=>!t.album.path).length;
   const links=Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-choose]'));
   const highlights=document.querySelectorAll<HTMLElement>('[data-feature],[data-photo]');
   function select(link:HTMLAnchorElement){
-    const key=link.dataset.choose;
+    const key=link.dataset.choose!;
+    const door=document.querySelector<HTMLAnchorElement>('[data-room-link]')!;
+    door.href=door.getAttribute('href')!.split('#')[0]+'#'+key;
+    const room=document.querySelector<HTMLElement>('.record-room')!;
+    room.dataset.land=key;
+    window.dispatchEvent(new Event('vh:land'));
     for(const peer of document.querySelectorAll<HTMLAnchorElement>('.langs a'))peer.setAttribute('href',peer.getAttribute('href')!.split('#')[0]+'#'+key);
     links.forEach(a=>a===link?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
     highlights.forEach(s=>s.hidden=(s.dataset.feature??s.dataset.photo)!==key);

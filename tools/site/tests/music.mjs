@@ -24,6 +24,8 @@ for(const lang of ['pl','en']){
   assert.equal(titles('62933')[0],'Cień pod Numerem 62933');
   assert.ok(!titles('4859').some(t=>t.includes('62933')));
   assert.ok(paths('62933').some(p=>p.endsWith('/jozef-cyrankiewicz/')));
+  assert.equal(paths('ASSYLUM')[0],(lang==='pl'?'/swiaty/':'/worlds/')+'#assylum');
+  assert.equal(paths('miedzy wierszami')[0],(lang==='pl'?'/swiaty/':'/worlds/')+'#miedzy-wierszami');
   assert.ok(paths('bohaterowie').includes(lang==='pl'?'/edukacja/':'/education/'));
   assert.ok(paths('4859')[0].endsWith('/witold-pilecki/'));
   for(const q of ['62934','4858','raport trwa','000xyzxyz000'])assert.deepEqual(result(q),[]);

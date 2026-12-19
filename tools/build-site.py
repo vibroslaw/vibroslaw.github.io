@@ -56,7 +56,7 @@ def ownership(rows, old):
 
 
 AUGMENTED = {"sitemap.xml"}
-MUSIC = re.compile(r"(?:(?:utwory|tracks|osoby|people|albumy|albums)/[a-z0-9-]+|szukaj|search|edukacja|education|sluchowiska|audio-stories|(?:niepodlegla|unbroken|quod-manet)(?:/pl)?)/index\.html")
+MUSIC = re.compile(r"(?:(?:utwory|tracks|osoby|people|albumy|albums)/[a-z0-9-]+|szukaj|search|swiaty|worlds|edukacja|education|sluchowiska|audio-stories|(?:niepodlegla|unbroken|quod-manet)(?:/pl)?)/index\.html")
 
 
 def combine(legacy, taken, emitted):
@@ -163,7 +163,7 @@ def audit(root, rows, expected, source=ROOT):
     songs = json.loads((ROOT / "tools/catalog/music.json").read_text())["recordings"]
     slugs = json.loads((SITE / "src/data/slugs.json").read_text())
     people = json.loads((SITE / "src/data/people.json").read_text())
-    require(len(new_pages) == 2 * (len(songs) + len(people) + 9), "Incomplete music inventory")
+    require(len(new_pages) == 2 * (len(songs) + len(people) + 10), "Incomplete music inventory")
     for url in new_pages:
         page = pages[url]
         canonical.update(page.canonical)

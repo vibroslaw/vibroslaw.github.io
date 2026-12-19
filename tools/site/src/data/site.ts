@@ -9,6 +9,7 @@ const link = (pl: [string, string], en: [string, string]) =>
 
 export const routes = {
   home: link(['Strona główna', '/pl/'], ['Home', '/']),
+  cinema: link(['Światy albumów','/swiaty/'],['Album worlds','/worlds/']),
   worlds: link(['Wszystkie światy', '/pl/#worlds'], ['All worlds', '/#worlds']),
   raport: link(['Rap-Ort', '/rap-ort/pl/'], ['Rap-Ort', '/rap-ort/']),
   film: link(['Prawda Sumienia', '/rap-ort/prawda-sumienia/pl/'], ['Truth of Conscience', '/rap-ort/prawda-sumienia/']),
@@ -22,7 +23,7 @@ export const routes = {
   press: link(['Dla mediów', '/press-recognition/pl/'], ['Press', '/press-recognition/']),
   contact: link(['Kontakt', '/contact/pl/'], ['Contact', '/contact/'])
 };
-export const worlds = ['worlds', 'raport', 'film', 'listening', 'education', 'sztab', 'between'] as const;
+export const worlds = ['cinema','worlds', 'raport', 'film', 'listening', 'education', 'sztab', 'between'] as const;
 export const primary = ['music', 'institutions', 'author', 'contact'] as const;
 export const links = [
   ['YouTube', 'https://www.youtube.com/@VIBROS%C5%81AW'],

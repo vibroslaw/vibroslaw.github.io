@@ -10,7 +10,7 @@ const {lang}=Astro.props;
 const pl=lang==='pl';
 const path=(k:keyof typeof routes)=>routes[k][lang][1];
 ---
-<section class="foyer" aria-labelledby="page-title">
+<section class="foyer" data-land="portal" aria-labelledby="page-title">
   <div class="backdrop" aria-hidden="true">
     <div class="scene music-scene">
       <picture><source media="(max-width: 760px)" srcset="/vh/portal-s.webp"/>
@@ -24,6 +24,7 @@ const path=(k:keyof typeof routes)=>routes[k][lang][1];
       <h1 id="page-title">Veritas <span>Humanum</span></h1>
       <p class="promise">{pl?'Muzyka i film o ludziach, którzy tworzyli historię. Posłuchaj utworu i poznaj jego bohaterów.':'Music and film about the people who shaped history. Choose a song and meet the people behind it.'}</p>
       <Quick {lang}/>
+      <a class="cinema-door foyer-door" href={path('cinema')}><Icon name="orbit" size={20}/>{pl?'Wejdź do światów albumów':'Enter the album worlds'}<Icon name="right" size={17}/></a>
       <div class="entry-links">
         <a href={pl?memory.album.listen:report.album.path.en} target={pl?'_blank':undefined} rel={pl?'noopener noreferrer':undefined}>
           <Icon name={pl?'play':'disc'} size={16}/>{pl?'Niepodległa w Spotify':'Rap-Ort album'}{pl&&<Icon name="arrow" size={13}/>}

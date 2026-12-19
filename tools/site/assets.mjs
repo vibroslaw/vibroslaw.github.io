@@ -55,10 +55,12 @@ for(const id of new Set([...rows.map(s=>s.releaseId),'rel-quod-manet'])){
   const file='covers/'+key+'.webp';
   await copyFile(file,out+'c-'+key+'.webp');
   await image('t-'+key,file,104,81,14000);
+  await image('lite-'+key,file,400,79,90000);
   if(['sztab','sztab-ii','rap-ort-prawda-sumienia','niepodlegla','quod-manet','unbroken'].includes(key)){
     await image('shelf-'+key,file,424,83,85000);
   }
 }
+await image('studio-s',asset('heroes/music-hero.webp'),700,72,95000);
 await image('studio',asset('heroes/music-hero.webp'),1400,77,235000);
 
 // Existing archive photographs. Small screens have a lighter doorway image.
@@ -81,3 +83,29 @@ for(const [key,file] of Object.entries({
 })){
  await image('paper-'+key,asset('reports/'+file+'.jpg'),key==='paper'?1400:1900,key==='ceremonial'?77:83,220000);
 }
+
+// Symbolic scenery from the artist's existing, published visuals, independent of citations.
+const reportRoom='rap-ort/prawda-sumienia/report-room/rr-';
+const scenery=[
+ ['niepodlegla',reportRoom+'track-02-lacrimosa-poloniae.webp',1080],
+ ['rap-ort-prawda-sumienia',reportRoom+'track-06-army-beneath-the-stripes.webp',1040],
+ ['sztab','heroes/sztab-hero.webp',1760],
+ ['sztab-ii','music/playlists/memory-window.webp',1300],
+ ['unbroken',reportRoom+'track-11-after-the-wire.webp',1040],
+ ['quod-manet',reportRoom+'track-16-everyone-has-a-report.webp',1040],
+ ['miedzy-wierszami','heroes/between-the-lines-hero.webp',1664],
+ ['assylum','music/playlists/identity-window.webp',1200]
+];
+for(const [key,file,width] of scenery){
+  await image('film-'+key,asset(file),width,80,330000);
+  await image('frame-'+key,asset(file),544,72,100000);
+  if(['miedzy-wierszami','assylum'].includes(key)){
+    await image('mini-'+key,asset(file),136,75,19000);
+  }
+}
+// The moving image code has no dependencies at runtime and is never requested by Lite.
+const ts=(await import('typescript')).default;
+const motion=await readFile('src/scripts/projector.ts','utf8');
+const {writeFile}=await import('node:fs/promises');
+const result=ts.transpileModule(motion,{compilerOptions:{target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.ESNext,removeComments:true}});
+await writeFile(out+'projector.js',result.outputText);

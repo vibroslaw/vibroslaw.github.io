@@ -281,3 +281,33 @@ dialog::backdrop{background:#080705e6}
 .usage button{padding:.75rem 1.25rem;min-height:44px;font:inherit;background:transparent;color:inherit;border:1px solid #9d8562;margin:.5rem .6rem .5rem 0;cursor:pointer}
 .usage button:disabled{opacity:.7;cursor:default}
 @media print{.usage{display:none}}
+
+/* The motion control is available next to the effect switch on touch screens too. */
+.mode [data-freeze]{min-width:2.3rem;padding-inline:.52rem;border-left:1px solid #e5d9c133;border-radius:0 50% 50% 0}
+[data-motion=full] [data-freeze] svg+svg,[data-motion=still] [data-freeze] svg:first-child{display:none}
+.cinema-door{display:inline-flex;align-items:center;gap:.64rem;color:var(--gold);font-size:.95rem;min-height:2.82rem;line-height:1.3}
+.cinema-door:hover{color:var(--ivory)}
+.foyer .foyer-door{margin-top:.85rem}
+.foyer .foyer-door+.entry-links{margin-top:.1rem}
+.record-room .top-line{flex-wrap:wrap}
+.record-room .top-line .cinema-door{margin-left:auto}
+@media(max-width:44rem){
+ .mode .modes [data-freeze]{min-width:2.3rem}
+ .deck:has([data-freeze]:not([hidden])){flex-wrap:wrap;gap:.28rem 1rem}
+ .deck:has([data-freeze]:not([hidden])) .mode{margin-left:auto}
+ .record-room .top-line .mode{margin-left:auto}
+ .base-line:has([data-freeze]:not([hidden])){flex-wrap:wrap;justify-content:center;gap:.5rem}
+}
+@media print{.cinema-door{display:none!important}}
+
+/* Palette stays consistent from world to release to individual recording. */
+[data-land=niepodlegla]{--film-ink:#120d0b;--film-ink-rgb:18,13,11;--film-dye:#71222b;--film-gold:#f4d195;--film-glow:#f8ae5b;--film-crop:50% 32%}
+[data-land=rap-ort-prawda-sumienia]{--film-ink:#0e0c09;--film-ink-rgb:14,12,9;--film-dye:#5c361d;--film-gold:#f3c47c;--film-glow:#fdb051;--film-crop:50% 39%}
+[data-land=sztab]{--film-ink:#0b100f;--film-ink-rgb:11,16,15;--film-dye:#37402b;--film-gold:#e4ce93;--film-glow:#d7c679;--film-crop:80% 50%}
+[data-land=sztab-ii]{--film-ink:#090f18;--film-ink-rgb:9,15,24;--film-dye:#27374e;--film-gold:#e4cba8;--film-glow:#ffbb72;--film-crop:50% 58%}
+[data-land=unbroken]{--film-ink:#061017;--film-ink-rgb:6,16,23;--film-dye:#163e54;--film-gold:#bbdfeb;--film-glow:#9bdafa;--film-crop:50% 52%}
+[data-land=quod-manet]{--film-ink:#130a0c;--film-ink-rgb:19,10,12;--film-dye:#6a1a1a;--film-gold:#ffb492;--film-glow:#fa6537;--film-crop:50% 54%}
+[data-land=miedzy-wierszami]{--film-ink:#071513;--film-ink-rgb:7,21,19;--film-dye:#2e5946;--film-gold:#c0e6c5;--film-glow:#92d8a9;--film-crop:80% 64%}
+[data-land=assylum]{--film-ink:#0e0f1a;--film-ink-rgb:14,15,26;--film-dye:#3e385b;--film-gold:#d3cdf6;--film-glow:#a9a4ff;--film-crop:48% 38%}
+[data-land]{--accent:var(--film-gold,var(--gold))}
+[data-land=sztab-ii] .still-frame,[data-land=assylum] .still-frame{filter:grayscale(.6);mix-blend-mode:luminosity}

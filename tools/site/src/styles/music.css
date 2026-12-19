@@ -1,7 +1,7 @@
 /* Release stage. The decorative record stays behind the original art. */
 .record-hero{position:relative;isolation:isolate;overflow:hidden;background:#110e0b;border-bottom:1px solid #d9b87147}
 .soundstage{position:absolute;z-index:-1;inset:0;overflow:hidden;pointer-events:none}
-.music-scene{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;transform:none;background:radial-gradient(ellipse at 74% 53%,#d591483d,transparent 50%),linear-gradient(90deg,#0a0908ed,#100e0bd1 36%,#100e0b80 74%,#130d0980),linear-gradient(#08080870,transparent 60%,#090807d9),url(/vh/studio.webp) center 55%/cover}
+.music-scene{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;transform:none;background:radial-gradient(ellipse at 74% 53%,#d591483d,transparent 50%),linear-gradient(90deg,#0a0908ed,#100e0bd1 36%,#100e0b80 74%,#130d0980),linear-gradient(#08080870,transparent 60%,#090807d9),var(--studio,url(/vh/studio.webp)) center 55%/cover}
 [data-world="stone"] .music-scene{background-color:#6b231f44;background-blend-mode:screen,normal,normal,luminosity}
 [data-world="atlas"] .music-scene{background-color:#324358cc;background-blend-mode:color,normal,normal,luminosity}
 [data-world="stone"]{--accent:#ebc282}
@@ -210,3 +210,5 @@
 .act-links{gap:.4rem 1.5rem;flex-wrap:wrap;margin-top:.85rem}
 .act-links a{min-height:2.75rem;font-size:.9rem}
 .act-links a:hover{color:#fff}
+
+@media(max-width:600px){.record-hero .music-scene{--studio:url(/vh/studio-s.webp)}}
